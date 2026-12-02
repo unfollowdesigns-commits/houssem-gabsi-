@@ -207,6 +207,14 @@ When someone asks ChatGPT or Perplexity who does this kind of work, the firm's p
 
 Works with the website and its content.
 
+## A small number of firms at a time, looked after from start to finish.
+
+Loose Ends is a studio, not a production line. It takes on a limited number of projects at once, on purpose, so each firm works directly with the person doing the work and is never handed from one desk to another.
+
+- **Before.** A free review of where the week goes, then an honest view of what is worth building.
+- **During.** Design, build and connections done by the same person, with the team involved at each step.
+- **After.** Training, a named owner for every routine, and support for as long as the firm wants it.
+
 ## Reports an agency can send under its own name.
 
 Four tools built by Loose Ends and published on the Apify Store, where agencies and AI assistants run them directly. Each one turns raw information into a finished, white-label report.

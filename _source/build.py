@@ -4,7 +4,7 @@ from cases import (HEAD_TEXT, INTRO, HERO_BTN, HERO_LINK, PANEL2_HEAD, PANEL2_TE
     WORK_LABEL, WORK_HEAD, CASES, SERVICES_LABEL, SERVICES_HEAD, WHAT, EXAMPLES, SYSTEMS_LABEL, SYSTEMS_HEAD, SYSTEMS, SYSTEMS_NOTE, SYSTEMS_NOTE_LINK,
     CAPACITY_LABEL, CAPACITY_HEAD, CAPACITY_INTRO, ENQUIRY_LABEL, ENQUIRY_HEAD, ENQUIRY_INTRO, COMMIT_LABEL, COMMIT_HEAD, RULES,
     PROCESS_LABEL, PROCESS_HEAD, PROCESS_INTRO, HOW, FAQ_LABEL, FAQ_HEAD, FAQ, CLOSE_HEAD, CLOSE_TEXT, CLOSE_BTN, CLOSE_NOTE,
-    FOOT_DESC, PAGE_TITLE, PAGE_DESC, HERO_TOOLS, PRICING_LABEL, PRICING_HEAD, PRICING_INTRO, PRICING, TOOLS_LABEL, TOOLS_HEAD, TOOLS_INTRO, TOOLS_STATUS, TOOLS_LINK_TEXT, TOOLS, CTA_NOTE, CTA_CONNECT, PRODUCTS, PRODUCTS_LABEL, ANY_NOTE)
+    FOOT_DESC, PAGE_TITLE, PAGE_DESC, HERO_TOOLS, PRICING_LABEL, PRICING_HEAD, PRICING_INTRO, PRICING, STUDIO_LABEL, STUDIO_HEAD, STUDIO_INTRO, STUDIO_STEPS, TOOLS_LABEL, TOOLS_HEAD, TOOLS_INTRO, TOOLS_STATUS, TOOLS_LINK_TEXT, TOOLS, CTA_NOTE, CTA_CONNECT, PRODUCTS, PRODUCTS_LABEL, ANY_NOTE)
 WORK = CASES + PRODUCTS   # four client cases, then the studio's own products
 import re, json
 from urllib.parse import quote
@@ -150,6 +150,7 @@ def _llms():
     L += ["", "## " + PRODUCTS_LABEL]
     for c in PRODUCTS:
         L += ["", "### " + c["who"], "", c["did"], "", "Status: " + c["now"]]
+    L += ["", "## " + STUDIO_LABEL, "", STUDIO_INTRO, ""] + ["- %s: %s" % (a, b) for a, b in STUDIO_STEPS]
     L += ["", "## " + TOOLS_LABEL, "", TOOLS_INTRO, ""]
     L += ["- [%s](%s): %s Status: %s" % (n, u, t, TOOLS_STATUS) for n, t, u in TOOLS]
     L += ["", "## Systems", ""]
@@ -183,6 +184,7 @@ def _md():
     L += ["", CONNECT_NOTE, "", "## " + SYSTEMS_HEAD]
     for a,b,c,dd in SYSTEMS:
         L += ["", "### " + a, "", c, "", dd]
+    L += ["", "## " + STUDIO_HEAD, "", STUDIO_INTRO, ""] + ["- **%s.** %s" % (a, b) for a, b in STUDIO_STEPS]
     L += ["", "## " + TOOLS_HEAD, "", TOOLS_INTRO, ""]
     L += ["- **[%s](%s)** %s %s" % (n, u, t, TOOLS_STATUS) for n, t, u in TOOLS]
     L += ["", "## " + CAPACITY_HEAD, "", CAPACITY_INTRO, ""]
@@ -1568,6 +1570,67 @@ section[data-mesh] > .wrap{position:relative;z-index:1}
 .hmq{-webkit-mask-image:none;mask-image:none}
 .hfeed{background-color:rgba(20,26,24,.55);border-color:rgba(233,231,222,.1)}
 @media(prefers-reduced-motion:reduce){.mesh{opacity:1}}
+/* ── the studio block ── */
+.studio{background:#F3F1EA}
+.studio h2{max-width:20ch}
+.ststeps{list-style:none;margin:var(--h2gap) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--sand)}
+.ststeps li{padding:26px 28px 6px 0}
+.ststeps li + li{padding-left:28px;border-left:1px solid var(--sand)}
+.ststeps b{display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.5rem,2.2vw,2rem);letter-spacing:-.015em}
+.ststeps p{margin-top:10px;font-size:15.5px;line-height:1.55;color:var(--ink-soft);max-width:36ch}
+
+/* ══ phones: shorter, calmer, swipeable ══ */
+@media(max-width:760px){
+  :root{--sec:clamp(64px,16vw,88px);--h2gap:28px}
+  section:not(.close) > .wrap > h2,.tools .th2,.close h2{font-size:clamp(1.85rem,8.4vw,2.3rem);line-height:1.08}
+  .intro-l{font-size:16px}
+  /* hero: one screen, no pinned scroll story */
+  .hero-track{height:auto!important}
+  .hero-stage{position:relative!important;top:auto;height:auto!important}
+  .hero-card{position:relative!important;inset:auto!important;margin:var(--inset);min-height:0;padding:calc(10px + 62px + 30px) 0 34px}
+  .hero-card > .hp1{position:relative!important;inset:auto!important;opacity:1!important;transform:none!important;pointer-events:auto!important;padding:0 var(--gut)}
+  .hp2,.hp4,.hnote,.hscroll,.hcount,.htoast{display:none!important}
+  .hp1 h1{font-size:clamp(2.2rem,10vw,2.8rem)}
+  .hp1 .sub{font-size:15.5px}
+  .hfeed{margin-top:8px}
+  /* statement: smaller, fully readable */
+  .stmt{padding:64px 0}
+  .stp{font-size:1.45rem;line-height:1.3}
+  .stp span{color:var(--ink)!important}
+  /* overlap: a smaller picture */
+  .ov-viz{display:none}
+  .ov{margin-top:var(--h2gap)}
+  .ov-list li{padding:18px 0}
+  /* long lists become a row you swipe through */
+  .sgrid,#connections .team,.prices,.tgrid,#crew{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
+    margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding:2px var(--gut) 14px;scroll-padding:0 var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sgrid::-webkit-scrollbar,#connections .team::-webkit-scrollbar,.prices::-webkit-scrollbar,.tgrid::-webkit-scrollbar,#crew::-webkit-scrollbar{display:none}
+  .sgrid > *,#connections .team > li,.prices > *,.tgrid > *{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  #crew > li{flex:0 0 62%;scroll-snap-align:start}
+  .sgrid > *,#connections .team > li,.prices > *,.tgrid > *,#crew > li{opacity:1!important;transform:none!important}
+  .swipe{display:flex!important}
+  /* work: smaller pictures, tighter rows */
+  .case + .case{margin-top:56px}
+  .case .cviz{aspect-ratio:16 / 10}
+  .case .cviz svg{height:100%;width:auto;margin:0 auto}
+  .sublab{margin:56px 0 20px}
+  /* services: compact cards */
+  .offer .svc .c-max{padding:22px}
+  html.js .offer > .svc .card .c-max h3,.offer .svc .c-max h3{font-size:1.6rem}
+  /* process, studio, commitments */
+  .how li{padding:16px 0}
+  .ststeps{grid-template-columns:1fr}
+  .ststeps li,.ststeps li + li{padding:18px 0 4px;border-left:0}
+  .ststeps li + li{border-top:1px solid var(--sand)}
+  #commitments .rules div{padding:22px 0}
+  .tools{margin-top:56px;padding-top:32px}
+  /* readable small text and tappable links */
+  .swith,.tst,.c-min .idx,.mlab,.lab{font-size:12px}
+  .tl,.acch{min-height:40px}
+}
+.swipe{display:none;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+.swipe::after{content:"\\2192"}
+section.panel .swipe{color:rgba(233,231,222,.6)}
 </style></head><body>
 NAVBARHERE
 
@@ -1615,6 +1678,13 @@ NAVBARHERE
 
 <section class="stmt" id="statement"><div class="wrap"><p class="stp">STMTHERE</p><p class="stl"><a class="pill" href="#process">STMTLINK</a></p></div></section>
 
+<section class="studio" id="studio"><div class="wrap">
+  <p class="lab">STUDIOLABEL</p>
+  <h2>STUDIOHEAD</h2>
+  <p class="intro-l">STUDIOINTRO</p>
+  <ol class="ststeps">STUDIOSTEPS</ol>
+</div></section>
+
 <section id="overlap"><div class="wrap">
   <p class="lab">How the studio works</p>
   <h2>Websites, connections and AI, done by the same hands.</h2>
@@ -1650,7 +1720,7 @@ NAVBARHERE
   <p class="lab">CONNLABEL</p>
   <h2>CONNHEAD</h2>
   <p class="intro-l">CONNINTRO</p>
-  <ul class="team">CONNECTSHERE</ul>
+  <ul class="team">CONNECTSHERE</ul><p class="swipe" aria-hidden="true">Swipe</p>
   <p class="teamnote">CONNNOTE <a class="tl" href="/mcp-integrations/">How MCP integrations work</a></p>
   <div class="ctarow"><p>CTACONNECT</p><a class="btn" href="MAILTOHERE">Request a free review</a><span>CTANOTE</span></div>
 </div></section>
@@ -1658,13 +1728,13 @@ NAVBARHERE
 <section id="systems"><div class="wrap">
   <p class="lab">SYSLABEL</p>
   <h2>SYSHEAD</h2>
-  <div class="sgrid">SYSHERE</div>
+  <div class="sgrid">SYSHERE</div><p class="swipe" aria-hidden="true">Swipe</p>
   <p class="sysnote">SYSNOTE</p>
   <div class="tools" id="tools">
     <p class="lab">TOOLSLABEL</p>
     <h2 class="th2">TOOLSHEAD</h2>
     <p class="intro-l">TOOLSINTRO</p>
-    <div class="tgrid">TOOLSHERE</div>
+    <div class="tgrid">TOOLSHERE</div><p class="swipe" aria-hidden="true">Swipe</p>
   </div>
 </div></section>
 
@@ -1711,7 +1781,7 @@ DIVHERE
   <p class="lab">PRILABEL</p>
   <h2>PRIHEAD</h2>
   <p class="intro-l">PRIINTRO</p>
-  <div class="prices">PRICESHERE</div>
+  <div class="prices">PRICESHERE</div><p class="swipe" aria-hidden="true">Swipe</p>
 </div></section>
 
 DIVHERE
@@ -1780,7 +1850,7 @@ FOOTERHERE
   splitAll();
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(splitAll);
   addEventListener('resize',function(){if(innerWidth===splitW)return;splitW=innerWidth;clearTimeout(splitT);splitT=setTimeout(splitAll,180);});
-  ['.intro-l','.stile','.tcard','.offer > div','.team > li','.teamnote','.flow','.acc','.sysnote','.ctext > *','.cviz','.stl','.close .lead','.close .btn','.close .cnote','.rules div','.ftg > *']
+  ['.intro-l','.stile','.tcard','.ststeps li','.offer > div','.team > li','.teamnote','.flow','.acc','.sysnote','.ctext > *','.cviz','.stl','.close .lead','.close .btn','.close .cnote','.rules div','.ftg > *']
    .forEach(function(sel){$$(sel).forEach(function(n){n.classList.add('rv');n.style.setProperty('--i', Math.min(6,[].indexOf.call(n.parentNode.children,n)));});});
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('in');io.unobserve(t);
       setTimeout(function(){t.classList.add('done');},1700);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
@@ -2252,7 +2322,8 @@ HTML = (HTML.replace("HEADLINE", HEAD_HTML).replace("INTROHERE", e(INTRO)).repla
             .replace("FAQLABEL", e(FAQ_LABEL)).replace("FAQHEAD", e(FAQ_HEAD)).replace("CLOSEHEAD", e(CLOSE_HEAD)).replace("CLOSETEXT", e(CLOSE_TEXT)).replace("CLOSEBTN", e(CLOSE_BTN)).replace("CLOSENOTE", e(CLOSE_NOTE))
             .replace("DAYSHERE", DAYLBL).replace("HOURSCOL", HOURS_COL).replace("WHATHERE", what)
             .replace("CASESHERE", cases).replace("WINDEXHERE", windex).replace("HOWHERE", how)
-            .replace("AGENTSHERE", agents).replace("CONNECTSHERE", connects).replace("MAILTOHERE", MAILTO).replace("MAILLINE", MAILLINE).replace("FOOTERHERE", footer_html("")).replace("NAVBARHERE", nav_html("")).replace("STMTHERE", " ".join('<span style="--i:%d">%s</span>' % (i, e(w)) for i, w in enumerate(STATEMENT.split()))).replace("CTANOTE", e(CTA_NOTE)).replace("CTACONNECT", e(CTA_CONNECT)).replace("DAYHOURS", json.dumps(DAY_HOURS)).replace("CONNINTRO", e(CONNECT_INTRO)).replace("CONNLABEL", e(CONNECT_LABEL)).replace("ANYNOTE", e(ANY_NOTE)).replace("CONNHEAD", e(CONNECT_HEAD)).replace("CONNNOTE", e(CONNECT_NOTE)).replace("FLOWHERE", flow).replace("RULESHERE", rules).replace("SYSHERE", systems).replace("TOOLSLABEL", e(TOOLS_LABEL)).replace("TOOLSHEAD", e(TOOLS_HEAD)).replace("TOOLSINTRO", e(TOOLS_INTRO))
+            .replace("AGENTSHERE", agents).replace("CONNECTSHERE", connects).replace("MAILTOHERE", MAILTO).replace("MAILLINE", MAILLINE).replace("FOOTERHERE", footer_html("")).replace("NAVBARHERE", nav_html("")).replace("STMTHERE", " ".join('<span style="--i:%d">%s</span>' % (i, e(w)) for i, w in enumerate(STATEMENT.split()))).replace("CTANOTE", e(CTA_NOTE)).replace("CTACONNECT", e(CTA_CONNECT)).replace("DAYHOURS", json.dumps(DAY_HOURS)).replace("CONNINTRO", e(CONNECT_INTRO)).replace("CONNLABEL", e(CONNECT_LABEL)).replace("ANYNOTE", e(ANY_NOTE)).replace("CONNHEAD", e(CONNECT_HEAD)).replace("CONNNOTE", e(CONNECT_NOTE)).replace("FLOWHERE", flow).replace("RULESHERE", rules).replace("SYSHERE", systems).replace("STUDIOLABEL", e(STUDIO_LABEL)).replace("STUDIOHEAD", e(STUDIO_HEAD)).replace("STUDIOINTRO", e(STUDIO_INTRO))
+            .replace("STUDIOSTEPS", "".join('<li><b>%s</b><p>%s</p></li>' % (e(a), e(b)) for a, b in STUDIO_STEPS)).replace("TOOLSLABEL", e(TOOLS_LABEL)).replace("TOOLSHEAD", e(TOOLS_HEAD)).replace("TOOLSINTRO", e(TOOLS_INTRO))
             .replace("TOOLSHERE", "".join('<article class="tcard"><p class="tst"><i></i>%s</p><h3>%s</h3><p class="ttx">%s</p><a class="tl" href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true"> &#8599;</span></a></article>' % (e(TOOLS_STATUS), e(n), e(t), e(u), e(TOOLS_LINK_TEXT)) for n, t, u in TOOLS)).replace("FAQHERE", faq).replace("ENSOHERE", HEROMARK).replace("LDHERE", LD).replace("OGTITLEHERE", e(OG_TITLE)).replace("OGDESCHERE", e(OG_DESC)).replace("OGALTHERE", e(OG_ALT)).replace("TITLEHERE", e(TITLE)).replace("DESCHERE", e(DESC)).replace("SITEHERE", SITE).replace("HOURSVAL", str(HOURS)))
 HTML = HTML.replace("DIVHERE", "").replace("FORMEMAIL", EMAIL).replace("FORMACTION", FORM_ACTION)   # the animated cell dividers are removed in the v2 structure
 open("../index.html","w").write(HTML)

@@ -125,6 +125,17 @@ SYSTEMS = [
 SYSTEMS_NOTE = "A free %s for product businesses is also available."
 SYSTEMS_NOTE_LINK = "stock, sales and production tracker"
 
+# ── the studio: few clients at a time, with them from start to finish (Houssem, 2 Dec 2026) ──
+STUDIO_LABEL = "The studio"
+STUDIO_HEAD = "A small number of firms at a time, looked after from start to finish."
+STUDIO_INTRO = ("Loose Ends is a studio, not a production line. It takes on a limited number of projects at once, on purpose, "
+                "so each firm works directly with the person doing the work and is never handed from one desk to another.")
+STUDIO_STEPS = [
+ ("Before", "A free review of where the week goes, then an honest view of what is worth building."),
+ ("During", "Design, build and connections done by the same person, with the team involved at each step."),
+ ("After", "Training, a named owner for every routine, and support for as long as the firm wants it."),
+]
+
 # ── tools: published on the Apify Store. Wording supplied by Houssem, 2 Dec 2026. No usage numbers on the page. ──
 TOOLS_LABEL = "Tools"
 TOOLS_HEAD = "Reports an agency can send under its own name."

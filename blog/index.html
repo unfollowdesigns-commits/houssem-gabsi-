@@ -1575,6 +1575,67 @@ section[data-mesh] > .wrap{position:relative;z-index:1}
 .hmq{-webkit-mask-image:none;mask-image:none}
 .hfeed{background-color:rgba(20,26,24,.55);border-color:rgba(233,231,222,.1)}
 @media(prefers-reduced-motion:reduce){.mesh{opacity:1}}
+/* ── the studio block ── */
+.studio{background:#F3F1EA}
+.studio h2{max-width:20ch}
+.ststeps{list-style:none;margin:var(--h2gap) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--sand)}
+.ststeps li{padding:26px 28px 6px 0}
+.ststeps li + li{padding-left:28px;border-left:1px solid var(--sand)}
+.ststeps b{display:block;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.5rem,2.2vw,2rem);letter-spacing:-.015em}
+.ststeps p{margin-top:10px;font-size:15.5px;line-height:1.55;color:var(--ink-soft);max-width:36ch}
+
+/* ══ phones: shorter, calmer, swipeable ══ */
+@media(max-width:760px){
+  :root{--sec:clamp(64px,16vw,88px);--h2gap:28px}
+  section:not(.close) > .wrap > h2,.tools .th2,.close h2{font-size:clamp(1.85rem,8.4vw,2.3rem);line-height:1.08}
+  .intro-l{font-size:16px}
+  /* hero: one screen, no pinned scroll story */
+  .hero-track{height:auto!important}
+  .hero-stage{position:relative!important;top:auto;height:auto!important}
+  .hero-card{position:relative!important;inset:auto!important;margin:var(--inset);min-height:0;padding:calc(10px + 62px + 30px) 0 34px}
+  .hero-card > .hp1{position:relative!important;inset:auto!important;opacity:1!important;transform:none!important;pointer-events:auto!important;padding:0 var(--gut)}
+  .hp2,.hp4,.hnote,.hscroll,.hcount,.htoast{display:none!important}
+  .hp1 h1{font-size:clamp(2.2rem,10vw,2.8rem)}
+  .hp1 .sub{font-size:15.5px}
+  .hfeed{margin-top:8px}
+  /* statement: smaller, fully readable */
+  .stmt{padding:64px 0}
+  .stp{font-size:1.45rem;line-height:1.3}
+  .stp span{color:var(--ink)!important}
+  /* overlap: a smaller picture */
+  .ov-viz{display:none}
+  .ov{margin-top:var(--h2gap)}
+  .ov-list li{padding:18px 0}
+  /* long lists become a row you swipe through */
+  .sgrid,#connections .team,.prices,.tgrid,#crew{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
+    margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding:2px var(--gut) 14px;scroll-padding:0 var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sgrid::-webkit-scrollbar,#connections .team::-webkit-scrollbar,.prices::-webkit-scrollbar,.tgrid::-webkit-scrollbar,#crew::-webkit-scrollbar{display:none}
+  .sgrid > *,#connections .team > li,.prices > *,.tgrid > *{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  #crew > li{flex:0 0 62%;scroll-snap-align:start}
+  .sgrid > *,#connections .team > li,.prices > *,.tgrid > *,#crew > li{opacity:1!important;transform:none!important}
+  .swipe{display:flex!important}
+  /* work: smaller pictures, tighter rows */
+  .case + .case{margin-top:56px}
+  .case .cviz{aspect-ratio:16 / 10}
+  .case .cviz svg{height:100%;width:auto;margin:0 auto}
+  .sublab{margin:56px 0 20px}
+  /* services: compact cards */
+  .offer .svc .c-max{padding:22px}
+  html.js .offer > .svc .card .c-max h3,.offer .svc .c-max h3{font-size:1.6rem}
+  /* process, studio, commitments */
+  .how li{padding:16px 0}
+  .ststeps{grid-template-columns:1fr}
+  .ststeps li,.ststeps li + li{padding:18px 0 4px;border-left:0}
+  .ststeps li + li{border-top:1px solid var(--sand)}
+  #commitments .rules div{padding:22px 0}
+  .tools{margin-top:56px;padding-top:32px}
+  /* readable small text and tappable links */
+  .swith,.tst,.c-min .idx,.mlab,.lab{font-size:12px}
+  .tl,.acch{min-height:40px}
+}
+.swipe{display:none;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+.swipe::after{content:"\2192"}
+section.panel .swipe{color:rgba(233,231,222,.6)}
 
 .lphero{padding:clamp(48px,9vh,110px) 0 clamp(28px,5vh,56px)}
 .crumb{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:clamp(20px,3.4vh,36px)}
