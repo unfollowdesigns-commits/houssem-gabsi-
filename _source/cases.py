@@ -125,6 +125,28 @@ SYSTEMS = [
 SYSTEMS_NOTE = "A free %s for product businesses is also available."
 SYSTEMS_NOTE_LINK = "stock, sales and production tracker"
 
+# ── tools: published on the Apify Store. Wording supplied by Houssem, 2 Dec 2026. No usage numbers on the page. ──
+TOOLS_LABEL = "Tools"
+TOOLS_HEAD = "Reports an agency can send under its own name."
+TOOLS_INTRO = ("Four tools built by Loose Ends and published on the Apify Store, where agencies and AI assistants run them directly. "
+               "Each one turns raw information into a finished, white-label report.")
+TOOLS_STATUS = "Live. Free during launch."
+TOOLS_LINK_TEXT = "Open on Apify"
+TOOLS = [
+ ("Website Audit Report",
+  "Search, speed, accessibility, mobile and AI search readiness for any page, with scores, screenshots and a plain-English fix list.",
+  "https://apify.com/devfou/website-audit-report"),
+ ("Google Ads Competitor Report",
+  "Every ad a competitor runs on Google Search, YouTube, Display and Shopping, with a screenshot of each and the date it last ran.",
+  "https://apify.com/devfou/google-ads-report"),
+ ("App Store Reviews Report",
+  "App Store reviews turned into a report: the top complaints with quotes, ratings by version and month, and what users love.",
+  "https://apify.com/devfou/app-review-report"),
+ ("Clean Website Screenshots",
+  "Full-page captures on desktop and phone, with cookie banners and chat bubbles removed.",
+  "https://apify.com/devfou/clean-website-screenshots"),
+]
+
 # ── capacity ──
 CAPACITY_LABEL = "Capacity"
 CAPACITY_HEAD = "A small team that answers like a large one."

@@ -207,6 +207,15 @@ When someone asks ChatGPT or Perplexity who does this kind of work, the firm's p
 
 Works with the website and its content.
 
+## Reports an agency can send under its own name.
+
+Four tools built by Loose Ends and published on the Apify Store, where agencies and AI assistants run them directly. Each one turns raw information into a finished, white-label report.
+
+- **[Website Audit Report](https://apify.com/devfou/website-audit-report)** Search, speed, accessibility, mobile and AI search readiness for any page, with scores, screenshots and a plain-English fix list. Live. Free during launch.
+- **[Google Ads Competitor Report](https://apify.com/devfou/google-ads-report)** Every ad a competitor runs on Google Search, YouTube, Display and Shopping, with a screenshot of each and the date it last ran. Live. Free during launch.
+- **[App Store Reviews Report](https://apify.com/devfou/app-review-report)** App Store reviews turned into a report: the top complaints with quotes, ratings by version and month, and what users love. Live. Free during launch.
+- **[Clean Website Screenshots](https://apify.com/devfou/clean-website-screenshots)** Full-page captures on desktop and phone, with cookie banners and chat bubbles removed. Live. Free during launch.
+
 ## A small team that answers like a large one.
 
 None of these are people. Each is a routine that now runs by itself, with someone approving the result.

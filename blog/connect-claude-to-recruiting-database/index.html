@@ -1410,6 +1410,50 @@ html.js .mm .cviz .d,html.js .wk-viz .cviz .d,html.js .wk-more .cviz .d{opacity:
 .nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(236,234,226,.94)}
 .rope{will-change:contents;transform:translateZ(0)}
 .hp{will-change:opacity,transform}
+/* ── tools, inside the systems section, in the same card style ── */
+.tools{margin-top:clamp(72px,10vw,140px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--sand)}
+.tools .th2{font-size:var(--t-h2);line-height:1.04;letter-spacing:-.02em;font-weight:300;max-width:22ch;text-wrap:balance}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:var(--h2gap)}
+.tcard{display:flex;flex-direction:column;padding:24px 24px 22px;border-radius:var(--r-card);background:var(--wall-2);
+  box-shadow:inset 0 0 0 1px rgba(27,32,28,.06),0 24px 40px -34px rgba(27,32,28,.45);transition:transform .4s var(--ease)}
+@media(hover:hover){.tcard:hover{transform:translateY(-4px)}}
+.tst{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft)}
+.tst i{width:7px;height:7px;border-radius:50%;background:#3E8E5E;box-shadow:0 0 0 4px rgba(62,142,94,.14)}
+.tcard h3{margin-top:16px;font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.15;letter-spacing:-.015em;font-weight:400}
+.ttx{margin-top:10px;font-size:15px;line-height:1.55;color:var(--ink-soft);max-width:52ch}
+.tcard .tl{margin-top:auto;padding-top:18px;align-self:flex-start;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:none}
+.tcard .tl span{display:inline-block;transition:transform .3s var(--ease)}
+@media(hover:hover){.tcard:hover .tl span{transform:translate(2px,-2px)}}
+@media(max-width:700px){.tgrid{grid-template-columns:1fr}}
+/* ══ mesh backgrounds and calmer, cleaner cards ══ */
+.mesh{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+section[data-mesh]{position:relative;overflow:hidden;isolation:isolate}
+section[data-mesh] > .wrap{position:relative;z-index:1}
+.hero-card{isolation:isolate}
+.hero-card > :not(.mesh){position:absolute;z-index:1}
+.hero-card > .hp{z-index:2}
+.hero-card,section.panel,.close{background-image:none}
+.hfeed::before{display:none}
+/* cards: one quiet surface, a hairline edge, no lift, no glow */
+.stile,.tcard,.price,.bcard,.mstep,.mcard,.cviz,.ov-viz{box-shadow:none!important}
+.stile,.tcard,.price:not(.free),.bcard,.mstep,.mcard{background:#E3E0D6;border:1px solid rgba(27,32,28,.09);border-radius:14px;
+  transition:border-color .25s var(--ease),background-color .25s var(--ease)!important;transform:none!important}
+@media(hover:hover){.stile:hover,.tcard:hover,.price:hover,.bcard:hover,.mstep:hover{border-color:rgba(27,32,28,.28);background:#E6E3DA}
+  html.js .stile.rv.in:hover,.tcard:hover,.bcard:hover{transform:none!important}
+  .stile:hover .smore{transform:none;background:var(--ink);color:var(--wall)}}
+.price.free{border-radius:14px}
+.sviz{background:#EDEBE3;border-radius:9px;box-shadow:none}
+.stile{padding:10px 10px 20px}
+.stile h3,.tcard h3{font-weight:400;letter-spacing:-.01em}
+.swith,.tst{font-size:13px}
+.smore{border-color:rgba(27,32,28,.14)}
+.cviz{background:#E3E0D6;border:1px solid rgba(27,32,28,.08)}
+/* hero tools: a still, short list instead of a running ticker */
+.htrack{animation:none!important;flex-wrap:wrap;width:auto}
+.htrack i:nth-child(n+8){display:none}
+.hmq{-webkit-mask-image:none;mask-image:none}
+.hfeed{background-color:rgba(20,26,24,.55);border-color:rgba(233,231,222,.1)}
+@media(prefers-reduced-motion:reduce){.mesh{opacity:1}}
 
 .lphero{padding:clamp(48px,9vh,110px) 0 clamp(28px,5vh,56px)}
 .crumb{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:clamp(20px,3.4vh,36px)}

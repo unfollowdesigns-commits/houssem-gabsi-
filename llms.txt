@@ -62,6 +62,15 @@ Each trading day, stocks, funds and cryptocurrencies are scored on how far the p
 
 Status: In use.
 
+## Tools
+
+Four tools built by Loose Ends and published on the Apify Store, where agencies and AI assistants run them directly. Each one turns raw information into a finished, white-label report.
+
+- [Website Audit Report](https://apify.com/devfou/website-audit-report): Search, speed, accessibility, mobile and AI search readiness for any page, with scores, screenshots and a plain-English fix list. Status: Live. Free during launch.
+- [Google Ads Competitor Report](https://apify.com/devfou/google-ads-report): Every ad a competitor runs on Google Search, YouTube, Display and Shopping, with a screenshot of each and the date it last ran. Status: Live. Free during launch.
+- [App Store Reviews Report](https://apify.com/devfou/app-review-report): App Store reviews turned into a report: the top complaints with quotes, ratings by version and month, and what users love. Status: Live. Free during launch.
+- [Clean Website Screenshots](https://apify.com/devfou/clean-website-screenshots): Full-page captures on desktop and phone, with cookie banners and chat bubbles removed. Status: Live. Free during launch.
+
 ## Systems
 
 - Every unanswered enquiry, found and drafted.: The system reads the inbox, quotes and invoices, finds what went quiet, and drafts each reply. Someone approves, then it sends. Status: Works with email, quotes and invoices.

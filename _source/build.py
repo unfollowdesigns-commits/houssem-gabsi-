@@ -4,7 +4,7 @@ from cases import (HEAD_TEXT, INTRO, HERO_BTN, HERO_LINK, PANEL2_HEAD, PANEL2_TE
     WORK_LABEL, WORK_HEAD, CASES, SERVICES_LABEL, SERVICES_HEAD, WHAT, EXAMPLES, SYSTEMS_LABEL, SYSTEMS_HEAD, SYSTEMS, SYSTEMS_NOTE, SYSTEMS_NOTE_LINK,
     CAPACITY_LABEL, CAPACITY_HEAD, CAPACITY_INTRO, ENQUIRY_LABEL, ENQUIRY_HEAD, ENQUIRY_INTRO, COMMIT_LABEL, COMMIT_HEAD, RULES,
     PROCESS_LABEL, PROCESS_HEAD, PROCESS_INTRO, HOW, FAQ_LABEL, FAQ_HEAD, FAQ, CLOSE_HEAD, CLOSE_TEXT, CLOSE_BTN, CLOSE_NOTE,
-    FOOT_DESC, PAGE_TITLE, PAGE_DESC, HERO_TOOLS, PRICING_LABEL, PRICING_HEAD, PRICING_INTRO, PRICING, CTA_NOTE, CTA_CONNECT, PRODUCTS, PRODUCTS_LABEL, ANY_NOTE)
+    FOOT_DESC, PAGE_TITLE, PAGE_DESC, HERO_TOOLS, PRICING_LABEL, PRICING_HEAD, PRICING_INTRO, PRICING, TOOLS_LABEL, TOOLS_HEAD, TOOLS_INTRO, TOOLS_STATUS, TOOLS_LINK_TEXT, TOOLS, CTA_NOTE, CTA_CONNECT, PRODUCTS, PRODUCTS_LABEL, ANY_NOTE)
 WORK = CASES + PRODUCTS   # four client cases, then the studio's own products
 import re, json
 from urllib.parse import quote
@@ -126,6 +126,8 @@ LD = json.dumps({"@context":"https://schema.org","@graph":[
      "priceSpecification":{"@type":"PriceSpecification","priceCurrency":"USD",
        **({"price":0} if v == "Free" else ({"minPrice":int(v.strip("$").replace(",","")),"unitText":"MONTH"} if u == "a month" else {"minPrice":int(v.strip("$").replace(",",""))}))},
      "itemOffered":{"@type":"Service","name":n,"provider":{"@id":SITE+"#studio"}}} for n,v,u,d in PRICING]}},
+ *[{"@type":"SoftwareApplication","@id":SITE+"#tool-%d" % k,"name":n,"description":t,"url":u,"applicationCategory":"BusinessApplication",
+    "operatingSystem":"Web","isAccessibleForFree":True,"creator":{"@id":SITE+"#studio"},"publisher":{"@id":SITE+"#studio"}} for k,(n,t,u) in enumerate(TOOLS)],
  {"@type":"Person","@id":SITE+"#person","name":"Houssem Gabsi","url":SITE,**({"email":EMAIL} if EMAIL else {}),
   "worksFor":{"@id":SITE+"#studio"},"knowsLanguage":LANGS},
  {"@type":"ItemList","@id":SITE+"#work","name":"Selected work","itemListElement":[
@@ -148,6 +150,8 @@ def _llms():
     L += ["", "## " + PRODUCTS_LABEL]
     for c in PRODUCTS:
         L += ["", "### " + c["who"], "", c["did"], "", "Status: " + c["now"]]
+    L += ["", "## " + TOOLS_LABEL, "", TOOLS_INTRO, ""]
+    L += ["- [%s](%s): %s Status: %s" % (n, u, t, TOOLS_STATUS) for n, t, u in TOOLS]
     L += ["", "## Systems", ""]
     L += ["- %s: %s Status: %s" % (a, c, d) for a,b,c,d in SYSTEMS]
     L += ["", "## Pricing", "", PRICING_INTRO, ""]
@@ -179,6 +183,8 @@ def _md():
     L += ["", CONNECT_NOTE, "", "## " + SYSTEMS_HEAD]
     for a,b,c,dd in SYSTEMS:
         L += ["", "### " + a, "", c, "", dd]
+    L += ["", "## " + TOOLS_HEAD, "", TOOLS_INTRO, ""]
+    L += ["- **[%s](%s)** %s %s" % (n, u, t, TOOLS_STATUS) for n, t, u in TOOLS]
     L += ["", "## " + CAPACITY_HEAD, "", CAPACITY_INTRO, ""]
     L += ["- %s, %s." % (a, b) for a,b in AGENTS]
     L += ["", "## " + ENQUIRY_HEAD, "", ENQUIRY_INTRO, "", "1. " + FLOW_TRIGGER]
@@ -1518,14 +1524,57 @@ html.js .mm .cviz .d,html.js .wk-viz .cviz .d,html.js .wk-more .cviz .d{opacity:
 .nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(236,234,226,.94)}
 .rope{will-change:contents;transform:translateZ(0)}
 .hp{will-change:opacity,transform}
+/* ── tools, inside the systems section, in the same card style ── */
+.tools{margin-top:clamp(72px,10vw,140px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--sand)}
+.tools .th2{font-size:var(--t-h2);line-height:1.04;letter-spacing:-.02em;font-weight:300;max-width:22ch;text-wrap:balance}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:var(--h2gap)}
+.tcard{display:flex;flex-direction:column;padding:24px 24px 22px;border-radius:var(--r-card);background:var(--wall-2);
+  box-shadow:inset 0 0 0 1px rgba(27,32,28,.06),0 24px 40px -34px rgba(27,32,28,.45);transition:transform .4s var(--ease)}
+@media(hover:hover){.tcard:hover{transform:translateY(-4px)}}
+.tst{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft)}
+.tst i{width:7px;height:7px;border-radius:50%;background:#3E8E5E;box-shadow:0 0 0 4px rgba(62,142,94,.14)}
+.tcard h3{margin-top:16px;font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.15;letter-spacing:-.015em;font-weight:400}
+.ttx{margin-top:10px;font-size:15px;line-height:1.55;color:var(--ink-soft);max-width:52ch}
+.tcard .tl{margin-top:auto;padding-top:18px;align-self:flex-start;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:none}
+.tcard .tl span{display:inline-block;transition:transform .3s var(--ease)}
+@media(hover:hover){.tcard:hover .tl span{transform:translate(2px,-2px)}}
+@media(max-width:700px){.tgrid{grid-template-columns:1fr}}
+/* ══ mesh backgrounds and calmer, cleaner cards ══ */
+.mesh{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+section[data-mesh]{position:relative;overflow:hidden;isolation:isolate}
+section[data-mesh] > .wrap{position:relative;z-index:1}
+.hero-card{isolation:isolate}
+.hero-card > :not(.mesh){position:absolute;z-index:1}
+.hero-card > .hp{z-index:2}
+.hero-card,section.panel,.close{background-image:none}
+.hfeed::before{display:none}
+/* cards: one quiet surface, a hairline edge, no lift, no glow */
+.stile,.tcard,.price,.bcard,.mstep,.mcard,.cviz,.ov-viz{box-shadow:none!important}
+.stile,.tcard,.price:not(.free),.bcard,.mstep,.mcard{background:#E3E0D6;border:1px solid rgba(27,32,28,.09);border-radius:14px;
+  transition:border-color .25s var(--ease),background-color .25s var(--ease)!important;transform:none!important}
+@media(hover:hover){.stile:hover,.tcard:hover,.price:hover,.bcard:hover,.mstep:hover{border-color:rgba(27,32,28,.28);background:#E6E3DA}
+  html.js .stile.rv.in:hover,.tcard:hover,.bcard:hover{transform:none!important}
+  .stile:hover .smore{transform:none;background:var(--ink);color:var(--wall)}}
+.price.free{border-radius:14px}
+.sviz{background:#EDEBE3;border-radius:9px;box-shadow:none}
+.stile{padding:10px 10px 20px}
+.stile h3,.tcard h3{font-weight:400;letter-spacing:-.01em}
+.swith,.tst{font-size:13px}
+.smore{border-color:rgba(27,32,28,.14)}
+.cviz{background:#E3E0D6;border:1px solid rgba(27,32,28,.08)}
+/* hero tools: a still, short list instead of a running ticker */
+.htrack{animation:none!important;flex-wrap:wrap;width:auto}
+.htrack i:nth-child(n+8){display:none}
+.hmq{-webkit-mask-image:none;mask-image:none}
+.hfeed{background-color:rgba(20,26,24,.55);border-color:rgba(233,231,222,.1)}
+@media(prefers-reduced-motion:reduce){.mesh{opacity:1}}
 </style></head><body>
 NAVBARHERE
 
 <main id="top">
 <div class="hero-track" id="pin">
 <div class="hero-stage">
-<div class="hero-card">
-  <canvas class="rope" id="rope" aria-hidden="true"></canvas><div class="rshade" aria-hidden="true"></div>
+<div class="hero-card" id="hcard" data-mesh=".22">
   <div class="hweek" id="hweek">
     <div class="grid">
       <div class="hrs">HOURSCOL</div>
@@ -1590,7 +1639,7 @@ NAVBARHERE
   </div>
 </div></section>
 
-<section class="panel" id="services"><div class="wrap">
+<section class="panel" id="services" data-mesh=".18" data-mesh-soft><div class="wrap">
   <p class="lab">SERVLABEL</p>
   <h2>SERVHEAD</h2>
   <div class="offer">WHATHERE</div>
@@ -1611,6 +1660,12 @@ NAVBARHERE
   <h2>SYSHEAD</h2>
   <div class="sgrid">SYSHERE</div>
   <p class="sysnote">SYSNOTE</p>
+  <div class="tools" id="tools">
+    <p class="lab">TOOLSLABEL</p>
+    <h2 class="th2">TOOLSHEAD</h2>
+    <p class="intro-l">TOOLSINTRO</p>
+    <div class="tgrid">TOOLSHERE</div>
+  </div>
 </div></section>
 
 <section class="band tint" id="capacity"><div class="wrap">
@@ -1636,7 +1691,7 @@ NAVBARHERE
 
 DIVHERE
 
-<section class="panel" id="commitments"><div class="wrap">
+<section class="panel" id="commitments" data-mesh=".12" data-mesh-soft><div class="wrap">
   <p class="lab">COMLABEL</p>
   <h2>COMHEAD</h2>
   <div class="rules">RULESHERE</div>
@@ -1667,7 +1722,7 @@ DIVHERE
   <div class="accl qa">FAQHERE</div>
 </div></section>
 
-<section class="close" id="contact"><div class="wrap">
+<section class="close" id="contact" data-mesh=".3"><div class="wrap">
   <h2>CLOSEHEAD</h2>
   <p class="lead">CLOSETEXT</p>
   <a class="btn big mag" href="MAILTOHERE">CLOSEBTN</a>
@@ -1725,7 +1780,7 @@ FOOTERHERE
   splitAll();
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(splitAll);
   addEventListener('resize',function(){if(innerWidth===splitW)return;splitW=innerWidth;clearTimeout(splitT);splitT=setTimeout(splitAll,180);});
-  ['.intro-l','.stile','.offer > div','.team > li','.teamnote','.flow','.acc','.sysnote','.ctext > *','.cviz','.stl','.close .lead','.close .btn','.close .cnote','.rules div','.ftg > *']
+  ['.intro-l','.stile','.tcard','.offer > div','.team > li','.teamnote','.flow','.acc','.sysnote','.ctext > *','.cviz','.stl','.close .lead','.close .btn','.close .cnote','.rules div','.ftg > *']
    .forEach(function(sel){$$(sel).forEach(function(n){n.classList.add('rv');n.style.setProperty('--i', Math.min(6,[].indexOf.call(n.parentNode.children,n)));});});
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('in');io.unobserve(t);
       setTimeout(function(){t.classList.add('done');},1700);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
@@ -1736,82 +1791,45 @@ FOOTERHERE
   var hrs=$('#hrs'), target=HOURSVAL, wk=$('#week'), sw=$('#sw'), pin=$('#pin'), man=$$('i.m',wk), maxK=Math.max(1,man.length-1),
       hw=$('#hweek'), hp1=$('#hp1'), hp2=$('#hp2'), hp4=$('#hp4'), hcount=$('#hcount'), hscr=$('#hscroll'), sp=0, lastCleared=-1, lastSw='';
   function panel(el,o,y){el.style.opacity=o.toFixed(3);el.style.transform='translateY('+y.toFixed(1)+'px)';el.style.pointerEvents=o>.6?'auto':'none';}
-  /* hero: loose ends, in 3D. Each thread is a real rope (verlet physics): pinned at the left, it sways, can be pushed by the pointer,
-     and is pulled into the feed, then loosened, then tied into a knot as the page scrolls. Drawn with WebGL, in depth, with a slight camera turn. */
-  var rcv=$('#rope'), ropeP=0, THN=0;
-  (function(){if(!rcv)return;var gl=null;try{gl=rcv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});}catch(e){}if(!gl)return;
-    var card=rcv.parentNode,fd=$('#hfeed'),SM=innerWidth<860,N=SM?12:16,NP=SM?16:22,DPR=Math.min(1.5,window.devicePixelRatio||1),W=0,H=0,R=[],LT=[],
-      mx=-1e4,my=-1e4,rx=0,ry=0,rxs=0,rys=0,vis=true,t0=0,fax=0,fay=0,fah=0,rnd=Math.random,MID=Math.floor(NP*.5);
-    function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;}
-    function prog(v,f){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);return p;}
-    var PR=prog('attribute vec2 a_p;attribute vec4 a_c;attribute float a_e;varying vec4 v_c;varying float v_e;uniform vec2 u_s;void main(){v_c=a_c;v_e=a_e;vec2 c=a_p/u_s*2.-1.;gl_Position=vec4(c.x,-c.y,0.,1.);}',
-      'precision mediump float;varying vec4 v_c;varying float v_e;void main(){float a=v_c.a*(1.-smoothstep(.25,1.,abs(v_e)));gl_FragColor=vec4(v_c.rgb*a,a);}'),
-      PP=prog('attribute vec2 a_p;attribute float a_s;attribute float a_a;varying float v_a;uniform vec2 u_s;uniform float u_d;void main(){v_a=a_a;vec2 c=a_p/u_s*2.-1.;gl_Position=vec4(c.x,-c.y,0.,1.);gl_PointSize=a_s*u_d;}',
-      'precision mediump float;varying float v_a;void main(){vec2 q=gl_PointCoord-.5;float r=length(q)*2.;float g=max(0.,1.-r);float a=v_a*pow(g,2.);vec3 c=mix(vec3(.84,.57,.31),vec3(1.,.92,.8),pow(g,6.));gl_FragColor=vec4(c*a,a);}');
-    var bR=gl.createBuffer(),bP=gl.createBuffer(),VR=new Float32Array(N*(NP-1)*5*6*7),VP=new Float32Array(64*4);
-    var lp=gl.getAttribLocation(PR,'a_p'),lc=gl.getAttribLocation(PR,'a_c'),le=gl.getAttribLocation(PR,'a_e'),us=gl.getUniformLocation(PR,'u_s'),
-      pp=gl.getAttribLocation(PP,'a_p'),ps=gl.getAttribLocation(PP,'a_s'),pa=gl.getAttribLocation(PP,'a_a'),pus=gl.getUniformLocation(PP,'u_s'),pud=gl.getUniformLocation(PP,'u_d');
-    for(var i=0;i<N;i++){var y0=.3+.5*(N>1?i/(N-1):.5)+(rnd()-.5)*.04,r={y0:y0,z:(rnd()-.5)*300,o:rnd()<.3,c:rnd()<.12,w:.3+rnd()*.75,ph:rnd()*6.283,sp:.6+rnd()*.8,lx:.25+rnd()*.45,ly:.12+rnd()*.76,k:N>1?i/(N-1)-.5:0,
-        x:new Float32Array(NP),y:new Float32Array(NP),zz:new Float32Array(NP),ox:new Float32Array(NP),oy:new Float32Array(NP),oz:new Float32Array(NP),ti:0};R.push(r);}
-    THN=N;for(var j=0;j<(SM?5:8);j++)LT.push({i:(rnd()*N)|0,u:rnd(),s:.00009+rnd()*.0001});
-    function seed(){R.forEach(function(r){for(var j=0;j<NP;j++){var u=j/(NP-1),x0=SM?W*.1:W*.38,x=x0+u*(W*r.lx*.5),y=H*r.y0+(H*r.ly-H*r.y0)*u,z=r.z*(1-u*.4);r.x[j]=r.ox[j]=x;r.y[j]=r.oy[j]=y;r.zz[j]=r.oz[j]=z;}});}
-    function size(){W=rcv.clientWidth;H=rcv.clientHeight;rcv.width=Math.round(W*DPR);rcv.height=Math.round(H*DPR);gl.viewport(0,0,rcv.width,rcv.height);
-      var c=card.getBoundingClientRect(),q=fd?fd.getBoundingClientRect():{left:W*.7,top:H*.3,width:W*.25,height:H*.4};
-      if(SM){fax=q.left-c.left+q.width*.5;fay=q.top-c.top+2;fah=q.width*.7;}else{fax=q.left-c.left+2;fay=q.top-c.top+q.height*.5;fah=q.height*.72;}}
-    function ez(x){return x<0?0:x>1?1:x*x*(3-2*x);}
-    function lerp(a,b,t){return a+(b-a)*t;}
-    function pull(r,j,X,Y,Z,s){if(s<=0)return;r.x[j]+=(X-r.x[j])*s;r.y[j]+=(Y-r.y[j])*s;r.zz[j]+=(Z-r.zz[j])*s;}
-    function step(t){var b=ez(clamp((ropeP-.14)/.10)),hero=1-ez(clamp((ropeP-.12)/.12)),load=RM?1:ez((t-t0-300)/2400),tieH=load*hero;
-      for(var i=0;i<N;i++){var r=R[i],ta=ez(clamp((ropeP-(.42+.42*i/Math.max(1,N-1)))/.14));r.ti=Math.max(tieH,ta);
-        var Ax=SM?fax+r.k*fah:fax,Ay=SM?fay:fay+r.k*fah,Kx=W*.5,Ky=H*.42+r.k*H*.05,Ex=W+40,Ey=H*.5+r.k*H*.8,Sx=lerp(SM?W*.1:W*.38,lerp(W*.1,-30,ta),b),Sy=lerp(H*r.y0,H*(.2+.32*(r.k+.5)),b*(1-ta));
-        var Lh=Math.hypot(Ax-Sx,Ay-Sy)*1.06,La=(Math.hypot(Kx-Sx,Ky-Sy)+Math.hypot(Ex-Kx,Ey-Ky))*1.02,seg=lerp(Lh,lerp(W*.52,La,ta),b)/(NP-1);
-        var s1=Math.sin(t*.00045*r.sp+r.ph),s2=Math.cos(t*.00037*r.sp+r.ph*1.3);
-        for(var j=1;j<NP;j++){var vx=(r.x[j]-r.ox[j])*.955,vy=(r.y[j]-r.oy[j])*.955,vz=(r.zz[j]-r.oz[j])*.955;r.ox[j]=r.x[j];r.oy[j]=r.y[j];r.oz[j]=r.zz[j];
-          var fx=Math.sin(t*.0004*r.sp+j*.11+r.ph)*.018*(1-r.ti*.6),fy=Math.cos(t*.00033*r.sp+j*.09+r.ph*1.3)*.025*(1-r.ti*.6)+.012*(1-r.ti)*b,fz=Math.sin(t*.00027+j*.08+r.ph)*.03;
-          var dx=r.x[j]-mx,dy=r.y[j]-my,d=Math.sqrt(dx*dx+dy*dy);if(d<130&&d>.1){var f=(1-d/130)*.9;fx+=dx/d*f;fy+=dy/d*f;}
-          r.x[j]+=vx+fx;r.y[j]+=vy+fy;r.zz[j]+=vz+fz;}
-        var L=NP-1;pull(r,L,W*(.42+.1*r.lx)+s1*30,H*(.25+.6*(r.k+.5))+s2*40,r.z*.6,.006*(1-r.ti)*b+.0008*(1-r.ti)*(1-b));
-        for(var it=0;it<4;it++){r.x[0]=Sx;r.y[0]=Sy;r.zz[0]=r.z;
-          for(j=0;j<L;j++){var ax=r.x[j+1]-r.x[j],ay=r.y[j+1]-r.y[j],az=r.zz[j+1]-r.zz[j],dd=Math.sqrt(ax*ax+ay*ay+az*az)||1,df=(dd-seg)/dd*.5;
-            if(j>0){r.x[j]+=ax*df;r.y[j]+=ay*df;r.zz[j]+=az*df;}else df*=2;r.x[j+1]-=ax*df;r.y[j+1]-=ay*df;r.zz[j+1]-=az*df;}
-          var s2s=seg*1.94;for(j=0;j<L-1;j++){var bx=r.x[j+2]-r.x[j],by=r.y[j+2]-r.y[j],bz=r.zz[j+2]-r.zz[j],bd=Math.sqrt(bx*bx+by*by+bz*bz)||1;if(bd<s2s){var bf=(bd-s2s)/bd*.18;
-            if(j>0){r.x[j]+=bx*bf;r.y[j]+=by*bf;r.zz[j]+=bz*bf;}r.x[j+2]-=bx*bf;r.y[j+2]-=by*bf;r.zz[j+2]-=bz*bf;}}
-          pull(r,L,Ax,Ay,0,tieH*.35);pull(r,MID,Kx,Ky,0,ta*b*.3);pull(r,L,Ex,Ey,r.z*.2,ta*b*.3);}
-        r.x[0]=Sx;r.y[0]=Sy;r.zz[0]=r.z;}}
-    var SX=new Float32Array(NP),SY=new Float32Array(NP),SS=new Float32Array(NP),SUBN=5,CX=new Float32Array(NP*SUBN+1),CY=new Float32Array(NP*SUBN+1),CS=new Float32Array(NP*SUBN+1);
-    function draw(){rxs+=(rx-rxs)*.05;rys+=(ry-rys)*.05;var th=rxs*.16+(ropeP-.5)*.18,ph=rys*.08,ct=Math.cos(th),st=Math.sin(th),cp=Math.cos(ph),sp2=Math.sin(ph),F=1100,cX=W*.5,cY=H*.5,n=0,np=0;
-      for(var i=0;i<N;i++){var r=R[i],t=r.ti;
-        for(var j=0;j<NP;j++){var x=r.x[j]-cX,y=r.y[j]-cY,z=r.zz[j],xr=x*ct+z*st,zr=-x*st+z*ct,yr=y*cp-zr*sp2,zf=y*sp2+zr*cp,s=F/(F+zf);SX[j]=cX+xr*s;SY[j]=cY+yr*s;SS[j]=s;}
-        var cr=lerp(r.o?.84:.88,r.c?.84:.67,t),cg=lerp(r.o?.57:.86,r.c?.57:.77,t),cb=lerp(r.o?.31:.81,r.c?.31:.89,t),al=lerp(r.o?.42:.12,r.c?.5:.3,t);
-        var M=0;for(j=0;j<NP-1;j++){var i0=Math.max(0,j-1),i3=Math.min(NP-1,j+2);for(var u=0;u<SUBN;u++){var tt=u/SUBN,t2=tt*tt,t3=t2*tt,
-            h0=-.5*t3+t2-.5*tt,h1=1.5*t3-2.5*t2+1,h2=-1.5*t3+2*t2+.5*tt,h3=.5*t3-.5*t2;
-            CX[M]=h0*SX[i0]+h1*SX[j]+h2*SX[j+1]+h3*SX[i3];CY[M]=h0*SY[i0]+h1*SY[j]+h2*SY[j+1]+h3*SY[i3];CS[M]=SS[j]+(SS[j+1]-SS[j])*tt;M++;}}
-        CX[M]=SX[NP-1];CY[M]=SY[NP-1];CS[M]=SS[NP-1];M++;
-        for(j=0;j<M-1;j++){var j0=Math.max(0,j-1),j2=Math.min(M-1,j+2),tx0=CX[j+1]-CX[j0],ty0=CY[j+1]-CY[j0],tx1=CX[j2]-CX[j],ty1=CY[j2]-CY[j],l0=Math.hypot(tx0,ty0)||1,l1=Math.hypot(tx1,ty1)||1,
-            w0=r.w*CS[j]+.95,w1=r.w*CS[j+1]+.95,nx0=-ty0/l0*w0,ny0=tx0/l0*w0,nx1=-ty1/l1*w1,ny1=tx1/l1*w1,a0=al*clamp(.25+.75*CS[j]*CS[j]),a1=al*clamp(.25+.75*CS[j+1]*CS[j+1]);
-          var Q=[CX[j]-nx0,CY[j]-ny0,a0,-1, CX[j]+nx0,CY[j]+ny0,a0,1, CX[j+1]-nx1,CY[j+1]-ny1,a1,-1, CX[j+1]-nx1,CY[j+1]-ny1,a1,-1, CX[j]+nx0,CY[j]+ny0,a0,1, CX[j+1]+nx1,CY[j+1]+ny1,a1,1];
-          for(var q=0;q<24;q+=4){VR[n++]=Q[q];VR[n++]=Q[q+1];VR[n++]=cr;VR[n++]=cg;VR[n++]=cb;VR[n++]=Q[q+2];VR[n++]=Q[q+3];}}
-        R[i].sx=SX.slice();R[i].sy=SY.slice();R[i].ss=SS.slice();}
-      for(var k=0;k<LT.length;k++){var lt=LT[k],rr=R[lt.i];if(rr.ti<.75)continue;var fj=lt.u*(NP-1),j1=Math.floor(fj),fr=fj-j1,j3=Math.min(NP-1,j1+1);
-        VP[np++]=lerp(rr.sx[j1],rr.sx[j3],fr);VP[np++]=lerp(rr.sy[j1],rr.sy[j3],fr);VP[np++]=(10+14*Math.sin(lt.u*3.14))*rr.ss[j1];VP[np++]=Math.min(1,(rr.ti-.75)/.25)*Math.min(1,lt.u*6)*Math.min(1,(1-lt.u)*8);}
-      gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);
-      gl.useProgram(PR);gl.uniform2f(us,W,H);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.bindBuffer(gl.ARRAY_BUFFER,bR);gl.bufferData(gl.ARRAY_BUFFER,VR.subarray(0,n),gl.DYNAMIC_DRAW);
-      gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,4,gl.FLOAT,false,28,8);gl.enableVertexAttribArray(le);gl.vertexAttribPointer(le,1,gl.FLOAT,false,28,24);
-      gl.drawArrays(gl.TRIANGLES,0,n/7);gl.disableVertexAttribArray(lc);gl.disableVertexAttribArray(le);
-      if(np){gl.useProgram(PP);gl.uniform2f(pus,W,H);gl.uniform1f(pud,DPR);gl.blendFunc(gl.ONE,gl.ONE);gl.bindBuffer(gl.ARRAY_BUFFER,bP);gl.bufferData(gl.ARRAY_BUFFER,VP.subarray(0,np),gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(pp);gl.vertexAttribPointer(pp,2,gl.FLOAT,false,16,0);gl.enableVertexAttribArray(ps);gl.vertexAttribPointer(ps,1,gl.FLOAT,false,16,8);gl.enableVertexAttribArray(pa);gl.vertexAttribPointer(pa,1,gl.FLOAT,false,16,12);
-        gl.drawArrays(gl.POINTS,0,np/4);gl.disableVertexAttribArray(ps);gl.disableVertexAttribArray(pa);}}
-    var acc=0,lastT=0;
-    function tick(now){if(!vis||d.hidden){lastT=0;return;}if(!t0)t0=now;acc+=lastT?Math.min(64,now-lastT):16;lastT=now;
-      while(acc>=16){step(now);for(var k=0;k<LT.length;k++){var q=LT[k];q.u+=q.s*16;if(q.u>1){q.u=0;q.i=(Math.random()*N)|0;}}acc-=16;}
-      draw();requestAnimationFrame(tick);}
-    size();seed();addEventListener('resize',function(){size();if(RM){for(var k=0;k<240;k++)step(1e6);draw();}});
-    if(RM){for(var k=0;k<240;k++)step(1e6);draw();return;}
-    card.addEventListener('pointermove',function(e){var c=card.getBoundingClientRect();mx=e.clientX-c.left;my=e.clientY-c.top;rx=mx/c.width-.5;ry=my/c.height-.5;},{passive:true});
-    card.addEventListener('pointerleave',function(){mx=my=-1e4;rx=ry=0;});
-    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!vis){vis=true;lastT=0;requestAnimationFrame(tick);}vis=v;},{threshold:0}).observe(rcv);
-    d.addEventListener('visibilitychange',function(){if(!d.hidden&&vis){lastT=0;requestAnimationFrame(tick);}});
-    setTimeout(size,600);requestAnimationFrame(tick);})();
+  var rcv=null, ropeP=0, THN=0;
+  /* mesh drift: a slow WebGL gradient in the studio's colours (ink, door blue, ochre, wall), behind the dark panels.
+     Drawn at half resolution, only while on screen, and still under reduced motion. The hero's version warms up
+     in "a week, before" and cools to blue in "a week, after". */
+  var MESH=[];
+  (function(){var FS='precision mediump float;uniform vec2 r;uniform float t,o,k;'+
+      'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+      'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}'+
+      'float b(vec2 q,vec2 c,float s){vec2 d=q-c;return exp(-dot(d,d)*s);}'+
+      'void main(){vec2 uv=gl_FragCoord.xy/r;float ar=r.x/r.y;vec2 q=vec2(uv.x*ar,uv.y);float T=t*.035;'+
+      'vec2 w=vec2(n(q*1.4+vec2(T,0.)),n(q*1.4+vec2(0.,-T)+7.));q+=(w-.5)*.55;'+
+      'vec3 ink=vec3(.106,.125,.110),blu=vec3(.169,.298,.435),och=vec3(.706,.455,.227),wal=vec3(.914,.906,.871);'+
+      'vec3 c=ink*.82;'+
+      'c=mix(c,blu,b(q,vec2(ar*(.78+.10*sin(T*1.3)),.82+.10*cos(T)),2.2)*.85*k);'+
+      'c=mix(c,blu*.75,b(q,vec2(ar*(.22+.12*cos(T*.9)),.15+.10*sin(T*1.2)),2.6)*.6*k);'+
+      'c=mix(c,och,b(q,vec2(ar*(.35+.15*sin(T*.8+1.)),.35+.12*cos(T*1.4)),3.2)*o*k);'+
+      'c=mix(c,wal,b(q,vec2(ar*(.62+.08*cos(T*1.1)),.62+.08*sin(T*.7)),9.)*.07*k);'+
+      'c*=.82+.18*smoothstep(1.25,.2,length(uv-.5));'+
+      'c+=(h(gl_FragCoord.xy+fract(t)*91.)-.5)*.035;gl_FragColor=vec4(c,1.);}',
+      VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    $$('[data-mesh]').forEach(function(host){var cv=d.createElement('canvas');cv.className='mesh';cv.setAttribute('aria-hidden','true');host.insertBefore(cv,host.firstChild);
+      var gl=null;try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,powerPreference:'low-power'});}catch(e){}if(!gl){cv.remove();return;}if(host.id==='hcard')window.HM=null;
+      function sh(ty,src){var s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+      var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+      var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      var la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+      var ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),uo=gl.getUniformLocation(pr,'o'),uk=gl.getUniformLocation(pr,'k'),
+        m={el:cv,host:host,on:false,o:+(host.getAttribute('data-mesh')||.35),k:host.hasAttribute('data-mesh-soft')?.7:1,seed:Math.random()*80};
+      m.size=function(){var s=.5*Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(2,Math.round(cv.clientWidth*s));cv.height=Math.max(2,Math.round(cv.clientHeight*s));gl.viewport(0,0,cv.width,cv.height);};
+      m.draw=function(now){gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,now/1000+m.seed);gl.uniform1f(uo,m.o);gl.uniform1f(uk,m.k);gl.drawArrays(gl.TRIANGLES,0,3);};
+      m.size();MESH.push(m);if(host.id==='hcard')window.HM=m;
+      new IntersectionObserver(function(es){m.on=es[0].isIntersecting;if(m.on)window.meshGo();},{threshold:0}).observe(host);});
+    var run=false,lastM=0;
+    function meshTick(now){var any=false;if(!d.hidden){for(var i=0;i<MESH.length;i++)if(MESH[i].on){any=true;if(now-lastM>30||RM)MESH[i].draw(RM?0:now);}if(now-lastM>30)lastM=now;}
+      if(any&&!RM)requestAnimationFrame(meshTick);else run=false;}
+    window.meshGo=function(){if(RM){MESH.forEach(function(m){m.draw(0);});return;}if(!run){run=true;requestAnimationFrame(meshTick);}};
+    addEventListener('resize',function(){MESH.forEach(function(m){m.size();m.draw(RM?0:performance.now());});});
+    d.addEventListener('visibilitychange',function(){if(!d.hidden)window.meshGo();});
+    window.meshGo();})();
 
   /* overlap: three fields of points that meet in the middle; the one being read is darker */
   (function(){var cv=$('#ovc');if(!cv||!cv.getContext)return;var cx=cv.getContext('2d'),W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1),pts=[],act=0,vis=false,t0=0,
@@ -1856,7 +1874,7 @@ FOOTERHERE
   hfi=HFMAX;hfTimes();hfHours=Math.round(target*.4);hfh.textContent=RM?target:hfHours;
 
   function heroPaint(p){
-    ropeP=p;
+    ropeP=p;if(window.HM)HM.o=.22+.5*clamp((p-.18)/.14)*(1-clamp((p-.5)/.3));
     var o1=1-clamp((p-.14)/.10); panel(hp1,o1,-26*(1-o1));
     var i2=clamp((p-.26)/.08), x2=1-clamp((p-.44)/.12); panel(hp2,Math.min(i2,x2),26*(1-i2)-26*(1-x2));
     var o4=clamp((p-.88)/.10); panel(hp4,o4,26*(1-o4));
@@ -2234,7 +2252,8 @@ HTML = (HTML.replace("HEADLINE", HEAD_HTML).replace("INTROHERE", e(INTRO)).repla
             .replace("FAQLABEL", e(FAQ_LABEL)).replace("FAQHEAD", e(FAQ_HEAD)).replace("CLOSEHEAD", e(CLOSE_HEAD)).replace("CLOSETEXT", e(CLOSE_TEXT)).replace("CLOSEBTN", e(CLOSE_BTN)).replace("CLOSENOTE", e(CLOSE_NOTE))
             .replace("DAYSHERE", DAYLBL).replace("HOURSCOL", HOURS_COL).replace("WHATHERE", what)
             .replace("CASESHERE", cases).replace("WINDEXHERE", windex).replace("HOWHERE", how)
-            .replace("AGENTSHERE", agents).replace("CONNECTSHERE", connects).replace("MAILTOHERE", MAILTO).replace("MAILLINE", MAILLINE).replace("FOOTERHERE", footer_html("")).replace("NAVBARHERE", nav_html("")).replace("STMTHERE", " ".join('<span style="--i:%d">%s</span>' % (i, e(w)) for i, w in enumerate(STATEMENT.split()))).replace("CTANOTE", e(CTA_NOTE)).replace("CTACONNECT", e(CTA_CONNECT)).replace("DAYHOURS", json.dumps(DAY_HOURS)).replace("CONNINTRO", e(CONNECT_INTRO)).replace("CONNLABEL", e(CONNECT_LABEL)).replace("ANYNOTE", e(ANY_NOTE)).replace("CONNHEAD", e(CONNECT_HEAD)).replace("CONNNOTE", e(CONNECT_NOTE)).replace("FLOWHERE", flow).replace("RULESHERE", rules).replace("SYSHERE", systems).replace("FAQHERE", faq).replace("ENSOHERE", HEROMARK).replace("LDHERE", LD).replace("OGTITLEHERE", e(OG_TITLE)).replace("OGDESCHERE", e(OG_DESC)).replace("OGALTHERE", e(OG_ALT)).replace("TITLEHERE", e(TITLE)).replace("DESCHERE", e(DESC)).replace("SITEHERE", SITE).replace("HOURSVAL", str(HOURS)))
+            .replace("AGENTSHERE", agents).replace("CONNECTSHERE", connects).replace("MAILTOHERE", MAILTO).replace("MAILLINE", MAILLINE).replace("FOOTERHERE", footer_html("")).replace("NAVBARHERE", nav_html("")).replace("STMTHERE", " ".join('<span style="--i:%d">%s</span>' % (i, e(w)) for i, w in enumerate(STATEMENT.split()))).replace("CTANOTE", e(CTA_NOTE)).replace("CTACONNECT", e(CTA_CONNECT)).replace("DAYHOURS", json.dumps(DAY_HOURS)).replace("CONNINTRO", e(CONNECT_INTRO)).replace("CONNLABEL", e(CONNECT_LABEL)).replace("ANYNOTE", e(ANY_NOTE)).replace("CONNHEAD", e(CONNECT_HEAD)).replace("CONNNOTE", e(CONNECT_NOTE)).replace("FLOWHERE", flow).replace("RULESHERE", rules).replace("SYSHERE", systems).replace("TOOLSLABEL", e(TOOLS_LABEL)).replace("TOOLSHEAD", e(TOOLS_HEAD)).replace("TOOLSINTRO", e(TOOLS_INTRO))
+            .replace("TOOLSHERE", "".join('<article class="tcard"><p class="tst"><i></i>%s</p><h3>%s</h3><p class="ttx">%s</p><a class="tl" href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true"> &#8599;</span></a></article>' % (e(TOOLS_STATUS), e(n), e(t), e(u), e(TOOLS_LINK_TEXT)) for n, t, u in TOOLS)).replace("FAQHERE", faq).replace("ENSOHERE", HEROMARK).replace("LDHERE", LD).replace("OGTITLEHERE", e(OG_TITLE)).replace("OGDESCHERE", e(OG_DESC)).replace("OGALTHERE", e(OG_ALT)).replace("TITLEHERE", e(TITLE)).replace("DESCHERE", e(DESC)).replace("SITEHERE", SITE).replace("HOURSVAL", str(HOURS)))
 HTML = HTML.replace("DIVHERE", "").replace("FORMEMAIL", EMAIL).replace("FORMACTION", FORM_ACTION)   # the animated cell dividers are removed in the v2 structure
 open("../index.html","w").write(HTML)
 open("../llms.txt","w").write(LLMS)
