@@ -1740,7 +1740,7 @@ FOOTERHERE
      and is pulled into the feed, then loosened, then tied into a knot as the page scrolls. Drawn with WebGL, in depth, with a slight camera turn. */
   var rcv=$('#rope'), ropeP=0, THN=0;
   (function(){if(!rcv)return;var gl=null;try{gl=rcv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});}catch(e){}if(!gl)return;
-    var card=rcv.parentNode,fd=$('#hfeed'),SM=innerWidth<860,N=SM?22:38,NP=SM?16:22,DPR=Math.min(1.5,window.devicePixelRatio||1),W=0,H=0,R=[],LT=[],
+    var card=rcv.parentNode,fd=$('#hfeed'),SM=innerWidth<860,N=SM?12:16,NP=SM?16:22,DPR=Math.min(1.5,window.devicePixelRatio||1),W=0,H=0,R=[],LT=[],
       mx=-1e4,my=-1e4,rx=0,ry=0,rxs=0,rys=0,vis=true,t0=0,fax=0,fay=0,fah=0,rnd=Math.random,MID=Math.floor(NP*.5);
     function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;}
     function prog(v,f){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);return p;}
@@ -1751,10 +1751,10 @@ FOOTERHERE
     var bR=gl.createBuffer(),bP=gl.createBuffer(),VR=new Float32Array(N*(NP-1)*5*6*7),VP=new Float32Array(64*4);
     var lp=gl.getAttribLocation(PR,'a_p'),lc=gl.getAttribLocation(PR,'a_c'),le=gl.getAttribLocation(PR,'a_e'),us=gl.getUniformLocation(PR,'u_s'),
       pp=gl.getAttribLocation(PP,'a_p'),ps=gl.getAttribLocation(PP,'a_s'),pa=gl.getAttribLocation(PP,'a_a'),pus=gl.getUniformLocation(PP,'u_s'),pud=gl.getUniformLocation(PP,'u_d');
-    for(var i=0;i<N;i++){var y0=.04+.92*rnd(),r={y0:y0,z:(rnd()-.5)*520,o:rnd()<.45,c:rnd()<.16,w:.3+rnd()*.75,ph:rnd()*6.283,sp:.6+rnd()*.8,lx:.25+rnd()*.45,ly:.12+rnd()*.76,k:N>1?i/(N-1)-.5:0,
+    for(var i=0;i<N;i++){var y0=.3+.5*(N>1?i/(N-1):.5)+(rnd()-.5)*.04,r={y0:y0,z:(rnd()-.5)*300,o:rnd()<.3,c:rnd()<.12,w:.3+rnd()*.75,ph:rnd()*6.283,sp:.6+rnd()*.8,lx:.25+rnd()*.45,ly:.12+rnd()*.76,k:N>1?i/(N-1)-.5:0,
         x:new Float32Array(NP),y:new Float32Array(NP),zz:new Float32Array(NP),ox:new Float32Array(NP),oy:new Float32Array(NP),oz:new Float32Array(NP),ti:0};R.push(r);}
-    THN=N;for(var j=0;j<(SM?10:22);j++)LT.push({i:(rnd()*N)|0,u:rnd(),s:.00009+rnd()*.0001});
-    function seed(){R.forEach(function(r){for(var j=0;j<NP;j++){var u=j/(NP-1),x=-30+u*(W*r.lx+30),y=H*r.y0+(H*r.ly-H*r.y0)*u,z=r.z*(1-u*.4);r.x[j]=r.ox[j]=x;r.y[j]=r.oy[j]=y;r.zz[j]=r.oz[j]=z;}});}
+    THN=N;for(var j=0;j<(SM?5:8);j++)LT.push({i:(rnd()*N)|0,u:rnd(),s:.00009+rnd()*.0001});
+    function seed(){R.forEach(function(r){for(var j=0;j<NP;j++){var u=j/(NP-1),x0=SM?W*.1:W*.38,x=x0+u*(W*r.lx*.5),y=H*r.y0+(H*r.ly-H*r.y0)*u,z=r.z*(1-u*.4);r.x[j]=r.ox[j]=x;r.y[j]=r.oy[j]=y;r.zz[j]=r.oz[j]=z;}});}
     function size(){W=rcv.clientWidth;H=rcv.clientHeight;rcv.width=Math.round(W*DPR);rcv.height=Math.round(H*DPR);gl.viewport(0,0,rcv.width,rcv.height);
       var c=card.getBoundingClientRect(),q=fd?fd.getBoundingClientRect():{left:W*.7,top:H*.3,width:W*.25,height:H*.4};
       if(SM){fax=q.left-c.left+q.width*.5;fay=q.top-c.top+2;fah=q.width*.7;}else{fax=q.left-c.left+2;fay=q.top-c.top+q.height*.5;fah=q.height*.72;}}
@@ -1763,14 +1763,14 @@ FOOTERHERE
     function pull(r,j,X,Y,Z,s){if(s<=0)return;r.x[j]+=(X-r.x[j])*s;r.y[j]+=(Y-r.y[j])*s;r.zz[j]+=(Z-r.zz[j])*s;}
     function step(t){var b=ez(clamp((ropeP-.14)/.10)),hero=1-ez(clamp((ropeP-.12)/.12)),load=RM?1:ez((t-t0-300)/2400),tieH=load*hero;
       for(var i=0;i<N;i++){var r=R[i],ta=ez(clamp((ropeP-(.42+.42*i/Math.max(1,N-1)))/.14));r.ti=Math.max(tieH,ta);
-        var Ax=SM?fax+r.k*fah:fax,Ay=SM?fay:fay+r.k*fah,Kx=W*.5,Ky=H*.42+r.k*H*.05,Ex=W+40,Ey=H*.5+r.k*H*.8,Sx=-30,Sy=H*r.y0;
-        var Lh=Math.hypot(Ax-Sx,Ay-Sy)*1.06,La=(Math.hypot(Kx-Sx,Ky-Sy)+Math.hypot(Ex-Kx,Ey-Ky))*1.07,seg=lerp(Lh,La,b)/(NP-1);
+        var Ax=SM?fax+r.k*fah:fax,Ay=SM?fay:fay+r.k*fah,Kx=W*.5,Ky=H*.42+r.k*H*.05,Ex=W+40,Ey=H*.5+r.k*H*.8,Sx=lerp(SM?W*.1:W*.38,lerp(W*.1,-30,ta),b),Sy=lerp(H*r.y0,H*(.2+.32*(r.k+.5)),b*(1-ta));
+        var Lh=Math.hypot(Ax-Sx,Ay-Sy)*1.06,La=(Math.hypot(Kx-Sx,Ky-Sy)+Math.hypot(Ex-Kx,Ey-Ky))*1.02,seg=lerp(Lh,lerp(W*.52,La,ta),b)/(NP-1);
         var s1=Math.sin(t*.00045*r.sp+r.ph),s2=Math.cos(t*.00037*r.sp+r.ph*1.3);
         for(var j=1;j<NP;j++){var vx=(r.x[j]-r.ox[j])*.955,vy=(r.y[j]-r.oy[j])*.955,vz=(r.zz[j]-r.oz[j])*.955;r.ox[j]=r.x[j];r.oy[j]=r.y[j];r.oz[j]=r.zz[j];
-          var fx=Math.sin(t*.0004*r.sp+j*.11+r.ph)*.035*(1-r.ti*.6),fy=Math.cos(t*.00033*r.sp+j*.09+r.ph*1.3)*.05*(1-r.ti*.6),fz=Math.sin(t*.00027+j*.08+r.ph)*.05;
-          var dx=r.x[j]-mx,dy=r.y[j]-my,d=Math.sqrt(dx*dx+dy*dy);if(d<150&&d>.1){var f=(1-d/150)*1.8;fx+=dx/d*f;fy+=dy/d*f;}
+          var fx=Math.sin(t*.0004*r.sp+j*.11+r.ph)*.018*(1-r.ti*.6),fy=Math.cos(t*.00033*r.sp+j*.09+r.ph*1.3)*.025*(1-r.ti*.6)+.012*(1-r.ti)*b,fz=Math.sin(t*.00027+j*.08+r.ph)*.03;
+          var dx=r.x[j]-mx,dy=r.y[j]-my,d=Math.sqrt(dx*dx+dy*dy);if(d<130&&d>.1){var f=(1-d/130)*.9;fx+=dx/d*f;fy+=dy/d*f;}
           r.x[j]+=vx+fx;r.y[j]+=vy+fy;r.zz[j]+=vz+fz;}
-        var L=NP-1;pull(r,L,W*r.lx+s1*40,H*r.ly+s2*50,r.z*.6,.004*(1-r.ti));
+        var L=NP-1;pull(r,L,W*(.42+.1*r.lx)+s1*30,H*(.25+.6*(r.k+.5))+s2*40,r.z*.6,.006*(1-r.ti)*b+.0008*(1-r.ti)*(1-b));
         for(var it=0;it<4;it++){r.x[0]=Sx;r.y[0]=Sy;r.zz[0]=r.z;
           for(j=0;j<L;j++){var ax=r.x[j+1]-r.x[j],ay=r.y[j+1]-r.y[j],az=r.zz[j+1]-r.zz[j],dd=Math.sqrt(ax*ax+ay*ay+az*az)||1,df=(dd-seg)/dd*.5;
             if(j>0){r.x[j]+=ax*df;r.y[j]+=ay*df;r.zz[j]+=az*df;}else df*=2;r.x[j+1]-=ax*df;r.y[j+1]-=ay*df;r.zz[j+1]-=az*df;}
