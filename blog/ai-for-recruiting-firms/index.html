@@ -1515,6 +1515,14 @@ section[data-mesh] > .wrap{position:relative;z-index:1}
 .swipe{display:none;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
 .swipe::after{content:"\2192"}
 section.panel .swipe{color:rgba(233,231,222,.6)}
+/* ── no dash bullets anywhere: plain lists separated by hairlines ── */
+.ex li::before,.lp .pts li::before,.bshort li::before{content:none!important;display:none!important}
+.ex li,.lp .pts li,.bshort li{padding-left:0!important}
+.ex{gap:0!important}
+.ex li{padding:9px 0!important;border-top:1px solid rgba(233,231,222,.12)}
+.lp .pts{gap:0!important}.lp .pts li{padding:12px 0!important;border-top:1px solid var(--sand)}
+.bshort ul{gap:0!important}.bshort li{padding:10px 0!important;border-top:1px solid rgba(27,32,28,.1)}
+.bshort li:first-child,.lp .pts li:first-child{border-top:0}
 
 .lphero{padding:clamp(48px,9vh,110px) 0 clamp(28px,5vh,56px)}
 .crumb{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:clamp(20px,3.4vh,36px)}

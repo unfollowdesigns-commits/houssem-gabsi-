@@ -1631,6 +1631,14 @@ section[data-mesh] > .wrap{position:relative;z-index:1}
 .swipe{display:none;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
 .swipe::after{content:"\\2192"}
 section.panel .swipe{color:rgba(233,231,222,.6)}
+/* ── no dash bullets anywhere: plain lists separated by hairlines ── */
+.ex li::before,.lp .pts li::before,.bshort li::before{content:none!important;display:none!important}
+.ex li,.lp .pts li,.bshort li{padding-left:0!important}
+.ex{gap:0!important}
+.ex li{padding:9px 0!important;border-top:1px solid rgba(233,231,222,.12)}
+.lp .pts{gap:0!important}.lp .pts li{padding:12px 0!important;border-top:1px solid var(--sand)}
+.bshort ul{gap:0!important}.bshort li{padding:10px 0!important;border-top:1px solid rgba(27,32,28,.1)}
+.bshort li:first-child,.lp .pts li:first-child{border-top:0}
 </style></head><body>
 NAVBARHERE
 
@@ -1743,7 +1751,7 @@ NAVBARHERE
   <h2>CAPHEAD</h2>
   <p class="intro-l">CAPINTRO</p>
   <div class="day" id="day" aria-hidden="true">
-    <div class="dayhd"><b id="clk">00:00</b><span><i id="dn">0</i> tasks handled, <i id="do">0</i> outside office hours</span></div>
+    <div class="dayhd"><b id="clk">00:00</b><span><i id="dn">0 tasks</i> handled, <i id="do">0</i> outside office hours</span></div>
     <div class="dayline"><i class="office"></i><i class="now" id="dnow"></i></div>
     <div class="dayax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
   </div>
@@ -1984,13 +1992,13 @@ FOOTERHERE
     SCH.forEach(function(hs,i){hs.forEach(function(h){var x=d.createElement('i');x.className='ev';x.style.left=(h/24*100)+'%';dl.appendChild(x);evs.push({h:h,i:i,x:x});});});
     evs.sort(function(a,b){return a.h-b.h;});
     function two(n){return (n<10?'0':'')+n;}
-    function fire(v,quiet){v.x.classList.add('on');dc++;if(v.h<9||v.h>=18)dco++;dn.textContent=dc;dout.textContent=dco;
+    function fire(v,quiet){v.x.classList.add('on');dc++;if(v.h<9||v.h>=18)dco++;dn.textContent=dc+(dc===1?' task':' tasks');dout.textContent=dco;
       if(!quiet&&crew[v.i]){var t=crew[v.i];t.classList.add('hit');setTimeout(function(){t.classList.remove('hit');},1100);}}
     if(RM){evs.forEach(function(v){fire(v,true);});clk.textContent='24:00';dnow.style.left='100%';}
     else{new IntersectionObserver(function(es){dvis=es[0].isIntersecting;},{threshold:.2}).observe(day);
       (function tick(now){var step=dlast?now-dlast:0;dlast=now;
         if(dvis&&!d.hidden){dt0+=Math.min(step,100);
-          if(dt0>DUR+2600){dt0=0;di=0;dc=0;dco=0;dn.textContent=0;dout.textContent=0;evs.forEach(function(v){v.x.classList.remove('on');});}
+          if(dt0>DUR+2600){dt0=0;di=0;dc=0;dco=0;dn.textContent='0 tasks';dout.textContent=0;evs.forEach(function(v){v.x.classList.remove('on');});}
           var h=Math.min(24,dt0/DUR*24);clk.textContent=h>=24?'24:00':two(Math.floor(h))+':'+two(Math.floor((h%1)*6)*10);dnow.style.left=(h/24*100)+'%';
           while(di<evs.length&&evs[di].h<=h){fire(evs[di++]);}}
         requestAnimationFrame(tick);})(0);}}
