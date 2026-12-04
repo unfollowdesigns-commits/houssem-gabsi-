@@ -231,7 +231,7 @@ FAQ = [
 CLOSE_HEAD = "Find the loose ends in the week."
 CLOSE_TEXT = "Send a line about the firm. A one-page review comes back, free, with the first three places to look."
 CLOSE_BTN = "Request a free review"
-CLOSE_NOTE = "A reply within 24 hours."
+CLOSE_NOTE = "The reply comes from Houssem himself."
 
 # ── footer, page title and description ──
 FOOT_DESC = ("Loose Ends is a one-person studio run by Houssem Gabsi. It builds websites, automation and content systems "

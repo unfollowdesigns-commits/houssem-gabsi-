@@ -224,30 +224,6 @@ Four tools built by Loose Ends and published on the Apify Store, where agencies 
 - **[App Store Reviews Report](https://apify.com/devfou/app-review-report)** App Store reviews turned into a report: the top complaints with quotes, ratings by version and month, and what users love. Live. Free during launch.
 - **[Clean Website Screenshots](https://apify.com/devfou/clean-website-screenshots)** Full-page captures on desktop and phone, with cookie banners and chat bubbles removed. Live. Free during launch.
 
-## A small team that answers like a large one.
-
-None of these are people. Each is a routine that now runs by itself, with someone approving the result.
-
-- Responds to enquiries, at any hour.
-- Follows up on unpaid invoices, on a set schedule.
-- Screens every application, before anyone opens it.
-- Confirms bookings, as they are made.
-- Prepares first drafts, in your voice.
-- Publishes on schedule, every week.
-- Sends the weekly figures, to the people who need them.
-- Files documents, in the right place, every time.
-
-## One enquiry, handled before anyone opens it.
-
-From the form to a reply ready for approval, with no manual step.
-
-1. A client submits your enquiry form
-2. Read and categorised
-3. Recorded in your system
-4. Reply drafted in your voice
-5. Added to the weekly report
-6. Ready for your approval
-
 ## What holds on every engagement.
 
 - **One price, agreed in advance.** Confirmed in writing before work begins. If the scope grows, the new price is agreed before the additional work starts.
@@ -314,7 +290,7 @@ Anywhere. Most of the work is for clients abroad, in English, French or Arabic. 
 
 Send a line about the firm. A one-page review comes back, free, with the first three places to look.
 
-A reply within 24 hours.
+The reply comes from Houssem himself.
 
 Request it from the contact section of the site: https://houssem-gabsi.vercel.app/#contact
 

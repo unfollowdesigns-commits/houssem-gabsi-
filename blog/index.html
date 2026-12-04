@@ -1644,6 +1644,15 @@ section.panel .swipe{color:rgba(233,231,222,.6)}
 .lp .pts{gap:0!important}.lp .pts li{padding:12px 0!important;border-top:1px solid var(--sand)}
 .bshort ul{gap:0!important}.bshort li{padding:10px 0!important;border-top:1px solid rgba(27,32,28,.1)}
 .bshort li:first-child,.lp .pts li:first-child{border-top:0}
+/* ── quieter type: small capitals only on section labels ── */
+.how .tag,.c-min .idx{display:none!important}
+.htools > span{display:none}
+.ctext .meta,.chd .meta,.pl,.card .pl,.price h3,.mlab,.sd-lab,.bcard small,.mfeat small,.mstep small,.mkind,.hf-s,.tst,.mstat small,.wk-side dt,.crumb,.ov-l{
+  text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important;font-weight:500}
+.bcard small,.mfeat small{color:var(--ochre)}
+.hf-s{font-size:12px!important;opacity:.7}
+#connections .team li > svg,#connections .team li .ic{display:none!important}
+#connections .team li{padding-top:18px}
 
 .lphero{padding:clamp(48px,9vh,110px) 0 clamp(28px,5vh,56px)}
 .crumb{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:clamp(20px,3.4vh,36px)}
@@ -1725,7 +1734,7 @@ addEventListener('scroll',function(){if(cur&&!fine)return;if(cur&&fine&&scrollY>
   <h2>Find the loose ends in the week.</h2>
   <p class="lead">Send a line about the firm. A one-page review comes back, free, with the first three places to look.</p>
   <a class="btn big" href="#contact">Request a free review</a>
-  <p class="cnote">A reply within 24 hours.</p>
+  <p class="cnote">The reply comes from Houssem himself.</p>
   <p class="lead">Contact details will be added here shortly.</p>
 </div></section>
 </main>
@@ -1740,7 +1749,7 @@ addEventListener('scroll',function(){if(cur&&!fine)return;if(cur&&fine&&scrollY>
     <button type="button" class="sx-x" data-fclose aria-label="Close">&times;</button>
     <p class="lab">Free review</p>
     <h2 id="fx-t">Send a line about the firm.</h2>
-    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. A reply within 24 hours.</p>
+    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. The reply comes from Houssem himself.</p>
     <div class="fx-row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
     <label>Firm<input name="firm" autocomplete="organization"></label>
     <fieldset><legend>Interested in</legend><div class="fx-chips">
@@ -1770,7 +1779,7 @@ addEventListener('scroll',function(){if(cur&&!fine)return;if(cur&&fine&&scrollY>
     var t=[].map.call(f.querySelectorAll('[name=topic]:checked'),function(x){return x.value;}).join(', ');
     var body='Name: '+f.name.value+'\nEmail: '+f.email.value+'\nFirm: '+f.firm.value+'\nInterested in: '+t+'\nSource: '+f.source.value+'\n\n'+f.brief.value;
     if(ACT.indexOf('http')===0){fetch(ACT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
-        m.textContent=r.ok?'Thank you. A reply comes within 24 hours.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
+        m.textContent=r.ok?'Thank you. Houssem will reply himself.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
 })();</script>

@@ -187,11 +187,7 @@ def _md():
     L += ["", "## " + STUDIO_HEAD, "", STUDIO_INTRO, ""] + ["- **%s.** %s" % (a, b) for a, b in STUDIO_STEPS]
     L += ["", "## " + TOOLS_HEAD, "", TOOLS_INTRO, ""]
     L += ["- **[%s](%s)** %s %s" % (n, u, t, TOOLS_STATUS) for n, t, u in TOOLS]
-    L += ["", "## " + CAPACITY_HEAD, "", CAPACITY_INTRO, ""]
-    L += ["- %s, %s." % (a, b) for a,b in AGENTS]
-    L += ["", "## " + ENQUIRY_HEAD, "", ENQUIRY_INTRO, "", "1. " + FLOW_TRIGGER]
-    L += ["%d. %s" % (i+2, x) for i,x in enumerate(FLOW_STEPS)]
-    L += ["%d. %s" % (len(FLOW_STEPS)+2, FLOW_END), "", "## " + COMMIT_HEAD, ""]
+    L += ["", "## " + COMMIT_HEAD, ""]
     L += ["- **%s** %s" % (a, b) for a,b in RULES]
     L += ["", "## " + PROCESS_HEAD, "", PROCESS_INTRO, ""]
     L += ["%d. **%s** %s (%s)" % (i+1, a, b, t) for i,(a,b,t) in enumerate(HOW)]
@@ -1639,6 +1635,15 @@ section.panel .swipe{color:rgba(233,231,222,.6)}
 .lp .pts{gap:0!important}.lp .pts li{padding:12px 0!important;border-top:1px solid var(--sand)}
 .bshort ul{gap:0!important}.bshort li{padding:10px 0!important;border-top:1px solid rgba(27,32,28,.1)}
 .bshort li:first-child,.lp .pts li:first-child{border-top:0}
+/* ── quieter type: small capitals only on section labels ── */
+.how .tag,.c-min .idx{display:none!important}
+.htools > span{display:none}
+.ctext .meta,.chd .meta,.pl,.card .pl,.price h3,.mlab,.sd-lab,.bcard small,.mfeat small,.mstep small,.mkind,.hf-s,.tst,.mstat small,.wk-side dt,.crumb,.ov-l{
+  text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important;font-weight:500}
+.bcard small,.mfeat small{color:var(--ochre)}
+.hf-s{font-size:12px!important;opacity:.7}
+#connections .team li > svg,#connections .team li .ic{display:none!important}
+#connections .team li{padding-top:18px}
 </style></head><body>
 NAVBARHERE
 
@@ -1693,20 +1698,7 @@ NAVBARHERE
   <ol class="ststeps">STUDIOSTEPS</ol>
 </div></section>
 
-<section id="overlap"><div class="wrap">
-  <p class="lab">How the studio works</p>
-  <h2>Websites, connections and AI, done by the same hands.</h2>
-  <p class="intro-l">Most firms get the website from one agency, the automation from a freelancer and the AI advice from someone else. Then the three never quite fit together. Here it's one person doing all of it, so they do.</p>
-  <div class="ov">
-    <div class="ov-viz" aria-hidden="true"><canvas id="ovc"></canvas><span class="ov-l l0">Build</span><span class="ov-l l1">Connect</span><span class="ov-l l2">Automate</span><span class="ov-pill">Loose Ends</span></div>
-    <ol class="ov-list">
-      <li class="on"><h3>Websites people actually use.</h3><p>Sites, shops, booking pages and dashboards, designed and written to sound like the firm, then built to last.</p></li>
-      <li><h3>Tools that talk to each other.</h3><p>Email, calendar, Slack, the recruiting system, the shop. Linked with Claude connectors (MCP), or a custom API when there isn't one, so nobody copies data from one window to another.</p></li>
-      <li><h3>Assistants that do the repeated work.</h3><p>Claude set up on the firm's own data, with a skill for each task the team keeps redoing. It drafts. Someone on the team decides.</p></li>
-      <li class="ov-end"><p>A website is more useful when it feeds the inbox. An assistant is more useful when it can see the calendar. That's the whole idea.</p></li>
-    </ol>
-  </div>
-</div></section>
+
 
 <section id="work"><div class="wrap">
   <p class="lab">WORKLABEL</p>
@@ -1730,7 +1722,6 @@ NAVBARHERE
   <p class="intro-l">CONNINTRO</p>
   <ul class="team">CONNECTSHERE</ul><p class="swipe" aria-hidden="true">Swipe</p>
   <p class="teamnote">CONNNOTE <a class="tl" href="/mcp-integrations/">How MCP integrations work</a></p>
-  <div class="ctarow"><p>CTACONNECT</p><a class="btn" href="MAILTOHERE">Request a free review</a><span>CTANOTE</span></div>
 </div></section>
 
 <section id="systems"><div class="wrap">
@@ -1746,25 +1737,9 @@ NAVBARHERE
   </div>
 </div></section>
 
-<section class="band tint" id="capacity"><div class="wrap">
-  <p class="lab">CAPLABEL</p>
-  <h2>CAPHEAD</h2>
-  <p class="intro-l">CAPINTRO</p>
-  <div class="day" id="day" aria-hidden="true">
-    <div class="dayhd"><b id="clk">00:00</b><span><i id="dn">0 tasks</i> handled, <i id="do">0</i> outside office hours</span></div>
-    <div class="dayline"><i class="office"></i><i class="now" id="dnow"></i></div>
-    <div class="dayax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-  </div>
-  <ul class="team live" id="crew">AGENTSHERE</ul>
-  <p class="teamnote">A sample day. The shaded band is office hours.</p>
-</div></section>
 
-<section id="enquiry"><div class="wrap">
-  <p class="lab">ENQLABEL</p>
-  <h2>ENQHEAD</h2>
-  <p class="intro-l">ENQINTRO</p>
-  FLOWHERE
-</div></section>
+
+
 
 
 DIVHERE
@@ -1814,7 +1789,7 @@ DIVHERE
     <button type="button" class="sx-x" data-fclose aria-label="Close">&times;</button>
     <p class="lab">Free review</p>
     <h2 id="fx-t">Send a line about the firm.</h2>
-    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. A reply within 24 hours.</p>
+    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. The reply comes from Houssem himself.</p>
     <div class="fx-row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
     <label>Firm<input name="firm" autocomplete="organization"></label>
     <fieldset><legend>Interested in</legend><div class="fx-chips">
@@ -2072,12 +2047,12 @@ FOOTERHERE
       if(a<0){ind.style.opacity=0;}else{ind.style.opacity=1;ind.style.width=links[a].offsetWidth+'px';ind.style.transform='translateX('+links[a].offsetLeft+'px)';}}
     var w=0;cs.forEach(function(c,i){if(c.getBoundingClientRect().top<vh*.5)w=i;});
     if(w!==wact){wact=w;wi.forEach(function(l,i){l.classList.toggle('on',i===w);});}
-    var r=flow.getBoundingClientRect(), t=clamp((vh*.82-r.top)/(vh*.5)); pf+=(t-pf)*(RM?1:.09);
+    if(flow){var r=flow.getBoundingClientRect(), t=clamp((vh*.82-r.top)/(vh*.5)); pf+=(t-pf)*(RM?1:.09);
     var a1=clamp(pf/.24), a2=clamp((pf-.74)/.24);
     fl[0].style.left=(a1*100)+'%';fl[0].style.opacity=(a1>.02&&a1<.98)?1:0;
     fl[1].style.left=(a2*100)+'%';fl[1].style.opacity=(a2>.02&&a2<.98)?1:0;
     fs.forEach(function(s,i){s.classList.toggle('on',pf>.26+i*.12);});
-    fo.classList.toggle('on',pf>.97);
+    fo.classList.toggle('on',pf>.97);}
     var r2=howl.getBoundingClientRect(), t2=clamp((vh*.86-r2.top)/(vh*.46)); pt+=(t2-pt)*(RM?1:.09);
     if(!SDA)trk.style.transform='scaleX('+pt.toFixed(4)+')';
     if(!RM&&stm){var pr=clamp((vh*.72-stm.getBoundingClientRect().top)/(vh*.5)),n=0;
@@ -2104,7 +2079,7 @@ FOOTERHERE
     var t=[].map.call(f.querySelectorAll('[name=topic]:checked'),function(x){return x.value;}).join(', ');
     var body='Name: '+f.name.value+'\\nEmail: '+f.email.value+'\\nFirm: '+f.firm.value+'\\nInterested in: '+t+'\\nSource: '+f.source.value+'\\n\\n'+f.brief.value;
     if(ACT.indexOf('http')===0){fetch(ACT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
-        m.textContent=r.ok?'Thank you. A reply comes within 24 hours.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
+        m.textContent=r.ok?'Thank you. Houssem will reply himself.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
 })();</script>
@@ -2440,7 +2415,7 @@ for pg in PAGES:
     <button type="button" class="sx-x" data-fclose aria-label="Close">&times;</button>
     <p class="lab">Free review</p>
     <h2 id="fx-t">Send a line about the firm.</h2>
-    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. A reply within 24 hours.</p>
+    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. The reply comes from Houssem himself.</p>
     <div class="fx-row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
     <label>Firm<input name="firm" autocomplete="organization"></label>
     <fieldset><legend>Interested in</legend><div class="fx-chips">
@@ -2470,7 +2445,7 @@ for pg in PAGES:
     var t=[].map.call(f.querySelectorAll('[name=topic]:checked'),function(x){return x.value;}).join(', ');
     var body='Name: '+f.name.value+'\\nEmail: '+f.email.value+'\\nFirm: '+f.firm.value+'\\nInterested in: '+t+'\\nSource: '+f.source.value+'\\n\\n'+f.brief.value;
     if(ACT.indexOf('http')===0){fetch(ACT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
-        m.textContent=r.ok?'Thank you. A reply comes within 24 hours.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
+        m.textContent=r.ok?'Thank you. Houssem will reply himself.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
 })();</script>
@@ -2605,7 +2580,7 @@ for i, po in enumerate(POSTS):
     <button type="button" class="sx-x" data-fclose aria-label="Close">&times;</button>
     <p class="lab">Free review</p>
     <h2 id="fx-t">Send a line about the firm.</h2>
-    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. A reply within 24 hours.</p>
+    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. The reply comes from Houssem himself.</p>
     <div class="fx-row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
     <label>Firm<input name="firm" autocomplete="organization"></label>
     <fieldset><legend>Interested in</legend><div class="fx-chips">
@@ -2635,7 +2610,7 @@ for i, po in enumerate(POSTS):
     var t=[].map.call(f.querySelectorAll('[name=topic]:checked'),function(x){return x.value;}).join(', ');
     var body='Name: '+f.name.value+'\\nEmail: '+f.email.value+'\\nFirm: '+f.firm.value+'\\nInterested in: '+t+'\\nSource: '+f.source.value+'\\n\\n'+f.brief.value;
     if(ACT.indexOf('http')===0){fetch(ACT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
-        m.textContent=r.ok?'Thank you. A reply comes within 24 hours.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
+        m.textContent=r.ok?'Thank you. Houssem will reply himself.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
 })();</script>
@@ -2675,7 +2650,7 @@ if POSTS:
     <button type="button" class="sx-x" data-fclose aria-label="Close">&times;</button>
     <p class="lab">Free review</p>
     <h2 id="fx-t">Send a line about the firm.</h2>
-    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. A reply within 24 hours.</p>
+    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. The reply comes from Houssem himself.</p>
     <div class="fx-row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
     <label>Firm<input name="firm" autocomplete="organization"></label>
     <fieldset><legend>Interested in</legend><div class="fx-chips">
@@ -2705,7 +2680,7 @@ if POSTS:
     var t=[].map.call(f.querySelectorAll('[name=topic]:checked'),function(x){return x.value;}).join(', ');
     var body='Name: '+f.name.value+'\\nEmail: '+f.email.value+'\\nFirm: '+f.firm.value+'\\nInterested in: '+t+'\\nSource: '+f.source.value+'\\n\\n'+f.brief.value;
     if(ACT.indexOf('http')===0){fetch(ACT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
-        m.textContent=r.ok?'Thank you. A reply comes within 24 hours.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
+        m.textContent=r.ok?'Thank you. Houssem will reply himself.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
 })();</script>
