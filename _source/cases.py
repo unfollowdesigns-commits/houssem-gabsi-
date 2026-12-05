@@ -3,9 +3,11 @@
 # Voice rules are in CLAUDE.md.
 
 # ── hero ──
-HEAD_TEXT = "The work a firm repeats every week, rebuilt to run on its own."
-INTRO = ("Loose Ends is a one-person studio. It designs and builds the websites, automations and content systems "
-         "that established firms in the US and Europe work on every day.")
+HEAD_TEXT = "The repetitive half of the week, handled."
+INTRO = ("Loose Ends builds the website, the automations and the AI set-up that answer, confirm, chase and file for a firm, "
+         "with a person approving everything that goes out. A small number of firms at a time, from the first review to long after launch.")
+HERO_EYEBROW = "Websites, automation and AI set-up for established firms"
+HERO_PROOF = "Recent work for an executive search firm in Washington D.C., a nineteenth-century guesthouse, a yoga studio and a video journalist."
 HERO_BTN = "Request a free review"
 HERO_LINK = "See the work"
 # tool names shown under the hero buttons

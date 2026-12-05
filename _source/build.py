@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import html, random
-from cases import (HEAD_TEXT, INTRO, HERO_BTN, HERO_LINK, PANEL2_HEAD, PANEL2_TEXT, COUNTER_TEXT, WEEK_NOTE, STATEMENT, STATEMENT_LINK,
+from cases import (HEAD_TEXT, INTRO, HERO_EYEBROW, HERO_PROOF, HERO_BTN, HERO_LINK, PANEL2_HEAD, PANEL2_TEXT, COUNTER_TEXT, WEEK_NOTE, STATEMENT, STATEMENT_LINK,
     WORK_LABEL, WORK_HEAD, CASES, SERVICES_LABEL, SERVICES_HEAD, WHAT, EXAMPLES, SYSTEMS_LABEL, SYSTEMS_HEAD, SYSTEMS, SYSTEMS_NOTE, SYSTEMS_NOTE_LINK,
     CAPACITY_LABEL, CAPACITY_HEAD, CAPACITY_INTRO, ENQUIRY_LABEL, ENQUIRY_HEAD, ENQUIRY_INTRO, COMMIT_LABEL, COMMIT_HEAD, RULES,
     PROCESS_LABEL, PROCESS_HEAD, PROCESS_INTRO, HOW, FAQ_LABEL, FAQ_HEAD, FAQ, CLOSE_HEAD, CLOSE_TEXT, CLOSE_BTN, CLOSE_NOTE,
@@ -96,7 +96,7 @@ SITE = "https://houssem-gabsi.vercel.app/"
 EMAIL = ""
 FORM_ACTION = ""   # optional: an https form endpoint that receives the enquiry form (for example a Formspree address). Takes priority over EMAIL.   # contact address shown on the site. Left empty for now at Houssem's request. Set it and the review buttons become email links again.
 HEAD = HEAD_TEXT
-HEAD_ACCENT = 3   # how many closing words of the headline take the accent colour
+HEAD_ACCENT = 1   # how many closing words of the headline take the accent colour
 TITLE = PAGE_TITLE
 OG_TITLE = HEAD_TEXT
 DESC = PAGE_DESC
@@ -1622,7 +1622,8 @@ section[data-mesh] > .wrap{position:relative;z-index:1}
   .tools{margin-top:56px;padding-top:32px}
   /* readable small text and tappable links */
   .swith,.tst,.c-min .idx,.mlab,.lab{font-size:12px}
-  .tl,.acch{min-height:40px}
+  .acch{min-height:40px}
+  .tl{display:inline-block;padding:6px 0 2px}
 }
 .swipe{display:none;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
 .swipe::after{content:"\\2192"}
@@ -1644,6 +1645,20 @@ section.panel .swipe{color:rgba(233,231,222,.6)}
 .hf-s{font-size:12px!important;opacity:.7}
 #connections .team li > svg,#connections .team li .ic{display:none!important}
 #connections .team li{padding-top:18px}
+/* ══ hero, conversion version: one screen, no scroll story, one clear offer ══ */
+.hero-track{height:auto!important}
+.hero-stage{position:relative!important;top:auto;height:auto!important}
+.hero-card{position:relative!important;inset:auto!important;margin:var(--inset);height:calc(100vh - 2 * var(--inset));min-height:660px;max-height:980px}
+.hp2,.hp4,.hnote,.hscroll,.hcount,.hweek{display:none!important}
+.hero-card > .hp1{opacity:1!important;transform:none!important;pointer-events:auto!important}
+.heyebrow{font-size:13.5px;font-weight:500;color:#E3A56C;margin-bottom:22px;letter-spacing:.01em}
+.hp1 h1{max-width:12ch;font-size:clamp(2.6rem,min(5.6vw,9vh),5.4rem)}
+.hp1 .sub{max-width:50ch}
+.hproof{margin-top:clamp(26px,3.4vw,40px);max-width:52ch;font-size:13.5px;line-height:1.55;color:rgba(233,231,222,.62);
+  padding-top:18px;border-top:1px solid rgba(233,231,222,.14)}
+.hproof a{color:var(--wall);text-decoration:none;border-bottom:1px solid rgba(233,231,222,.4);margin-left:4px;white-space:nowrap}
+@media(max-width:860px){.hero-card{height:auto;min-height:0;max-height:none}.heyebrow{margin-bottom:14px;font-size:12.5px}}
+@media(max-width:860px) and (max-height:760px){.hproof{display:none}}
 </style></head><body>
 NAVBARHERE
 
@@ -1663,10 +1678,11 @@ NAVBARHERE
   <p class="hcount" id="hcount"><b id="hrs">0</b><span>COUNTERTXT</span></p>
   <div class="hp hp1" id="hp1">
     <div class="htxt">
+    <p class="heyebrow">HEROEYEBROW</p>
     <h1>HEADLINE</h1>
     <p class="sub">INTROHERE</p>
-    <div class="hbtns"><a class="btn" href="MAILTOHERE">HEROBTN</a><a class="tl" href="#work">HEROLINK</a></div>
-    <div class="htools"><span>Works with</span><div class="hmq">HEROTOOLS</div></div>
+    <div class="hbtns"><a class="btn" href="MAILTOHERE">HEROBTN</a><a class="tl" href="#pricing">See pricing</a></div>
+    <p class="hproof">HEROPROOF <a href="#work">See the work</a></p>
     </div>
     <div class="hfeed" id="hfeed" aria-hidden="true">
       <div class="htoast" id="htoast"><span class="ht-k">Needs approval</span><b id="htt">Reply to a new enquiry</b><span class="ht-b" id="htb">Approve</span></div>
@@ -2294,7 +2310,7 @@ faq = "\n".join(
 
 _hw = HEAD.split()
 HEAD_HTML = " ".join('<span%s style="--w:%d">%s</span>' % (' class="hl"' if i >= len(_hw)-HEAD_ACCENT else "", i, e(w)) for i,w in enumerate(_hw))
-HTML = (HTML.replace("HEADLINE", HEAD_HTML).replace("INTROHERE", e(INTRO)).replace("FOOTLINKS", "".join('<a href="/%s/">%s</a>' % (pg["slug"], e(pg["nav"])) for pg in PAGES)).replace("WEEKHERE", WEEK)
+HTML = (HTML.replace("HEADLINE", HEAD_HTML).replace("INTROHERE", e(INTRO)).replace("HEROEYEBROW", e(HERO_EYEBROW)).replace("HEROPROOF", e(HERO_PROOF)).replace("FOOTLINKS", "".join('<a href="/%s/">%s</a>' % (pg["slug"], e(pg["nav"])) for pg in PAGES)).replace("WEEKHERE", WEEK)
             .replace("COUNTERTXT", e(COUNTER_TEXT)).replace("HEROBTN", e(HERO_BTN)).replace("HEROLINK", e(HERO_LINK)).replace("HEROTOOLS", '<span class="htrack">%s</span>' % ("".join("<i>%s</i>" % e(t) for t in HERO_TOOLS) * 2)).replace("PRILABEL", e(PRICING_LABEL)).replace("PRIHEAD", e(PRICING_HEAD)).replace("PRIINTRO", e(PRICING_INTRO)).replace("PRICESHERE", "".join('<div class="price%s"><h3>%s</h3><p class="pr">%s<b>%s</b>%s</p><p>%s</p></div>' % (" free" if v == "Free" else "", e(n), ('<small>%s</small>' % e(u)) if u == "from" else "", e(v), ('<small>%s</small>' % e(u)) if u and u != "from" else "", e(d)) for n, v, u, d in PRICING)).replace("P2HEAD", e(PANEL2_HEAD)).replace("P2TEXT", e(PANEL2_TEXT))
             .replace("WEEKNOTE", e(WEEK_NOTE)).replace("STMTLINK", e(STATEMENT_LINK)).replace("WORKLABEL", e(WORK_LABEL)).replace("WORKHEAD", e(WORK_HEAD))
             .replace("SERVLABEL", e(SERVICES_LABEL)).replace("SERVHEAD", e(SERVICES_HEAD)).replace("SYSLABEL", e(SYSTEMS_LABEL)).replace("SYSHEAD", e(SYSTEMS_HEAD))

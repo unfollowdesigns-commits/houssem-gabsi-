@@ -48,6 +48,7 @@ Keep all of these on the page. Houssem has had to repeat them.
 - The questions section and the hidden structured data are generated from the same list in `cases.py`, so they always match.
 - The page title and search description are set at the end of `cases.py`. The site address is set near the structured data in `build.py`.
 - The wording in `cases.py` was supplied word for word by Houssem (16 Nov 2026). Do not rewrite, shorten or "improve" it.
+- The hero (eyebrow, headline, intro, proof line) was rewritten on Houssem's request on 5 Dec 2026 to bring in clients. The hero is one screen, with no scroll story.
 
 ### Voice rules
 - Headings are full sentences that make a claim and end with a full stop. Category words go in the small label above, never in the heading.

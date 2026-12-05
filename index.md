@@ -1,6 +1,6 @@
-# The work a firm repeats every week, rebuilt to run on its own.
+# The repetitive half of the week, handled.
 
-Loose Ends is a one-person studio. It designs and builds the websites, automations and content systems that established firms in the US and Europe work on every day.
+Loose Ends builds the website, the automations and the AI set-up that answer, confirm, chase and file for a firm, with a person approving everything that goes out. A small number of firms at a time, from the first review to long after launch.
 
 Every firm has work only its people can do, and work that simply has to get done. The second kind fills most of the week: answering, confirming, chasing, retyping. Systems take that part. People keep the judgement, and approve everything that leaves the building.
 
