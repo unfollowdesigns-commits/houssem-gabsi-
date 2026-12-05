@@ -488,7 +488,7 @@
    {
     "h2": "Which tools can the figures come from?",
     "body": [
-     "Most tools a firm already uses can supply figures. Accounting and invoicing tools, Shopify and Etsy for online shops, booking systems, spreadsheets and databases, email, calendars, and recruiting systems such as Loxo. Where a Claude connector exists, the studio uses it. Connectors are built on the Model Context Protocol (MCP), an open standard Anthropic introduced in November 2024 for connecting AI assistants to tools and data.",
+     "Most tools a firm already uses can supply figures. Accounting and invoicing tools, Shopify and Etsy for online shops, booking systems, spreadsheets and databases, email, calendars, and recruiting systems. Where a Claude connector exists, the studio uses it. Connectors are built on the Model Context Protocol (MCP), an open standard Anthropic introduced in November 2024 for connecting AI assistants to tools and data.",
      "Where there's no connector, Loose Ends builds a custom connection to the tool's API. Nothing has to be replaced, and the firm keeps ownership of the code, the accounts and the data."
     ]
    },

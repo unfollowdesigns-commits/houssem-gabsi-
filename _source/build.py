@@ -119,7 +119,7 @@ LD = json.dumps({"@context":"https://schema.org","@graph":[
   **({"email":EMAIL} if EMAIL else {}),
   "areaServed":["United States","Europe"],
   "availableLanguage":LANGS,
-  "knowsAbout":["website design and build","booking systems","dashboards","process automation","invoice and quote follow-up","candidate scoring for recruiting firms","integrations with email, Slack, Loxo and BrightHire","newsletter automation","Shopify and Etsy shops","Substack newsletters","setting up Claude and other AI assistants for teams","search engine optimisation","generative engine optimisation","content systems","social media content","video editing","motion graphics","answer engine optimisation","branding"],
+  "knowsAbout":["website design and build","booking systems","dashboards","process automation","invoice and quote follow-up","candidate scoring for recruiting firms","integrations with email, Slack and recruiting systems","newsletter automation","Shopify and Etsy shops","Substack newsletters","setting up Claude and other AI assistants for teams","search engine optimisation","generative engine optimisation","content systems","social media content","video editing","motion graphics","answer engine optimisation","branding"],
   "priceRange":"$1,500 to $9,000 and up",
   "hasOfferCatalog":{"@type":"OfferCatalog","name":"Services and starting prices","itemListElement":[
     {"@type":"Offer","name":n,"description":d,"priceCurrency":"USD",
@@ -1659,6 +1659,12 @@ section.panel .swipe{color:rgba(233,231,222,.6)}
 .hproof a{color:var(--wall);text-decoration:none;border-bottom:1px solid rgba(233,231,222,.4);margin-left:4px;white-space:nowrap}
 @media(max-width:860px){.hero-card{height:auto;min-height:0;max-height:none}.heyebrow{margin-bottom:14px;font-size:12.5px}}
 @media(max-width:860px) and (max-height:760px){.hproof{display:none}}
+/* ── calm motion: content fades in once, quickly; nothing performs ── */
+html.js h2 .li{transform:none!important;transition:none!important}
+html.js .stp span{color:var(--ink)!important;animation:none!important;transition:none!important}
+html.js .rv,html.js .team li.rv{transform:translateY(12px);transition:opacity .5s var(--ease),transform .6s var(--ease)!important;transition-delay:calc(var(--i,0) * 40ms)!important}
+html.js .rv.in,html.js .team li.rv.in{transform:none}
+.hf-i{transition:opacity .5s var(--ease),transform .6s var(--ease)}
 </style></head><body>
 NAVBARHERE
 
@@ -1804,10 +1810,10 @@ DIVHERE
   <form class="fx-card" id="fxf" role="dialog" aria-modal="true" aria-labelledby="fx-t" novalidate>
     <button type="button" class="sx-x" data-fclose aria-label="Close">&times;</button>
     <p class="lab">Free review</p>
-    <h2 id="fx-t">Send a line about the firm.</h2>
-    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. The reply comes from Houssem himself.</p>
+    <h2 id="fx-t">Tell me about your business.</h2>
+    <p class="fx-sub">I'll send back a free one-page review with the first three things I'd fix. You'll hear from me personally.</p>
     <div class="fx-row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
-    <label>Firm<input name="firm" autocomplete="organization"></label>
+    <label>Business<input name="firm" autocomplete="organization"></label>
     <fieldset><legend>Interested in</legend><div class="fx-chips">
       <label><input type="checkbox" name="topic" value="Websites and online shops"><span>Websites and online shops</span></label>
       <label><input type="checkbox" name="topic" value="Automation"><span>Automation</span></label>
@@ -1816,8 +1822,8 @@ DIVHERE
       <label><input type="checkbox" name="topic" value="Brand and content"><span>Brand and content</span></label>
       <label><input type="checkbox" name="topic" value="Not sure yet"><span>Not sure yet</span></label>
     </div></fieldset>
-    <label>What takes the most time each week?<textarea name="brief" rows="4"></textarea></label>
-    <label>How did the firm find Loose Ends? <small>Optional</small><select name="source"><option value="">Select one</option><option>Search</option><option>An AI assistant</option><option>LinkedIn</option><option>A referral</option><option>Other</option></select></label>
+    <label>What takes up most of your week?<textarea name="brief" rows="4"></textarea></label>
+    <label>How did you find Loose Ends? <small>Optional</small><select name="source"><option value="">Select one</option><option>Search</option><option>An AI assistant</option><option>LinkedIn</option><option>A referral</option><option>Other</option></select></label>
     <div class="fx-foot"><p class="fx-msg" id="fxm" role="status"></p><button type="submit" class="btn">Send</button></div>
   </form>
 </div>
@@ -1996,7 +2002,7 @@ FOOTERHERE
 
   /* systems: each scene plays its loop while it is on screen */
   var tl=$$('.stile').map(function(t,i){return {el:t,on:false,t0:0,off:(i%3)*260,
-      parts:$$('.a',t).map(function(n){return {n:n,t:+n.getAttribute('data-t'),s:false};})};}), tlRun=false, LOOP=6400, HOLD=5600;
+      parts:$$('.a',t).map(function(n){return {n:n,t:+n.getAttribute('data-t'),s:false};})};}), tlRun=false, LOOP=1e12, HOLD=1e12;
   function tlSet(x,v){x.parts.forEach(function(p){var s=typeof v==='number'?(v>=p.t&&v<HOLD):v;if(s!==p.s){p.s=s;p.n.classList.toggle('on',s);}});}
   function tlTick(now){var any=false;if(!d.hidden)tl.forEach(function(x){if(!x.on)return;any=true;var v=now-x.t0;if(v<0)return;tlSet(x,v%LOOP);});
     if(any)requestAnimationFrame(tlTick);else tlRun=false;}
@@ -2095,7 +2101,7 @@ FOOTERHERE
     var t=[].map.call(f.querySelectorAll('[name=topic]:checked'),function(x){return x.value;}).join(', ');
     var body='Name: '+f.name.value+'\\nEmail: '+f.email.value+'\\nFirm: '+f.firm.value+'\\nInterested in: '+t+'\\nSource: '+f.source.value+'\\n\\n'+f.brief.value;
     if(ACT.indexOf('http')===0){fetch(ACT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
-        m.textContent=r.ok?'Thank you. Houssem will reply himself.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
+        m.textContent=r.ok?'Thank you. I will reply personally.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
 })();</script>
@@ -2430,10 +2436,10 @@ for pg in PAGES:
   <form class="fx-card" id="fxf" role="dialog" aria-modal="true" aria-labelledby="fx-t" novalidate>
     <button type="button" class="sx-x" data-fclose aria-label="Close">&times;</button>
     <p class="lab">Free review</p>
-    <h2 id="fx-t">Send a line about the firm.</h2>
-    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. The reply comes from Houssem himself.</p>
+    <h2 id="fx-t">Tell me about your business.</h2>
+    <p class="fx-sub">I'll send back a free one-page review with the first three things I'd fix. You'll hear from me personally.</p>
     <div class="fx-row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
-    <label>Firm<input name="firm" autocomplete="organization"></label>
+    <label>Business<input name="firm" autocomplete="organization"></label>
     <fieldset><legend>Interested in</legend><div class="fx-chips">
       <label><input type="checkbox" name="topic" value="Websites and online shops"><span>Websites and online shops</span></label>
       <label><input type="checkbox" name="topic" value="Automation"><span>Automation</span></label>
@@ -2442,8 +2448,8 @@ for pg in PAGES:
       <label><input type="checkbox" name="topic" value="Brand and content"><span>Brand and content</span></label>
       <label><input type="checkbox" name="topic" value="Not sure yet"><span>Not sure yet</span></label>
     </div></fieldset>
-    <label>What takes the most time each week?<textarea name="brief" rows="4"></textarea></label>
-    <label>How did the firm find Loose Ends? <small>Optional</small><select name="source"><option value="">Select one</option><option>Search</option><option>An AI assistant</option><option>LinkedIn</option><option>A referral</option><option>Other</option></select></label>
+    <label>What takes up most of your week?<textarea name="brief" rows="4"></textarea></label>
+    <label>How did you find Loose Ends? <small>Optional</small><select name="source"><option value="">Select one</option><option>Search</option><option>An AI assistant</option><option>LinkedIn</option><option>A referral</option><option>Other</option></select></label>
     <div class="fx-foot"><p class="fx-msg" id="fxm" role="status"></p><button type="submit" class="btn">Send</button></div>
   </form>
 </div>
@@ -2461,7 +2467,7 @@ for pg in PAGES:
     var t=[].map.call(f.querySelectorAll('[name=topic]:checked'),function(x){return x.value;}).join(', ');
     var body='Name: '+f.name.value+'\\nEmail: '+f.email.value+'\\nFirm: '+f.firm.value+'\\nInterested in: '+t+'\\nSource: '+f.source.value+'\\n\\n'+f.brief.value;
     if(ACT.indexOf('http')===0){fetch(ACT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
-        m.textContent=r.ok?'Thank you. Houssem will reply himself.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
+        m.textContent=r.ok?'Thank you. I will reply personally.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
 })();</script>
@@ -2595,10 +2601,10 @@ for i, po in enumerate(POSTS):
   <form class="fx-card" id="fxf" role="dialog" aria-modal="true" aria-labelledby="fx-t" novalidate>
     <button type="button" class="sx-x" data-fclose aria-label="Close">&times;</button>
     <p class="lab">Free review</p>
-    <h2 id="fx-t">Send a line about the firm.</h2>
-    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. The reply comes from Houssem himself.</p>
+    <h2 id="fx-t">Tell me about your business.</h2>
+    <p class="fx-sub">I'll send back a free one-page review with the first three things I'd fix. You'll hear from me personally.</p>
     <div class="fx-row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
-    <label>Firm<input name="firm" autocomplete="organization"></label>
+    <label>Business<input name="firm" autocomplete="organization"></label>
     <fieldset><legend>Interested in</legend><div class="fx-chips">
       <label><input type="checkbox" name="topic" value="Websites and online shops"><span>Websites and online shops</span></label>
       <label><input type="checkbox" name="topic" value="Automation"><span>Automation</span></label>
@@ -2607,8 +2613,8 @@ for i, po in enumerate(POSTS):
       <label><input type="checkbox" name="topic" value="Brand and content"><span>Brand and content</span></label>
       <label><input type="checkbox" name="topic" value="Not sure yet"><span>Not sure yet</span></label>
     </div></fieldset>
-    <label>What takes the most time each week?<textarea name="brief" rows="4"></textarea></label>
-    <label>How did the firm find Loose Ends? <small>Optional</small><select name="source"><option value="">Select one</option><option>Search</option><option>An AI assistant</option><option>LinkedIn</option><option>A referral</option><option>Other</option></select></label>
+    <label>What takes up most of your week?<textarea name="brief" rows="4"></textarea></label>
+    <label>How did you find Loose Ends? <small>Optional</small><select name="source"><option value="">Select one</option><option>Search</option><option>An AI assistant</option><option>LinkedIn</option><option>A referral</option><option>Other</option></select></label>
     <div class="fx-foot"><p class="fx-msg" id="fxm" role="status"></p><button type="submit" class="btn">Send</button></div>
   </form>
 </div>
@@ -2626,7 +2632,7 @@ for i, po in enumerate(POSTS):
     var t=[].map.call(f.querySelectorAll('[name=topic]:checked'),function(x){return x.value;}).join(', ');
     var body='Name: '+f.name.value+'\\nEmail: '+f.email.value+'\\nFirm: '+f.firm.value+'\\nInterested in: '+t+'\\nSource: '+f.source.value+'\\n\\n'+f.brief.value;
     if(ACT.indexOf('http')===0){fetch(ACT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
-        m.textContent=r.ok?'Thank you. Houssem will reply himself.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
+        m.textContent=r.ok?'Thank you. I will reply personally.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
 })();</script>
@@ -2665,10 +2671,10 @@ if POSTS:
   <form class="fx-card" id="fxf" role="dialog" aria-modal="true" aria-labelledby="fx-t" novalidate>
     <button type="button" class="sx-x" data-fclose aria-label="Close">&times;</button>
     <p class="lab">Free review</p>
-    <h2 id="fx-t">Send a line about the firm.</h2>
-    <p class="fx-sub">A one-page review comes back, free, with the first three places to look. The reply comes from Houssem himself.</p>
+    <h2 id="fx-t">Tell me about your business.</h2>
+    <p class="fx-sub">I'll send back a free one-page review with the first three things I'd fix. You'll hear from me personally.</p>
     <div class="fx-row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
-    <label>Firm<input name="firm" autocomplete="organization"></label>
+    <label>Business<input name="firm" autocomplete="organization"></label>
     <fieldset><legend>Interested in</legend><div class="fx-chips">
       <label><input type="checkbox" name="topic" value="Websites and online shops"><span>Websites and online shops</span></label>
       <label><input type="checkbox" name="topic" value="Automation"><span>Automation</span></label>
@@ -2677,8 +2683,8 @@ if POSTS:
       <label><input type="checkbox" name="topic" value="Brand and content"><span>Brand and content</span></label>
       <label><input type="checkbox" name="topic" value="Not sure yet"><span>Not sure yet</span></label>
     </div></fieldset>
-    <label>What takes the most time each week?<textarea name="brief" rows="4"></textarea></label>
-    <label>How did the firm find Loose Ends? <small>Optional</small><select name="source"><option value="">Select one</option><option>Search</option><option>An AI assistant</option><option>LinkedIn</option><option>A referral</option><option>Other</option></select></label>
+    <label>What takes up most of your week?<textarea name="brief" rows="4"></textarea></label>
+    <label>How did you find Loose Ends? <small>Optional</small><select name="source"><option value="">Select one</option><option>Search</option><option>An AI assistant</option><option>LinkedIn</option><option>A referral</option><option>Other</option></select></label>
     <div class="fx-foot"><p class="fx-msg" id="fxm" role="status"></p><button type="submit" class="btn">Send</button></div>
   </form>
 </div>
@@ -2696,7 +2702,7 @@ if POSTS:
     var t=[].map.call(f.querySelectorAll('[name=topic]:checked'),function(x){return x.value;}).join(', ');
     var body='Name: '+f.name.value+'\\nEmail: '+f.email.value+'\\nFirm: '+f.firm.value+'\\nInterested in: '+t+'\\nSource: '+f.source.value+'\\n\\n'+f.brief.value;
     if(ACT.indexOf('http')===0){fetch(ACT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){
-        m.textContent=r.ok?'Thank you. Houssem will reply himself.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
+        m.textContent=r.ok?'Thank you. I will reply personally.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
 })();</script>

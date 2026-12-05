@@ -30,7 +30,7 @@ PAGES = [
      "A journalist working in video had access to AI tools but was getting little practical value from them. The studio configured his assistant around his editorial week rather than the software's defaults. Recurring weekly tasks now follow a consistent, repeatable process, with video production at the centre.",
      "For an executive search firm, the studio connected the firm's recruiting database and internal chat to its AI assistant, so the team can query its own candidate data."]),
    ("What Claude can be connected to", [
-     "Email and calendar, Slack, spreadsheets and databases, Shopify and Etsy, Substack, and the specialist software of your trade, such as Loxo and BrightHire in recruiting. If a tool can share its data, it can usually be connected.",
+     "Email and calendar, Slack, spreadsheets and databases, Shopify and Etsy, Substack, and the specialist software of your trade in recruiting. If a tool can share its data, it can usually be connected.",
      "These connections are built on the Model Context Protocol, or MCP, the open standard for linking an AI assistant to tools and data."]),
    ("How an engagement runs", [
      ["A free one-page review of where time is being lost. No call required.",
@@ -106,20 +106,20 @@ PAGES = [
   slug="mcp-integrations",
   nav="MCP integrations",
   title="MCP Integrations: Connect Claude to Your Tools",
-  desc="MCP integration services: Claude connected to email, Slack, Shopify, Etsy, Substack, spreadsheets, Loxo, BrightHire and the tools specific to your business.",
+  desc="MCP integration services: Claude connected to email, Slack, Shopify, Etsy, Substack, spreadsheets, recruiting systems and the tools specific to your business.",
   h1="MCP integrations: connect Claude to your business tools",
   lead="MCP, the Model Context Protocol, is the open standard that lets an AI assistant such as Claude connect to the tools and data a business already has. Loose Ends designs and builds those connections, so the assistant works with your live information and not with what someone remembers to paste in.",
   short=["Email, calendar and Slack",
          "Shopify, Etsy and Substack",
          "Spreadsheets and databases",
-         "Loxo, BrightHire and the software of your trade"],
+         "Recruiting systems and the software of your trade"],
   sections=[
    ("What gets connected, and what changes", [
      ["Email and calendar: replies are drafted and meetings booked without the back and forth.",
       "Slack: approvals and alerts arrive where the team already talks.",
       "Shopify and Etsy: orders, stock and listings stay in step without retyping.",
       "Substack, LinkedIn and Instagram: one piece of writing is published everywhere it belongs.",
-      "Loxo, BrightHire and the software of your trade: records stay current, and nobody copies between systems.",
+      "Recruiting systems and the software of your trade: records stay current, and nobody copies between systems.",
       "Spreadsheets and databases: figures update themselves, so reports no longer need preparing.",
       "Claude: anyone on the team can ask a question and get the answer from your own data."]]),
    ("Why connections matter more than prompts", [
@@ -134,7 +134,7 @@ PAGES = [
    ("What is MCP?",
     "MCP stands for Model Context Protocol. It is an open standard that lets an AI assistant connect to external tools and data sources, such as email, databases and business software, so it can read information and take actions with the permissions it is given."),
    ("Which tools can be connected to Claude?",
-    "Email, calendars, spreadsheets, databases and Slack; Shopify, Etsy and Substack; recruiting platforms such as Loxo and BrightHire; and most business software that can share its data."),
+    "Email, calendars, spreadsheets, databases and Slack; Shopify, Etsy and Substack; recruiting platforms; and most business software that can share its data."),
    ("Do we have to change the tools we use?",
     "No. Nothing is replaced. The tools stay where they are and start working together."),
    ("Is our data safe?",

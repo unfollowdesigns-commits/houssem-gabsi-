@@ -134,7 +134,7 @@
    {
     "h2": "What does syncing job listings from an ATS to a website mean?",
     "body": [
-     "An ATS, or applicant tracking system, is the recruiting software where a firm keeps its roles, candidates and notes. Loxo is one. Syncing means the website reads open roles straight from that system, so nobody copies them across by hand.",
+     "An ATS, or applicant tracking system, is the recruiting software where a firm keeps its roles, candidates and notes. Syncing means the website reads open roles straight from that system, so nobody copies them across by hand.",
      "The recruiting system becomes the one place a role gets written. The website shows whatever is there. Nobody has to remember to update two places anymore.",
      "It works for any business that keeps listings in one system and shows them in another. Roles, properties, courses. Whichever system holds the record stays in charge, and the website follows it."
     ]
@@ -157,7 +157,7 @@
    {
     "h2": "How does the recruiting system talk to the website?",
     "body": [
-     "The website asks the recruiting system for the current list of open roles and shows them in the site's own design. Most recruiting systems, Loxo included, give other software a way to read their data. Where there's no ready connector, Loose Ends builds a custom integration to the system's API, which is the interface it offers to other software.",
+     "The website asks the recruiting system for the current list of open roles and shows them in the site's own design. Most recruiting systems give other software a way to read their data. Where there's no ready connector, Loose Ends builds a custom integration to the system's API, which is the interface it offers to other software.",
      "A typical setup settles these points:",
      [
       "Which roles are public and which stay internal, decided by a field in the recruiting system.",
@@ -179,7 +179,7 @@
    {
     "h2": "Case: an executive search firm in Washington D.C.",
     "body": [
-     "An executive search firm in Washington D.C. now enters its open roles in Loxo, its recruiting system, and they appear on its website without anyone retyping them. Loose Ends built the website.",
+     "An executive search firm in Washington D.C. now enters its open roles in its recruiting system and they appear on its website without anyone retyping them. Loose Ends built the website.",
      "Candidate CVs go into the firm's format in one step. The same database also answers the team's questions through their AI assistant. Both the recruiting database and the firm's internal chat are connected to the assistant, so a consultant can ask about a role or a candidate without searching by hand.",
      "The website is live. Candidate scoring, which reads candidates against a search's criteria and shows its reasoning, is in development."
     ]
@@ -208,8 +208,8 @@
   ],
   "faq": [
    {
-    "q": "Can Loxo job listings appear on a firm's own website?",
-    "a": "Yes. The website can read open roles from Loxo and show them in the site's own design, so each role is entered once and never retyped."
+    "q": "Can job listings from a recruiting system appear on a firm's own website?",
+    "a": "Yes. The website can read open roles from the recruiting system and show them in the site's own design, so each role is entered once and never retyped."
    },
    {
     "q": "What happens when a role closes?",
@@ -226,12 +226,12 @@
   ],
   "keywords": [
    "sync job listings ATS to website",
-   "Loxo job listings on website",
+   "recruiting system job listings on website",
    "recruiting system website integration",
    "post jobs from ATS automatically",
    "reformat candidate CVs",
    "executive search website",
-   "connect Loxo to Claude"
+   "connect a recruiting system to Claude"
   ]
  },
  {
@@ -309,8 +309,8 @@
    {
     "h2": "Where do the notes come from, and where does the report end up?",
     "body": [
-     "The system works with whatever material the firm already has. Notes can be typed by the consultant, taken from a transcript, or pulled from an interview recording tool such as BrightHire. The report template and rating scale are set once.",
-     "The finished draft can be filed against the candidate in the firm's recruiting system, Loxo for example, so the report and the candidate record live together. Nobody copies anything from one place to another by hand.",
+     "The system works with whatever material the firm already has. Notes can be typed by the consultant, taken from a transcript, or pulled from an interview recording tool. The report template and rating scale are set once.",
+     "The finished draft can be filed against the candidate in the firm's recruiting system, so the report and the candidate record live together. Nobody copies anything from one place to another by hand.",
      "The format belongs to the firm. Headings, rating scale, section order and the wording of the recommendation all come from reports the firm already sends, so clients won't notice any change in style."
     ]
    },
@@ -338,7 +338,7 @@
    },
    {
     "q": "Can the notes come from an interview recording tool?",
-    "a": "Yes. Notes can be typed, taken from a transcript, or drawn from a tool such as BrightHire, as long as the firm can export them or connect to it."
+    "a": "Yes. Notes can be typed, taken from a transcript, or drawn from an interview recording tool, as long as the firm can export them or connect to it."
    }
   ],
   "keywords": [
@@ -347,7 +347,7 @@
    "executive search client report",
    "candidate assessment report template",
    "interview summary automation",
-   "BrightHire notes to report",
+   "interview recording notes to report",
    "recruiter report writing"
   ]
  },

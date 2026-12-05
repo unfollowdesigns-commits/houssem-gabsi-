@@ -20,7 +20,7 @@ FLOWS = [
    "Approve, edit or leave it, without opening another app.",
    "And the assistant can be asked things right there in Slack."]),
  ("Recruiting system", "Sync", ["Website", "Assistant"], "Records current",
-  ["Roles and candidates stay where they live, in Loxo or BrightHire.",
+  ["Roles and candidates stay where they live, in the recruiting system or CRM.",
    "Open roles show up on the website, and CVs come out in the firm's format.",
    "The team can ask the assistant about its own candidates."]),
  ("Shopify", "Stock sync", ["Etsy", "Sheet"], "Stock updated",

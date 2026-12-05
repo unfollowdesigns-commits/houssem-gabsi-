@@ -4,7 +4,7 @@
 # Each: slug, industry, practices, tools, stats [(big, small)], challenge, approach steps, impact, pull line.
 WORKPAGES = [
  dict(slug="open-roles-entered-once", industry="Executive search", client="Executive search firm, Washington D.C.",
-  practices="Website, connections, AI assistant", tools=["Loxo", "Website", "AI assistant", "Internal chat"],
+  practices="Website, connections, AI assistant", tools=["Website", "AI assistant", "Internal chat"],
   stats=[("18", "pages on the firm's website, fed from its recruiting system"), ("Once", "each open role is entered"), ("One step", "to put a CV into the firm's format")],
   ch=("Every role typed twice. Every CV rebuilt by hand.",
       ["The firm keeps its open roles and its candidates in its recruiting system. Its website lists the same roles for candidates to find. So every new role got typed in twice, and someone had to remember to pull it from the site once it closed. Sometimes nobody did.",

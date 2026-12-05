@@ -31,7 +31,7 @@ It writes `../index.html` and `../llms.txt`. Open the page in a browser, check i
 Keep all of these on the page. Houssem has had to repeat them.
 - Websites, online shops (Shopify, Etsy), booking applications, dashboards, internal tools.
 - Automation inside the tools a business already has: follow-up, bookings, screening, reports, newsletters, social media scheduling.
-- Connections between tools: email, calendar, Slack, spreadsheets, Loxo, BrightHire, Shopify, Etsy, Substack.
+- Connections between tools: email, calendar, Slack, spreadsheets, CRMs and industry software, Shopify, Etsy, Substack. Do not name Loxo or BrightHire anywhere (Houssem, 5 Dec 2026).
 - Setting up Claude and other AI assistants for a team, connected to its own data, including custom Claude skills for the tasks a team repeats. Most people use a fraction of what the assistant can do. That gap is the studio's main offer.
 - SEO and GEO (visibility in AI answers).
 - Brand identity, illustration, content, video editing, motion graphics.
@@ -47,18 +47,17 @@ Keep all of these on the page. Houssem has had to repeat them.
 - Prices: the starting prices in `PRICING` (cases.py) were set by Houssem on 17 Nov 2026 at the average market price. Change them only when he asks.
 - The questions section and the hidden structured data are generated from the same list in `cases.py`, so they always match.
 - The page title and search description are set at the end of `cases.py`. The site address is set near the structured data in `build.py`.
-- The wording in `cases.py` was supplied word for word by Houssem (16 Nov 2026). Do not rewrite, shorten or "improve" it.
+- The wording in `cases.py` and `parts.py` was rewritten in the new voice on 5 Dec 2026 with Houssem's approval.
 - The hero (eyebrow, headline, intro, proof line) was rewritten on Houssem's request on 5 Dec 2026 to bring in clients. The hero is one screen, with no scroll story.
 
-### Voice rules
-- Headings are full sentences that make a claim and end with a full stop. Category words go in the small label above, never in the heading.
-- Say "the firm" and "the team", not "you" and "your". Never "we help", never hype words.
-- Name the actual chores: answering, confirming, chasing, retyping.
-- Work is titled by its result, not by the client type.
-- A person approves before anything is sent. Say it wherever it applies.
-
-- No counts in headings or wording ("four clients", "six things", "five stages"). Readers do not need the number, and it makes the studio look small (Houssem, 17 Nov 2026).
-- The studio is called Loose Ends. Wording speaks as the studio, never as 'I'. Use the loose end idea in three places only: process step 1, the work heading and the closing heading.
+### Voice rules (new voice, approved by Houssem on 5 Dec 2026)
+- Speak to the reader as "you". Houssem speaks as "I"; the studio is called Loose Ends.
+- Write like a person talking to a client: short, warm, concrete. No slogans, no clever heading formulas, no "X, not Y" rhythms.
+- Headings say plainly what the section is about. They may end with a full stop.
+- Say each idea once. The approval rule ("nothing goes out without your OK") appears where it matters, not in every section.
+- Be honest about who the studio serves: businesses and independent professionals of any size, not only "firms".
+- No counts that make the studio look small. Use the loose end idea in three places only: process step 1, the work heading and the closing heading.
+- Motion stays calm: content fades in once, the hero background drifts slowly, nothing loops or performs.
 
 ### Other rules
 - Keep `tools/`, `downloads/`, `fonts/` and `media/` as they are unless asked.

@@ -60,8 +60,8 @@
    {
     "h2": "An example: a recruiting database and internal chat connected to the assistant",
     "body": [
-     "For an executive search firm in Washington D.C., the studio connected the firm's recruiting system, Loxo, and its internal chat to the team's AI assistant. The database that holds roles and candidates now answers the team's questions through the assistant. Nobody has to open Loxo and rerun a search to find out where a role stands.",
-     "Open roles at the same firm go from Loxo onto its website without anyone retyping them, and candidate CVs are put into the firm's format in one step. The website is live, and candidate scoring is in development. What carries over to other firms is the pattern. The chat is where people ask, and the database stays the one record."
+     "For an executive search firm in Washington D.C., the studio connected the firm's recruiting system and its internal chat to the team's AI assistant. The database that holds roles and candidates now answers the team's questions through the assistant. Nobody has to open the recruiting system and rerun a search to find out where a role stands.",
+     "Open roles at the same firm go from the recruiting system onto its website without anyone retyping them, and candidate CVs are put into the firm's format in one step. The website is live, and candidate scoring is in development. What carries over to other firms is the pattern. The chat is where people ask, and the database stays the one record."
     ]
    },
    {
@@ -84,7 +84,7 @@
    },
    {
     "q": "Does this work with tools other than Slack?",
-    "a": "Yes. The same approach connects email, calendar, spreadsheets, databases and systems such as Loxo or Shopify, through a Claude connector where one exists or a custom integration where it doesn't."
+    "a": "Yes. The same approach connects email, calendar, spreadsheets, databases and systems such as a recruiting system or Shopify, through a Claude connector where one exists or a custom integration where it doesn't."
    },
    {
     "q": "Do we need Slack for this?",
@@ -272,7 +272,7 @@
    {
     "h2": "Which CRMs and tools does it work with?",
     "body": [
-     "Whatever the firm already uses. That might be a dedicated sales CRM, a recruiting system such as Loxo, or a well-kept spreadsheet. Notes and transcripts can come from the calendar, the call software, a shared drive or email. The record format is agreed first, so drafts look the same whichever tool holds them.",
+     "Whatever the firm already uses. That might be a dedicated sales CRM, a recruiting system, or a well-kept spreadsheet. Notes and transcripts can come from the calendar, the call software, a shared drive or email. The record format is agreed first, so drafts look the same whichever tool holds them.",
      "Where a Claude connector exists for a tool, Loose Ends uses it, and where there isn't one the studio builds a custom API integration. The build is done at one fixed price agreed in writing. The firm owns the code and accounts, and every routine has a named owner after handover.",
      "To see which of these routines would pay off first, start with the free one-page review of where the firm loses time, which needs no call."
     ]
@@ -337,7 +337,7 @@
       "Uploads through a website form or a client portal.",
       "Exports from other systems, such as reports or statements."
      ],
-     "Each document is read, sorted and filed where the firm already keeps things: a folder on the shared drive, a record in the client database, or a field in a system such as Loxo. When a document belongs to a record, like an invoice to a client or a CV to a candidate, the routine links the two. The file can then be found from the record or from the folder."
+     "Each document is read, sorted and filed where the firm already keeps things: a folder on the shared drive, a record in the client database, or a field in a system. When a document belongs to a record, like an invoice to a client or a CV to a candidate, the routine links the two. The file can then be found from the record or from the folder."
     ]
    },
    {
@@ -373,7 +373,7 @@
    {
     "h2": "An example: CVs put into the firm's format in one step",
     "body": [
-     "Candidate CVs arrive in every layout imaginable. For an executive search firm in Washington D.C., the studio built a step that puts each CV into the firm's own format in one go, so nobody retypes a career history into a template. The candidate data sits in the firm's recruiting system, Loxo, which also feeds open roles onto the firm's website without retyping.",
+     "Candidate CVs arrive in every layout imaginable. For an executive search firm in Washington D.C., the studio built a step that puts each CV into the firm's own format in one go, so nobody retypes a career history into a template. The candidate data sits in the firm's recruiting system, which also feeds open roles onto the firm's website without retyping.",
      "Invoices, contracts, statements and supplier documents work the same way in any business. The firm decides the format and the place, and the routine does the reading, renaming and copying. The build is done at one fixed price agreed in writing, and the firm owns the code and accounts.",
      "The free one-page review of where the firm loses time, with no call required, is the simplest way to see which routines would pay off first."
     ]

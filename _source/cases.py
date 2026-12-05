@@ -1,69 +1,79 @@
 # -*- coding: utf-8 -*-
-# v4 content. Wording supplied word for word by Houssem on 16 Nov 2026. Do not rewrite, shorten or "improve" it.
+# Wording in the new voice approved by Houssem on 5 Dec 2026: speaks to "you", as Houssem ("I") and his studio Loose Ends.
 # Voice rules are in CLAUDE.md.
 
 # ── hero ──
-HEAD_TEXT = "The repetitive half of the week, handled."
-INTRO = ("Loose Ends builds the website, the automations and the AI set-up that answer, confirm, chase and file for a firm, "
-         "with a person approving everything that goes out. A small number of firms at a time, from the first review to long after launch.")
-HERO_EYEBROW = "Websites, automation and AI set-up for established firms"
-HERO_PROOF = "Recent work for an executive search firm in Washington D.C., a nineteenth-century guesthouse, a yoga studio and a video journalist."
+HEAD_TEXT = "Let your tools do the busywork."
+
+INTRO = "I'm Houssem. Through my studio, Loose Ends, I build websites and set up the automations and AI tools that answer emails, confirm bookings and chase invoices for you. Nothing goes out without your OK. I take on a few clients at a time and stay with you after launch."
+
+HERO_EYEBROW = 'Websites, automation and AI, by Loose Ends'
+
+HERO_PROOF = 'Recent projects: a website for an executive search firm in Washington D.C., the brand of a guesthouse in La Marsa, a booking app for a yoga studio and an AI setup for a video journalist.'
+
 HERO_BTN = "Request a free review"
 HERO_LINK = "See the work"
 # tool names shown under the hero buttons
 HERO_TOOLS = ["Gmail", "Outlook", "Google Calendar", "Slack", "Microsoft Teams", "Claude", "ChatGPT", "Notion", "Airtable",
               "Google Sheets", "Excel", "HubSpot", "Salesforce", "Pipedrive", "Shopify", "Etsy", "WooCommerce", "Stripe",
               "QuickBooks", "Xero", "Calendly", "Substack", "Mailchimp", "LinkedIn", "Instagram", "WordPress", "Webflow",
-              "Google Drive", "Dropbox", "DocuSign", "Zoom", "Asana", "Loxo", "BrightHire", "Zapier", "Make", "n8n"]
+              "Google Drive", "Dropbox", "DocuSign", "Zoom", "Asana", "Zapier", "Make", "n8n"]
 PANEL2_HEAD = "A week, before."
 PANEL2_TEXT = "Answering, confirming, chasing, retyping. Each loose ochre thread is an hour spent moving information from one place to another."
 COUNTER_TEXT = "hours a week returned to the team."
 WEEK_NOTE = "Sample week."
 
 # ── statement ──
-STATEMENT = ("Every firm has work only its people can do, and work that simply has to get done. The second kind fills most of the week: "
-             "answering, confirming, chasing, retyping. Systems take that part. People keep the judgement, and approve everything that leaves the building.")
-STATEMENT_LINK = "How an engagement works"
+STATEMENT = 'Most weeks are split between two kinds of work. The work only you can do, and the work that just has to get done: replying, confirming, chasing, copying things from one place to another. I build the systems that take care of the second kind, so you get more time for the first.'
+
+STATEMENT_LINK = 'How working together works'
 
 # ── selected work. who = title, kind = label, did = text, now = proof line ──
-WORK_LABEL = "Selected work"
-WORK_HEAD = "Every piece of work started with one loose end."
+WORK_LABEL = 'Work'
+
+WORK_HEAD = 'Each project started with one loose end.'
+
 CASES = [
- dict(kind="Executive search, Washington D.C.", who="Open roles entered once, live everywhere.",
-  did="Roles go into the firm's recruiting system and appear on its eighteen-page website without anyone retyping them. Candidate CVs are put into the firm's format in one step. The same database now answers the team's questions through their AI assistant.",
-  now="Website live. Candidate scoring in development."),
- dict(kind="Maison d'hôte, La Marsa", who="A nineteenth-century house that looks like itself online.",
-  did="An identity drawn by hand from the house's own tiles, doors and objects. It runs through a website in French and English and the printed pieces guests hold, from the room card to the table d'hôte menu.",
-  now="Identity and print delivered. Website in development."),
- dict(kind="Yoga studio", who="A class booked on one screen, not in a message thread.",
-  did="Schedule, places and payment sit on a single phone screen, in French and English. Bookings moved out of Instagram messages and into one place.",
+ dict(kind="Executive search firm, Washington D.C.", who="A website that updates itself from the recruiting system.",
+  did="When the firm adds a role to its recruiting system, it appears on the website automatically, and nobody retypes it. CVs are reformatted into the firm's own template in one step, and the team can ask its AI assistant questions about its own candidates.",
+  now="The website is live. Candidate scoring is in progress."),
+ dict(kind="Guesthouse, La Marsa", who="A brand drawn from the house itself.",
+  did="The guesthouse is a nineteenth-century house with its own tiles, doors and objects. I drew the identity by hand from them, then carried it onto everything guests hold, from the room card to the dinner menu, and onto a website in French and English.",
+  now="Brand and print delivered. Website in progress."),
+ dict(kind="Yoga studio", who="Booking a class on one screen, not by direct message.",
+  did="Clients used to book through Instagram messages. Now they see the schedule, choose a place and pay on one screen, in French or English.",
   now="Live."),
- dict(kind="Journalist, video production", who="An AI assistant that works the way he does.",
-  did="His assistant is set up around his editorial week, not the software's defaults. The tasks he repeats now run the same way every time, with video production at the centre.",
-  now="Delivered 2026."),
+ dict(kind="Video journalist", who="An AI assistant set up around his week.",
+  did="He had AI tools but wasn't getting much from them. I set his assistant up around the way his editorial week actually runs, so the tasks he repeats are done the same way every time, with video at the centre.",
+  now="Delivered in 2026."),
 ]
+
 # Own products. Shown under the four client cases, with their own small label (Houssem, 16 Nov 2026: "we did all of that").
-PRODUCTS_LABEL = "Products"
+PRODUCTS_LABEL = 'My own products'
+
 PRODUCTS = [
- dict(kind="Vero. Recruiting software", who="Candidates ranked, with the reasoning behind every score.",
-  did="The platform reads a batch of résumés against a role and ranks the candidates. Every score shows its reasoning and the source text it came from. Outreach is drafted from each candidate's own work, and the decision stays with the recruiter.",
+ dict(kind="Recruiting software", who="Vero: candidate ranking that shows its reasoning.",
+  did="Vero reads a pile of CVs against a job, ranks the candidates and shows exactly why, next to the lines from each CV that earned the score. It drafts the outreach too. The recruiter always makes the decision.",
   now="In use."),
- dict(kind="ZonedInOut. Market analytics", who="A daily risk score for stocks, funds and crypto.",
-  did="Each trading day, stocks, funds and cryptocurrencies are scored on how far the price has moved from its average, with an entry zone and a stop level. Past calls are published and graded. It is a scoring system, not financial advice.",
+ dict(kind="Market analytics", who="ZonedInOut: a daily risk score for stocks, funds and crypto.",
+  did="Every trading day it scores how far a price has drifted from its average and gives an entry zone and a stop level. Past calls are published and graded. It's a scoring tool, not financial advice.",
   now="In use."),
 ]
 
 # ── services: (mark, label, title, text) ──
-SERVICES_LABEL = "Services"
-SERVICES_HEAD = "Websites, automation and content, built as one system."
+SERVICES_LABEL = 'Services'
+
+SERVICES_HEAD = 'What I can do for you.'
+
 WHAT = [
- ("build", "Build", "Websites and applications.",
-  "The site clients judge the firm by and the tools the team opens every morning, designed and built end to end."),
- ("automate", "Automate", "Work that runs without anyone doing it.",
-  "Follow-up, confirmations and reports happen on their own. A person approves what matters before anything is sent."),
- ("create", "Create", "Identity and content.",
-  "A visual identity, and a content process that turns one idea into a week of publishing in the firm's own voice."),
+ ("build", "Build", "Websites and apps.",
+  "Websites, online shops, booking apps and dashboards, designed and built from scratch."),
+ ("automate", "Automate", "Automations and AI.",
+  "Follow-ups, confirmations, reports and an AI assistant that knows your business. You approve anything before it's sent."),
+ ("create", "Create", "Brand and content.",
+  "A visual identity, and a simple way to write and post regularly in your own voice."),
 ]
+
 # short points listed on each service card. Not part of the v4 wording; kept from the earlier version.
 EXAMPLES = {
  "build": ["Company and marketing websites", "Online shops on Shopify and Etsy", "Booking applications", "Dashboards and reporting", "Internal tools and client portals", "Web applications built to order"],
@@ -72,78 +82,55 @@ EXAMPLES = {
 }
 
 # ── systems: (title, "", text, status) ──
-SYSTEMS_LABEL = "Systems"
-SYSTEMS_HEAD = "Each system is built around one costly habit."
+SYSTEMS_LABEL = 'Systems'
+
+SYSTEMS_HEAD = 'Things I can take off your plate.'
+
 SYSTEMS = [
- ("Every unanswered enquiry, found and drafted.", "",
-  "The system reads the inbox, quotes and invoices, finds what went quiet, and drafts each reply. Someone approves, then it sends.",
-  "Works with email, quotes and invoices."),
- ("Every candidate read against the search.", "",
-  "Each candidate is assessed against that search's own criteria, with the reasoning written beside the score. The recruiter decides.",
-  "Works with the firm's recruiting system."),
- ("One idea, a week of publishing.", "",
-  "A researched article and a week of posts from a single idea. Every figure is checked against a named source before it goes out.",
-  "Works with the blog, Substack, LinkedIn and Instagram."),
- ("Interview notes in, client report out.", "",
-  "Raw notes become a finished report in the firm's format. Every rating points to its source, and gaps are flagged, never filled.",
-  "Works with interview notes and the firm's report template."),
- ("A skill for every task the team repeats.", "",
-  "The proposal, the weekly report, the candidate summary. Each one is written down once as a Claude skill, with the firm's format and its quirks, so whoever runs it gets the same result. Someone still signs off before it leaves.",
-  "Works with Claude skills and the firm's own templates."),
- ("An assistant that knows the firm's own data.", "",
-  "Claude gets read access to the files, the inbox and the database. Ask it which invoices are overdue and it checks, instead of guessing.",
-  "Works with Claude connectors (MCP) and the firm's own tools."),
- ("Bookings confirmed, reminded and rescheduled.", "",
-  "Clients pick a time on one screen. The confirmation goes out, the reminder goes out the day before, and when someone moves, the calendar moves with them.",
-  "Works with the calendar, the booking page and payments."),
- ("Every invoice followed up until it is paid.", "",
-  "When an invoice slips past its date, a polite reminder is drafted and waits for a yes. Then a firmer one, a week later. Nobody has to remember to chase.",
-  "Works with the accounting tool and email."),
- ("New clients onboarded without the paperwork chase.", "",
-  "The new client fills in one form, signs once and uploads what's needed. It all lands in their folder, and the team hears when the last piece arrives.",
-  "Works with forms, e-signature and shared drives."),
- ("Weekly figures prepared before anyone asks.", "",
-  "Monday morning, the numbers are already in one place, with a short note in Slack saying what moved. Nobody spent Sunday on a spreadsheet.",
-  "Works with spreadsheets, databases and Slack."),
- ("Orders, stock and listings kept in step.", "",
-  "Something sells on Etsy, and Shopify knows a second later. Stock stays right on every channel, so the last one is never sold twice.",
-  "Works with Shopify, Etsy and spreadsheets."),
- ("A newsletter that assembles itself.", "",
-  "By Thursday the week's posts and updates are pulled into a draft that sounds like the firm. Someone reads it, tweaks a line, and sends.",
-  "Works with Substack and the firm's email platform."),
- ("Posts scheduled across every channel.", "",
-  "One approved piece becomes a LinkedIn post, an Instagram caption and a blog excerpt, each sized for where it goes, and scheduled on a calendar the team can see.",
-  "Works with LinkedIn, Instagram and the content calendar."),
- ("Meeting notes turned into actions.", "",
-  "After the call, a summary lands in the CRM with the decisions and who owns what. The reminders go to those people, not to everyone.",
-  "Works with the calendar, call recordings and the CRM."),
- ("Documents filed where they belong.", "",
-  "A signed contract arrives as an attachment. It's renamed properly and filed in the client's folder before anyone opens their inbox.",
-  "Works with email, shared drives and the firm's database."),
- ("A website that search engines and AI assistants can read.", "",
-  "When someone asks ChatGPT or Perplexity who does this kind of work, the firm's pages are written and marked up so the answer can name it.",
-  "Works with the website and its content."),
+ ("Answering new enquiries", "", "It reads your inbox, spots enquiries and quotes that went quiet, and drafts a reply. You check it, then it sends.", "Works with email, quotes and invoices."),
+ ("Screening candidates", "", "Each candidate is checked against the job's own criteria, with the reason written next to the score. You make the call.", "Works with your recruiting system."),
+ ("Writing and posting", "", "One idea becomes an article and a week of posts, with every figure checked against a source.", "Works with your blog, Substack, LinkedIn and Instagram."),
+ ("Turning notes into reports", "", "Rough interview notes become a finished report in your format. Gaps are flagged, never guessed.", "Works with your notes and report template."),
+ ("Doing a task the same way every time", "", "Your weekly report or client proposal, written down once as a Claude skill, so anyone on your team gets the same result.", "Works with Claude skills and your templates."),
+ ("Answering questions from your own data", "", "Ask your AI assistant which invoices are overdue, and it checks your real files instead of guessing.", "Works with Claude connectors (MCP) and your tools."),
+ ("Bookings and reminders", "", "Clients book on one screen. Confirmations and reminders go out by themselves, and your calendar stays right.", "Works with your calendar, booking page and payments."),
+ ("Chasing unpaid invoices", "", "When an invoice is late, a polite reminder is drafted for you to approve, then a firmer one later.", "Works with your accounting tool and email."),
+ ("Onboarding new clients", "", "One form, one signature, every document in the right folder, and a message to you when it's all in.", "Works with forms, e-signature and shared drives."),
+ ("Your weekly numbers", "", "Your figures in one dashboard, with a short summary sent to whoever needs it.", "Works with spreadsheets, databases and Slack."),
+ ("Shop stock", "", "A sale on Etsy updates Shopify straight away, so the last one is never sold twice.", "Works with Shopify, Etsy and spreadsheets."),
+ ("Newsletters", "", "The week's posts and updates gathered into a draft in your voice, ready to read and send.", "Works with Substack and your email platform."),
+ ("Social media posts", "", "One approved post, resized for each platform and scheduled on a calendar you can see.", "Works with LinkedIn, Instagram and your content calendar."),
+ ("Meeting follow-up", "", "After a call, the summary and next steps go into your CRM, and each person gets their reminder.", "Works with your calendar, call recordings and CRM."),
+ ("Filing documents", "", "Contracts and attachments are renamed and filed in the right folder, automatically.", "Works with email, shared drives and your database."),
+ ("Being found on Google and ChatGPT", "", "Your pages are written and set up so search engines and AI assistants can find you and understand what you do.", "Works with your website."),
 ]
-SYSTEMS_NOTE = "A free %s for product businesses is also available."
+
+SYSTEMS_NOTE = 'I also made a free %s for product businesses.'
+
 SYSTEMS_NOTE_LINK = "stock, sales and production tracker"
 
 # ── the studio: few clients at a time, with them from start to finish (Houssem, 2 Dec 2026) ──
-STUDIO_LABEL = "The studio"
-STUDIO_HEAD = "A small number of firms at a time, looked after from start to finish."
-STUDIO_INTRO = ("Loose Ends is a studio, not a production line. It takes on a limited number of projects at once, on purpose, "
-                "so each firm works directly with the person doing the work and is never handed from one desk to another.")
+STUDIO_LABEL = 'Working together'
+
+STUDIO_HEAD = 'A small studio that stays with you.'
+
+STUDIO_INTRO = 'Loose Ends is me, Houssem, working directly with you. I keep the number of clients small on purpose, so you always talk to the person doing the work, from the first review to long after launch.'
+
 STUDIO_STEPS = [
- ("Before", "A free review of where the week goes, then an honest view of what is worth building."),
- ("During", "Design, build and connections done by the same person, with the team involved at each step."),
- ("After", "Training, a named owner for every routine, and support for as long as the firm wants it."),
+ ("Before", "A free review of where your week goes, and an honest opinion on what's worth building."),
+ ("During", "I design and build everything myself, and check in with you at each step."),
+ ("After", "I train your team, hand everything over, and stay around for as long as you want."),
 ]
 
 # ── tools: published on the Apify Store. Wording supplied by Houssem, 2 Dec 2026. No usage numbers on the page. ──
-TOOLS_LABEL = "Tools"
-TOOLS_HEAD = "Reports an agency can send under its own name."
-TOOLS_INTRO = ("Four tools built by Loose Ends and published on the Apify Store, where agencies and AI assistants run them directly. "
-               "Each one turns raw information into a finished, white-label report.")
-TOOLS_STATUS = "Live. Free during launch."
+TOOLS_LABEL = 'Free tools'
+
+TOOLS_HEAD = 'Reports you can send under your own name.'
+
+TOOLS_INTRO = 'Tools I built and published on the Apify Store. Agencies and AI assistants run them to turn raw data into a finished, white-label report.'
+
+TOOLS_STATUS = 'Live and free during launch.'
+
 TOOLS_LINK_TEXT = "Open on Apify"
 TOOLS = [
  ("Website Audit Report",
@@ -171,80 +158,92 @@ ENQUIRY_HEAD = "One enquiry, handled before anyone opens it."
 ENQUIRY_INTRO = "From the form to a reply ready for approval, with no manual step."
 
 # ── commitments ──
-COMMIT_LABEL = "Commitments"
-COMMIT_HEAD = "What holds on every engagement."
+COMMIT_LABEL = 'How I work'
+
+COMMIT_HEAD = 'What you can count on.'
+
 RULES = [
- ("One price, agreed in advance.", "Confirmed in writing before work begins. If the scope grows, the new price is agreed before the additional work starts."),
- ("You own everything.", "The code, the domain and the accounts are yours, and are transferred on request at no additional cost."),
- ("Nothing reaches your clients without approval.", "Every system drafts and prepares. A member of your team approves before anything is sent."),
- ("Honest advice on what to build.", "If a piece of work will not repay its cost, you will hear that in the first conversation."),
- ("One person does the work.", "Houssem Gabsi runs every engagement himself, which is also why Loose Ends takes on a limited number of projects at a time."),
- ("Plain language.", "Everything built is explained, and why, in terms the team can repeat without the studio in the room."),
+ ("One fixed price.", "Agreed in writing before I start. If the scope grows, we agree the new price before any extra work begins."),
+ ("You own everything.", "The code, the domain and the accounts are yours. I hand them over whenever you ask, at no extra cost."),
+ ("Nothing goes out without your OK.", "Every system drafts and prepares. You or your team approve before anything reaches a client."),
+ ("Honest advice.", "If something isn't worth building, I'll tell you in our first conversation."),
+ ("You work with me.", "I do the work myself, which is why I keep the number of clients small."),
+ ("Plain explanations.", "I explain what I built and why, in words your team can repeat without me."),
 ]
 
 # ── process: (title, text, label) ──
-PROCESS_LABEL = "Process"
-PROCESS_HEAD = "Nothing is built until the problem is proven."
-PROCESS_INTRO = "The first step is free. The audit findings belong to the firm whether or not anything is built."
+PROCESS_LABEL = 'Process'
+
+PROCESS_HEAD = 'How working together works.'
+
+PROCESS_INTRO = 'The first step is free, and the audit is yours to keep, whether we build anything or not.'
+
 HOW = [
- ("Find the loose end.", "A free one-page review of where the firm loses time. No call required.", "Free"),
- ("Measure it.", "A paid audit ranks the first three fixes by what they return. The fee is credited toward the build.", "Credited"),
- ("Build one thing.", "The fix with the most hours in it, at one price agreed in writing.", "Fixed price"),
- ("Hand it over.", "The team is trained and every routine has a named owner. Code, domain and accounts belong to the firm.", "Handover"),
- ("Stay, if useful.", "Optional monthly support.", "Optional"),
+ ("Find the loose end.", "A free one-page review of where your time goes. No call needed.", "Free"),
+ ("Measure it.", "A paid audit ranks the first fixes by how much time they'll save. The fee counts toward the build.", "Credited"),
+ ("Build one thing.", "We start with the fix that saves the most time, at a price agreed in writing.", "Fixed price"),
+ ("Hand it over.", "I train your team and every routine gets a named owner. Code, domain and accounts are yours.", "Handover"),
+ ("Stay in touch.", "Monthly support, if you want it.", "Optional"),
 ]
 
 # ── pricing. Set by Houssem on 17 Nov 2026 at the average market price for this work (US dollars, starting prices). ──
 PRICING_LABEL = "Pricing"
-PRICING_HEAD = "One fixed price for every build, agreed in writing."
-PRICING_INTRO = "Starting prices in US dollars. The exact price is set after the audit and confirmed in writing before work begins. There is no hourly billing."
+PRICING_HEAD = 'Clear prices, agreed in writing.'
+
+PRICING_INTRO = 'Starting prices in US dollars. After the audit you get one fixed price, confirmed in writing. No hourly billing.'
+
 PRICING = [
- ("Free review", "Free", "", "A one-page review of where the firm loses time. No call required."),
- ("Systems audit", "$1,500", "", "The first fixes ranked by what they return. The fee is credited toward the build."),
- ("Automation", "$3,000", "from", "Follow-up, bookings, reports or screening, built inside the tools the team already opens every day."),
- ("AI assistant setup", "$4,500", "from", "Claude connected to the firm's data, with skills for the repeated tasks and a session to show the team how to use it."),
+ ("Free review", "Free", "", "A one-page look at where your time goes. No call needed."),
+ ("Systems audit", "$1,500", "", "Your first fixes, ranked by how much they'll save. The fee counts toward the build."),
+ ("Automation", "$3,000", "from", "Follow-ups, bookings, reports or screening, built into the tools you already use."),
+ ("AI assistant setup", "$4,500", "from", "Claude connected to your data, with skills for your repeated tasks and a session to show your team."),
  ("Websites and online shops", "$5,000", "from", "Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers."),
- ("Applications and integrations", "$9,000", "from", "Booking applications, dashboards, client portals and custom API or MCP connections."),
- ("Brand and content", "$3,500", "from", "Identity, illustration, video and a content system that turns one idea into a week of publishing."),
- ("Ongoing support", "$600", "a month", "Small changes, a watchful eye, and new routines as the firm grows. Optional, and easy to stop."),
+ ("Applications and integrations", "$9,000", "from", "Booking apps, dashboards, client portals and custom API or MCP connections."),
+ ("Brand and content", "$3,500", "from", "Identity, illustration, video and a simple system for writing and posting."),
+ ("Ongoing support", "$600", "a month", "Small changes, a watchful eye and new automations as you grow. Cancel anytime."),
 ]
 
 # ── questions. The hidden structured data is generated from this same list. ──
 FAQ_LABEL = "Questions"
-FAQ_HEAD = "What firms ask before they start."
+FAQ_HEAD = 'Questions people ask first.'
+
 FAQ = [
- ("What does Loose Ends build for a firm?",
-  "For most firms it is three things: the follow-up nobody has time to send, the booking or intake process clients pass through, and the reports someone prepares by hand every week. The work is connecting the tools already in use, not replacing them."),
- ("What happens when a system gets something wrong?",
-  "Nothing reaches a client without a person approving it, so a wrong draft is caught at that step and corrected there. That approval is a design rule, not a setting that can be switched off."),
- ("Who owns what is built?",
-  "The firm does. The code, the domain and the accounts are transferred on request at no additional cost."),
- ("Does it fit the tools already in use?",
-  "Yes. Every system is built around the firm's existing email, calendar, spreadsheets and databases. Replacing software that works is the most expensive way to automate anything."),
- ("What does it cost, and how is it priced?",
-  "Every engagement begins with a paid Systems Audit at a fixed price, credited toward the build. After the audit, each build has one fixed price agreed in writing. There is no hourly billing."),
+ ("What can Loose Ends build for me?",
+  "Usually three things: the follow-up nobody has time for, the booking or intake process your clients go through, and the reports someone puts together by hand every week. Most of the work is connecting the tools you already have, not replacing them."),
+ ("What if a system gets something wrong?",
+  "Nothing reaches a client without someone approving it, so a wrong draft is caught and fixed before it goes out. That step can't be switched off."),
+ ("Who owns what you build?",
+  "You do. The code, the domain and the accounts are handed over whenever you ask, at no extra cost."),
+ ("Will it work with the tools I already use?",
+  "Yes. Everything is built around your existing email, calendar, spreadsheets and software. Replacing tools that already work is the most expensive way to automate."),
+ ("How much does it cost?",
+  "It starts with a paid audit at a fixed price, which counts toward the build. After that, every build has one fixed price agreed in writing. No hourly billing."),
  ("How is this different from hiring an automation freelancer?",
-  "An automated workflow is one part of the work. The studio also builds the website or application it runs inside, produces the content that feeds it, and makes the short film that explains it to clients."),
- ("Where does the studio work, and does it matter?",
-  "Anywhere. Most of the work is for clients abroad, in English, French or Arabic. Calls are scheduled in the client's time zone, and delivery is the same wherever the firm is."),
+  "An automation is one piece. I also build the website or app it runs in, write the content that feeds it, and can make the short video that explains it to your clients."),
+ ("Where do you work?",
+  "Remotely, with clients in different countries, in English, French or Arabic. Calls are scheduled in your time zone."),
 ]
 
 # ── closing ──
-CLOSE_HEAD = "Find the loose ends in the week."
-CLOSE_TEXT = "Send a line about the firm. A one-page review comes back, free, with the first three places to look."
+CLOSE_HEAD = "Let's find the loose ends in your week."
+
+CLOSE_TEXT = "Tell me a little about your business. I'll send back a free one-page review with the first three things I'd fix."
+
 CLOSE_BTN = "Request a free review"
-CLOSE_NOTE = "The reply comes from Houssem himself."
+CLOSE_NOTE = "You'll hear back from me personally."
 
 # ── footer, page title and description ──
-FOOT_DESC = ("Loose Ends is a one-person studio run by Houssem Gabsi. It builds websites, automation and content systems "
-             "for established firms, in English, French and Arabic.")
-PAGE_TITLE = "Loose Ends | Websites, automation and content systems for established firms"
-PAGE_DESC = ("Loose Ends is a one-person studio that designs and builds websites, automations and content systems for established firms in the US and Europe. "
-             "Follow-up, booking and reporting that run on their own, with a person approving before anything is sent.")
+FOOT_DESC = "Loose Ends is Houssem Gabsi's studio. I build websites, automations and AI setups for businesses, in English, French and Arabic."
+
+PAGE_TITLE = 'Loose Ends | Websites, automation and AI for your business'
+
+PAGE_DESC = 'Websites, automations and AI setups that answer, confirm and chase for your business, with you approving everything. A small studio by Houssem Gabsi.'
 
 # ── wording outside the v4 text. The connections section was not covered and is unchanged. ──
-CTA_NOTE = "Free. One page. No call required."
+CTA_NOTE = 'Free. One page. No call needed.'
+
 CTA_CONNECT = "Not sure what could be connected? The free review answers that."
 
 # shown under the three service cards
-ANY_NOTE = "These are examples. If a task happens on a screen and comes back every week, it can probably be built to run by itself."
+ANY_NOTE = 'Not on the list? If a task happens on a screen and keeps coming back, it can probably be automated. Ask me.'
+

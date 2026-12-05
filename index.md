@@ -1,66 +1,66 @@
-# The repetitive half of the week, handled.
+# Let your tools do the busywork.
 
-Loose Ends builds the website, the automations and the AI set-up that answer, confirm, chase and file for a firm, with a person approving everything that goes out. A small number of firms at a time, from the first review to long after launch.
+I'm Houssem. Through my studio, Loose Ends, I build websites and set up the automations and AI tools that answer emails, confirm bookings and chase invoices for you. Nothing goes out without your OK. I take on a few clients at a time and stay with you after launch.
 
-Every firm has work only its people can do, and work that simply has to get done. The second kind fills most of the week: answering, confirming, chasing, retyping. Systems take that part. People keep the judgement, and approve everything that leaves the building.
+Most weeks are split between two kinds of work. The work only you can do, and the work that just has to get done: replying, confirming, chasing, copying things from one place to another. I build the systems that take care of the second kind, so you get more time for the first.
 
-## Every piece of work started with one loose end.
+## Each project started with one loose end.
 
-### Open roles entered once, live everywhere.
+### A website that updates itself from the recruiting system.
 
-Executive search, Washington D.C.
+Executive search firm, Washington D.C.
 
-Roles go into the firm's recruiting system and appear on its eighteen-page website without anyone retyping them. Candidate CVs are put into the firm's format in one step. The same database now answers the team's questions through their AI assistant.
+When the firm adds a role to its recruiting system, it appears on the website automatically, and nobody retypes it. CVs are reformatted into the firm's own template in one step, and the team can ask its AI assistant questions about its own candidates.
 
-Website live. Candidate scoring in development.
+The website is live. Candidate scoring is in progress.
 
-### A nineteenth-century house that looks like itself online.
+### A brand drawn from the house itself.
 
-Maison d'hôte, La Marsa
+Guesthouse, La Marsa
 
-An identity drawn by hand from the house's own tiles, doors and objects. It runs through a website in French and English and the printed pieces guests hold, from the room card to the table d'hôte menu.
+The guesthouse is a nineteenth-century house with its own tiles, doors and objects. I drew the identity by hand from them, then carried it onto everything guests hold, from the room card to the dinner menu, and onto a website in French and English.
 
-Identity and print delivered. Website in development.
+Brand and print delivered. Website in progress.
 
-### A class booked on one screen, not in a message thread.
+### Booking a class on one screen, not by direct message.
 
 Yoga studio
 
-Schedule, places and payment sit on a single phone screen, in French and English. Bookings moved out of Instagram messages and into one place.
+Clients used to book through Instagram messages. Now they see the schedule, choose a place and pay on one screen, in French or English.
 
 Live.
 
-### An AI assistant that works the way he does.
+### An AI assistant set up around his week.
 
-Journalist, video production
+Video journalist
 
-His assistant is set up around his editorial week, not the software's defaults. The tasks he repeats now run the same way every time, with video production at the centre.
+He had AI tools but wasn't getting much from them. I set his assistant up around the way his editorial week actually runs, so the tasks he repeats are done the same way every time, with video at the centre.
 
-Delivered 2026.
+Delivered in 2026.
 
-## Products
+## My own products
 
-### Candidates ranked, with the reasoning behind every score.
+### Vero: candidate ranking that shows its reasoning.
 
-Vero. Recruiting software
+Recruiting software
 
-The platform reads a batch of résumés against a role and ranks the candidates. Every score shows its reasoning and the source text it came from. Outreach is drafted from each candidate's own work, and the decision stays with the recruiter.
-
-In use.
-
-### A daily risk score for stocks, funds and crypto.
-
-ZonedInOut. Market analytics
-
-Each trading day, stocks, funds and cryptocurrencies are scored on how far the price has moved from its average, with an entry zone and a stop level. Past calls are published and graded. It is a scoring system, not financial advice.
+Vero reads a pile of CVs against a job, ranks the candidates and shows exactly why, next to the lines from each CV that earned the score. It drafts the outreach too. The recruiter always makes the decision.
 
 In use.
 
-## Websites, automation and content, built as one system.
+### ZonedInOut: a daily risk score for stocks, funds and crypto.
 
-### Build: Websites and applications.
+Market analytics
 
-The site clients judge the firm by and the tools the team opens every morning, designed and built end to end.
+Every trading day it scores how far a price has drifted from its average and gives an entry zone and a stop level. Past calls are published and graded. It's a scoring tool, not financial advice.
+
+In use.
+
+## What I can do for you.
+
+### Build: Websites and apps.
+
+Websites, online shops, booking apps and dashboards, designed and built from scratch.
 
 - Company and marketing websites
 - Online shops on Shopify and Etsy
@@ -69,9 +69,9 @@ The site clients judge the firm by and the tools the team opens every morning, d
 - Internal tools and client portals
 - Web applications built to order
 
-### Automate: Work that runs without anyone doing it.
+### Automate: Automations and AI.
 
-Follow-up, confirmations and reports happen on their own. A person approves what matters before anything is sent.
+Follow-ups, confirmations, reports and an AI assistant that knows your business. You approve anything before it's sent.
 
 - Enquiry and invoice follow-up
 - Booking confirmations
@@ -82,9 +82,9 @@ Follow-up, confirmations and reports happen on their own. A person approves what
 - Custom Claude skills for the tasks the team repeats
 - Connectors (MCP) and custom API integrations
 
-### Create: Identity and content.
+### Create: Brand and content.
 
-A visual identity, and a content process that turns one idea into a week of publishing in the firm's own voice.
+A visual identity, and a simple way to write and post regularly in your own voice.
 
 - Brand identity and illustration
 - Video editing and motion graphics
@@ -92,205 +92,205 @@ A visual identity, and a content process that turns one idea into a week of publ
 - LinkedIn and Instagram content
 - Visibility in search and AI answers (SEO and GEO)
 
-## Any tool the firm already uses can be connected.
+## It works with the tools you already use.
 
-Claude reaches a firm's tools through connectors, known as MCP. Where a connector exists, it is set up and tested. Where none exists, the integration is built against the tool's own API.
+No new software to learn. I connect what you have, through Claude connectors (MCP) when they exist, or through the tool's own API when they don't.
 
-- **Any Claude connector (MCP).** The team's assistant reads and acts on the firm's own data, not on what someone pastes in.
-- **Custom API integrations.** A tool with no ready connector gets one built for it, so it joins the rest.
-- **Email and calendar.** Replies are drafted and meetings booked without the back and forth.
-- **Slack.** Approvals and alerts arrive where the team already talks.
-- **Loxo, BrightHire and trade software.** Records stay current, and nobody copies between systems.
+- **Any Claude connector (MCP).** Your AI assistant works from your real data, not from whatever someone pastes in.
+- **Custom API connections.** A tool without a ready connector gets one built, so it can join the rest.
+- **Email and calendar.** Replies drafted and meetings booked, without the back and forth.
+- **Slack.** Approvals and alerts show up where your team already talks.
+- **Your industry's software.** Your CRM or recruiting system stays up to date, and nobody copies between screens.
 - **Shopify and Etsy.** Orders, stock and listings stay in step without retyping.
-- **Substack, LinkedIn and Instagram.** One piece of writing is published everywhere it belongs.
-- **Websites, spreadsheets and databases.** Pages and figures update from the source, so nothing is maintained twice.
-- **Bookings and payments.** Schedule, places and payment sit on one screen, not in a message thread.
-- **Quotes, invoices and documents.** What went quiet is found and followed up, and files land in the right place.
+- **Substack, LinkedIn and Instagram.** Write once, publish everywhere it belongs.
+- **Websites, spreadsheets and databases.** Pages and figures update from one source, so nothing is kept twice.
+- **Bookings and payments.** Schedule, places and payment on one screen.
+- **Quotes, invoices and documents.** What went quiet gets followed up, and files land in the right folder.
 
-Nothing is replaced. The tools stay where they are and start working together.
+Nothing gets replaced. Your tools stay where they are and start talking to each other.
 
-## Each system is built around one costly habit.
+## Things I can take off your plate.
 
-### Every unanswered enquiry, found and drafted.
+### Answering new enquiries
 
-The system reads the inbox, quotes and invoices, finds what went quiet, and drafts each reply. Someone approves, then it sends.
+It reads your inbox, spots enquiries and quotes that went quiet, and drafts a reply. You check it, then it sends.
 
 Works with email, quotes and invoices.
 
-### Every candidate read against the search.
+### Screening candidates
 
-Each candidate is assessed against that search's own criteria, with the reasoning written beside the score. The recruiter decides.
+Each candidate is checked against the job's own criteria, with the reason written next to the score. You make the call.
 
-Works with the firm's recruiting system.
+Works with your recruiting system.
 
-### One idea, a week of publishing.
+### Writing and posting
 
-A researched article and a week of posts from a single idea. Every figure is checked against a named source before it goes out.
+One idea becomes an article and a week of posts, with every figure checked against a source.
 
-Works with the blog, Substack, LinkedIn and Instagram.
+Works with your blog, Substack, LinkedIn and Instagram.
 
-### Interview notes in, client report out.
+### Turning notes into reports
 
-Raw notes become a finished report in the firm's format. Every rating points to its source, and gaps are flagged, never filled.
+Rough interview notes become a finished report in your format. Gaps are flagged, never guessed.
 
-Works with interview notes and the firm's report template.
+Works with your notes and report template.
 
-### A skill for every task the team repeats.
+### Doing a task the same way every time
 
-The proposal, the weekly report, the candidate summary. Each one is written down once as a Claude skill, with the firm's format and its quirks, so whoever runs it gets the same result. Someone still signs off before it leaves.
+Your weekly report or client proposal, written down once as a Claude skill, so anyone on your team gets the same result.
 
-Works with Claude skills and the firm's own templates.
+Works with Claude skills and your templates.
 
-### An assistant that knows the firm's own data.
+### Answering questions from your own data
 
-Claude gets read access to the files, the inbox and the database. Ask it which invoices are overdue and it checks, instead of guessing.
+Ask your AI assistant which invoices are overdue, and it checks your real files instead of guessing.
 
-Works with Claude connectors (MCP) and the firm's own tools.
+Works with Claude connectors (MCP) and your tools.
 
-### Bookings confirmed, reminded and rescheduled.
+### Bookings and reminders
 
-Clients pick a time on one screen. The confirmation goes out, the reminder goes out the day before, and when someone moves, the calendar moves with them.
+Clients book on one screen. Confirmations and reminders go out by themselves, and your calendar stays right.
 
-Works with the calendar, the booking page and payments.
+Works with your calendar, booking page and payments.
 
-### Every invoice followed up until it is paid.
+### Chasing unpaid invoices
 
-When an invoice slips past its date, a polite reminder is drafted and waits for a yes. Then a firmer one, a week later. Nobody has to remember to chase.
+When an invoice is late, a polite reminder is drafted for you to approve, then a firmer one later.
 
-Works with the accounting tool and email.
+Works with your accounting tool and email.
 
-### New clients onboarded without the paperwork chase.
+### Onboarding new clients
 
-The new client fills in one form, signs once and uploads what's needed. It all lands in their folder, and the team hears when the last piece arrives.
+One form, one signature, every document in the right folder, and a message to you when it's all in.
 
 Works with forms, e-signature and shared drives.
 
-### Weekly figures prepared before anyone asks.
+### Your weekly numbers
 
-Monday morning, the numbers are already in one place, with a short note in Slack saying what moved. Nobody spent Sunday on a spreadsheet.
+Your figures in one dashboard, with a short summary sent to whoever needs it.
 
 Works with spreadsheets, databases and Slack.
 
-### Orders, stock and listings kept in step.
+### Shop stock
 
-Something sells on Etsy, and Shopify knows a second later. Stock stays right on every channel, so the last one is never sold twice.
+A sale on Etsy updates Shopify straight away, so the last one is never sold twice.
 
 Works with Shopify, Etsy and spreadsheets.
 
-### A newsletter that assembles itself.
+### Newsletters
 
-By Thursday the week's posts and updates are pulled into a draft that sounds like the firm. Someone reads it, tweaks a line, and sends.
+The week's posts and updates gathered into a draft in your voice, ready to read and send.
 
-Works with Substack and the firm's email platform.
+Works with Substack and your email platform.
 
-### Posts scheduled across every channel.
+### Social media posts
 
-One approved piece becomes a LinkedIn post, an Instagram caption and a blog excerpt, each sized for where it goes, and scheduled on a calendar the team can see.
+One approved post, resized for each platform and scheduled on a calendar you can see.
 
-Works with LinkedIn, Instagram and the content calendar.
+Works with LinkedIn, Instagram and your content calendar.
 
-### Meeting notes turned into actions.
+### Meeting follow-up
 
-After the call, a summary lands in the CRM with the decisions and who owns what. The reminders go to those people, not to everyone.
+After a call, the summary and next steps go into your CRM, and each person gets their reminder.
 
-Works with the calendar, call recordings and the CRM.
+Works with your calendar, call recordings and CRM.
 
-### Documents filed where they belong.
+### Filing documents
 
-A signed contract arrives as an attachment. It's renamed properly and filed in the client's folder before anyone opens their inbox.
+Contracts and attachments are renamed and filed in the right folder, automatically.
 
-Works with email, shared drives and the firm's database.
+Works with email, shared drives and your database.
 
-### A website that search engines and AI assistants can read.
+### Being found on Google and ChatGPT
 
-When someone asks ChatGPT or Perplexity who does this kind of work, the firm's pages are written and marked up so the answer can name it.
+Your pages are written and set up so search engines and AI assistants can find you and understand what you do.
 
-Works with the website and its content.
+Works with your website.
 
-## A small number of firms at a time, looked after from start to finish.
+## A small studio that stays with you.
 
-Loose Ends is a studio, not a production line. It takes on a limited number of projects at once, on purpose, so each firm works directly with the person doing the work and is never handed from one desk to another.
+Loose Ends is me, Houssem, working directly with you. I keep the number of clients small on purpose, so you always talk to the person doing the work, from the first review to long after launch.
 
-- **Before.** A free review of where the week goes, then an honest view of what is worth building.
-- **During.** Design, build and connections done by the same person, with the team involved at each step.
-- **After.** Training, a named owner for every routine, and support for as long as the firm wants it.
+- **Before.** A free review of where your week goes, and an honest opinion on what's worth building.
+- **During.** I design and build everything myself, and check in with you at each step.
+- **After.** I train your team, hand everything over, and stay around for as long as you want.
 
-## Reports an agency can send under its own name.
+## Reports you can send under your own name.
 
-Four tools built by Loose Ends and published on the Apify Store, where agencies and AI assistants run them directly. Each one turns raw information into a finished, white-label report.
+Tools I built and published on the Apify Store. Agencies and AI assistants run them to turn raw data into a finished, white-label report.
 
-- **[Website Audit Report](https://apify.com/devfou/website-audit-report)** Search, speed, accessibility, mobile and AI search readiness for any page, with scores, screenshots and a plain-English fix list. Live. Free during launch.
-- **[Google Ads Competitor Report](https://apify.com/devfou/google-ads-report)** Every ad a competitor runs on Google Search, YouTube, Display and Shopping, with a screenshot of each and the date it last ran. Live. Free during launch.
-- **[App Store Reviews Report](https://apify.com/devfou/app-review-report)** App Store reviews turned into a report: the top complaints with quotes, ratings by version and month, and what users love. Live. Free during launch.
-- **[Clean Website Screenshots](https://apify.com/devfou/clean-website-screenshots)** Full-page captures on desktop and phone, with cookie banners and chat bubbles removed. Live. Free during launch.
+- **[Website Audit Report](https://apify.com/devfou/website-audit-report)** Search, speed, accessibility, mobile and AI search readiness for any page, with scores, screenshots and a plain-English fix list. Live and free during launch.
+- **[Google Ads Competitor Report](https://apify.com/devfou/google-ads-report)** Every ad a competitor runs on Google Search, YouTube, Display and Shopping, with a screenshot of each and the date it last ran. Live and free during launch.
+- **[App Store Reviews Report](https://apify.com/devfou/app-review-report)** App Store reviews turned into a report: the top complaints with quotes, ratings by version and month, and what users love. Live and free during launch.
+- **[Clean Website Screenshots](https://apify.com/devfou/clean-website-screenshots)** Full-page captures on desktop and phone, with cookie banners and chat bubbles removed. Live and free during launch.
 
-## What holds on every engagement.
+## What you can count on.
 
-- **One price, agreed in advance.** Confirmed in writing before work begins. If the scope grows, the new price is agreed before the additional work starts.
-- **You own everything.** The code, the domain and the accounts are yours, and are transferred on request at no additional cost.
-- **Nothing reaches your clients without approval.** Every system drafts and prepares. A member of your team approves before anything is sent.
-- **Honest advice on what to build.** If a piece of work will not repay its cost, you will hear that in the first conversation.
-- **One person does the work.** Houssem Gabsi runs every engagement himself, which is also why Loose Ends takes on a limited number of projects at a time.
-- **Plain language.** Everything built is explained, and why, in terms the team can repeat without the studio in the room.
+- **One fixed price.** Agreed in writing before I start. If the scope grows, we agree the new price before any extra work begins.
+- **You own everything.** The code, the domain and the accounts are yours. I hand them over whenever you ask, at no extra cost.
+- **Nothing goes out without your OK.** Every system drafts and prepares. You or your team approve before anything reaches a client.
+- **Honest advice.** If something isn't worth building, I'll tell you in our first conversation.
+- **You work with me.** I do the work myself, which is why I keep the number of clients small.
+- **Plain explanations.** I explain what I built and why, in words your team can repeat without me.
 
-## Nothing is built until the problem is proven.
+## How working together works.
 
-The first step is free. The audit findings belong to the firm whether or not anything is built.
+The first step is free, and the audit is yours to keep, whether we build anything or not.
 
-1. **Find the loose end.** A free one-page review of where the firm loses time. No call required. (Free)
-2. **Measure it.** A paid audit ranks the first three fixes by what they return. The fee is credited toward the build. (Credited)
-3. **Build one thing.** The fix with the most hours in it, at one price agreed in writing. (Fixed price)
-4. **Hand it over.** The team is trained and every routine has a named owner. Code, domain and accounts belong to the firm. (Handover)
-5. **Stay, if useful.** Optional monthly support. (Optional)
+1. **Find the loose end.** A free one-page review of where your time goes. No call needed. (Free)
+2. **Measure it.** A paid audit ranks the first fixes by how much time they'll save. The fee counts toward the build. (Credited)
+3. **Build one thing.** We start with the fix that saves the most time, at a price agreed in writing. (Fixed price)
+4. **Hand it over.** I train your team and every routine gets a named owner. Code, domain and accounts are yours. (Handover)
+5. **Stay in touch.** Monthly support, if you want it. (Optional)
 
-## One fixed price for every build, agreed in writing.
+## Clear prices, agreed in writing.
 
-Starting prices in US dollars. The exact price is set after the audit and confirmed in writing before work begins. There is no hourly billing.
+Starting prices in US dollars. After the audit you get one fixed price, confirmed in writing. No hourly billing.
 
-- **Free review:** Free. A one-page review of where the firm loses time. No call required.
-- **Systems audit:** $1,500. The first fixes ranked by what they return. The fee is credited toward the build.
-- **Automation:** from $3,000. Follow-up, bookings, reports or screening, built inside the tools the team already opens every day.
-- **AI assistant setup:** from $4,500. Claude connected to the firm's data, with skills for the repeated tasks and a session to show the team how to use it.
+- **Free review:** Free. A one-page look at where your time goes. No call needed.
+- **Systems audit:** $1,500. Your first fixes, ranked by how much they'll save. The fee counts toward the build.
+- **Automation:** from $3,000. Follow-ups, bookings, reports or screening, built into the tools you already use.
+- **AI assistant setup:** from $4,500. Claude connected to your data, with skills for your repeated tasks and a session to show your team.
 - **Websites and online shops:** from $5,000. Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers.
-- **Applications and integrations:** from $9,000. Booking applications, dashboards, client portals and custom API or MCP connections.
-- **Brand and content:** from $3,500. Identity, illustration, video and a content system that turns one idea into a week of publishing.
-- **Ongoing support:** $600 a month. Small changes, a watchful eye, and new routines as the firm grows. Optional, and easy to stop.
+- **Applications and integrations:** from $9,000. Booking apps, dashboards, client portals and custom API or MCP connections.
+- **Brand and content:** from $3,500. Identity, illustration, video and a simple system for writing and posting.
+- **Ongoing support:** $600 a month. Small changes, a watchful eye and new automations as you grow. Cancel anytime.
 
-## What firms ask before they start.
+## Questions people ask first.
 
-### What does Loose Ends build for a firm?
+### What can Loose Ends build for me?
 
-For most firms it is three things: the follow-up nobody has time to send, the booking or intake process clients pass through, and the reports someone prepares by hand every week. The work is connecting the tools already in use, not replacing them.
+Usually three things: the follow-up nobody has time for, the booking or intake process your clients go through, and the reports someone puts together by hand every week. Most of the work is connecting the tools you already have, not replacing them.
 
-### What happens when a system gets something wrong?
+### What if a system gets something wrong?
 
-Nothing reaches a client without a person approving it, so a wrong draft is caught at that step and corrected there. That approval is a design rule, not a setting that can be switched off.
+Nothing reaches a client without someone approving it, so a wrong draft is caught and fixed before it goes out. That step can't be switched off.
 
-### Who owns what is built?
+### Who owns what you build?
 
-The firm does. The code, the domain and the accounts are transferred on request at no additional cost.
+You do. The code, the domain and the accounts are handed over whenever you ask, at no extra cost.
 
-### Does it fit the tools already in use?
+### Will it work with the tools I already use?
 
-Yes. Every system is built around the firm's existing email, calendar, spreadsheets and databases. Replacing software that works is the most expensive way to automate anything.
+Yes. Everything is built around your existing email, calendar, spreadsheets and software. Replacing tools that already work is the most expensive way to automate.
 
-### What does it cost, and how is it priced?
+### How much does it cost?
 
-Every engagement begins with a paid Systems Audit at a fixed price, credited toward the build. After the audit, each build has one fixed price agreed in writing. There is no hourly billing.
+It starts with a paid audit at a fixed price, which counts toward the build. After that, every build has one fixed price agreed in writing. No hourly billing.
 
 ### How is this different from hiring an automation freelancer?
 
-An automated workflow is one part of the work. The studio also builds the website or application it runs inside, produces the content that feeds it, and makes the short film that explains it to clients.
+An automation is one piece. I also build the website or app it runs in, write the content that feeds it, and can make the short video that explains it to your clients.
 
-### Where does the studio work, and does it matter?
+### Where do you work?
 
-Anywhere. Most of the work is for clients abroad, in English, French or Arabic. Calls are scheduled in the client's time zone, and delivery is the same wherever the firm is.
+Remotely, with clients in different countries, in English, French or Arabic. Calls are scheduled in your time zone.
 
-## Find the loose ends in the week.
+## Let's find the loose ends in your week.
 
-Send a line about the firm. A one-page review comes back, free, with the first three places to look.
+Tell me a little about your business. I'll send back a free one-page review with the first three things I'd fix.
 
-The reply comes from Houssem himself.
+You'll hear back from me personally.
 
 Request it from the contact section of the site: https://houssem-gabsi.vercel.app/#contact
 
@@ -309,7 +309,7 @@ Request it from the contact section of the site: https://houssem-gabsi.vercel.ap
 - [What Is MCP? Model Context Protocol in Plain Language](https://houssem-gabsi.vercel.app/blog/what-is-mcp-model-context-protocol/)
 - [Claude Setup for Teams: Working From the Firm's Own Data](https://houssem-gabsi.vercel.app/blog/claude-setup-for-teams/)
 - [AI Assistant Adoption Gap: Why Teams Use So Little of It](https://houssem-gabsi.vercel.app/blog/ai-assistant-adoption-gap/)
-- [Connect Claude to a Recruiting Database Such as Loxo](https://houssem-gabsi.vercel.app/blog/connect-claude-to-recruiting-database/)
+- [Connect Claude to a Recruiting Database](https://houssem-gabsi.vercel.app/blog/connect-claude-to-recruiting-database/)
 - [Custom API Integration When No Connector Exists](https://houssem-gabsi.vercel.app/blog/custom-api-integration-when-no-connector/)
 - [Automate enquiry follow-up so no quote goes quiet](https://houssem-gabsi.vercel.app/blog/automate-enquiry-follow-up/)
 - [Automate invoice reminders with a person approving each one](https://houssem-gabsi.vercel.app/blog/automate-invoice-reminders/)

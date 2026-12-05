@@ -1,6 +1,6 @@
 # Loose Ends
 
-> Loose Ends is a one-person studio run by Houssem Gabsi. It builds websites, automation and content systems for established firms, in English, French and Arabic.
+> Loose Ends is Houssem Gabsi's studio. I build websites, automations and AI setups for businesses, in English, French and Arabic.
 
 Works with firms in the US and Europe, in English, French and Arabic.
 
@@ -8,114 +8,114 @@ Site: https://houssem-gabsi.vercel.app/
 
 ## Services
 
-- Websites and applications.: The site clients judge the firm by and the tools the team opens every morning, designed and built end to end.
-- Work that runs without anyone doing it.: Follow-up, confirmations and reports happen on their own. A person approves what matters before anything is sent.
-- Identity and content.: A visual identity, and a content process that turns one idea into a week of publishing in the firm's own voice.
+- Websites and apps.: Websites, online shops, booking apps and dashboards, designed and built from scratch.
+- Automations and AI.: Follow-ups, confirmations, reports and an AI assistant that knows your business. You approve anything before it's sent.
+- Brand and content.: A visual identity, and a simple way to write and post regularly in your own voice.
 
 ## Cases
 
 Client work. Clients are not named.
 
-### Open roles entered once, live everywhere.
+### A website that updates itself from the recruiting system.
 
-Executive search, Washington D.C.
+Executive search firm, Washington D.C.
 
-Roles go into the firm's recruiting system and appear on its eighteen-page website without anyone retyping them. Candidate CVs are put into the firm's format in one step. The same database now answers the team's questions through their AI assistant.
+When the firm adds a role to its recruiting system, it appears on the website automatically, and nobody retypes it. CVs are reformatted into the firm's own template in one step, and the team can ask its AI assistant questions about its own candidates.
 
-Status: Website live. Candidate scoring in development.
+Status: The website is live. Candidate scoring is in progress.
 
-### A nineteenth-century house that looks like itself online.
+### A brand drawn from the house itself.
 
-Maison d'hôte, La Marsa
+Guesthouse, La Marsa
 
-An identity drawn by hand from the house's own tiles, doors and objects. It runs through a website in French and English and the printed pieces guests hold, from the room card to the table d'hôte menu.
+The guesthouse is a nineteenth-century house with its own tiles, doors and objects. I drew the identity by hand from them, then carried it onto everything guests hold, from the room card to the dinner menu, and onto a website in French and English.
 
-Status: Identity and print delivered. Website in development.
+Status: Brand and print delivered. Website in progress.
 
-### A class booked on one screen, not in a message thread.
+### Booking a class on one screen, not by direct message.
 
 Yoga studio
 
-Schedule, places and payment sit on a single phone screen, in French and English. Bookings moved out of Instagram messages and into one place.
+Clients used to book through Instagram messages. Now they see the schedule, choose a place and pay on one screen, in French or English.
 
 Status: Live.
 
-### An AI assistant that works the way he does.
+### An AI assistant set up around his week.
 
-Journalist, video production
+Video journalist
 
-His assistant is set up around his editorial week, not the software's defaults. The tasks he repeats now run the same way every time, with video production at the centre.
+He had AI tools but wasn't getting much from them. I set his assistant up around the way his editorial week actually runs, so the tasks he repeats are done the same way every time, with video at the centre.
 
-Status: Delivered 2026.
+Status: Delivered in 2026.
 
-## Products
+## My own products
 
-### Candidates ranked, with the reasoning behind every score.
+### Vero: candidate ranking that shows its reasoning.
 
-The platform reads a batch of résumés against a role and ranks the candidates. Every score shows its reasoning and the source text it came from. Outreach is drafted from each candidate's own work, and the decision stays with the recruiter.
-
-Status: In use.
-
-### A daily risk score for stocks, funds and crypto.
-
-Each trading day, stocks, funds and cryptocurrencies are scored on how far the price has moved from its average, with an entry zone and a stop level. Past calls are published and graded. It is a scoring system, not financial advice.
+Vero reads a pile of CVs against a job, ranks the candidates and shows exactly why, next to the lines from each CV that earned the score. It drafts the outreach too. The recruiter always makes the decision.
 
 Status: In use.
 
-## The studio
+### ZonedInOut: a daily risk score for stocks, funds and crypto.
 
-Loose Ends is a studio, not a production line. It takes on a limited number of projects at once, on purpose, so each firm works directly with the person doing the work and is never handed from one desk to another.
+Every trading day it scores how far a price has drifted from its average and gives an entry zone and a stop level. Past calls are published and graded. It's a scoring tool, not financial advice.
 
-- Before: A free review of where the week goes, then an honest view of what is worth building.
-- During: Design, build and connections done by the same person, with the team involved at each step.
-- After: Training, a named owner for every routine, and support for as long as the firm wants it.
+Status: In use.
 
-## Tools
+## Working together
 
-Four tools built by Loose Ends and published on the Apify Store, where agencies and AI assistants run them directly. Each one turns raw information into a finished, white-label report.
+Loose Ends is me, Houssem, working directly with you. I keep the number of clients small on purpose, so you always talk to the person doing the work, from the first review to long after launch.
 
-- [Website Audit Report](https://apify.com/devfou/website-audit-report): Search, speed, accessibility, mobile and AI search readiness for any page, with scores, screenshots and a plain-English fix list. Status: Live. Free during launch.
-- [Google Ads Competitor Report](https://apify.com/devfou/google-ads-report): Every ad a competitor runs on Google Search, YouTube, Display and Shopping, with a screenshot of each and the date it last ran. Status: Live. Free during launch.
-- [App Store Reviews Report](https://apify.com/devfou/app-review-report): App Store reviews turned into a report: the top complaints with quotes, ratings by version and month, and what users love. Status: Live. Free during launch.
-- [Clean Website Screenshots](https://apify.com/devfou/clean-website-screenshots): Full-page captures on desktop and phone, with cookie banners and chat bubbles removed. Status: Live. Free during launch.
+- Before: A free review of where your week goes, and an honest opinion on what's worth building.
+- During: I design and build everything myself, and check in with you at each step.
+- After: I train your team, hand everything over, and stay around for as long as you want.
+
+## Free tools
+
+Tools I built and published on the Apify Store. Agencies and AI assistants run them to turn raw data into a finished, white-label report.
+
+- [Website Audit Report](https://apify.com/devfou/website-audit-report): Search, speed, accessibility, mobile and AI search readiness for any page, with scores, screenshots and a plain-English fix list. Status: Live and free during launch.
+- [Google Ads Competitor Report](https://apify.com/devfou/google-ads-report): Every ad a competitor runs on Google Search, YouTube, Display and Shopping, with a screenshot of each and the date it last ran. Status: Live and free during launch.
+- [App Store Reviews Report](https://apify.com/devfou/app-review-report): App Store reviews turned into a report: the top complaints with quotes, ratings by version and month, and what users love. Status: Live and free during launch.
+- [Clean Website Screenshots](https://apify.com/devfou/clean-website-screenshots): Full-page captures on desktop and phone, with cookie banners and chat bubbles removed. Status: Live and free during launch.
 
 ## Systems
 
-- Every unanswered enquiry, found and drafted.: The system reads the inbox, quotes and invoices, finds what went quiet, and drafts each reply. Someone approves, then it sends. Status: Works with email, quotes and invoices.
-- Every candidate read against the search.: Each candidate is assessed against that search's own criteria, with the reasoning written beside the score. The recruiter decides. Status: Works with the firm's recruiting system.
-- One idea, a week of publishing.: A researched article and a week of posts from a single idea. Every figure is checked against a named source before it goes out. Status: Works with the blog, Substack, LinkedIn and Instagram.
-- Interview notes in, client report out.: Raw notes become a finished report in the firm's format. Every rating points to its source, and gaps are flagged, never filled. Status: Works with interview notes and the firm's report template.
-- A skill for every task the team repeats.: The proposal, the weekly report, the candidate summary. Each one is written down once as a Claude skill, with the firm's format and its quirks, so whoever runs it gets the same result. Someone still signs off before it leaves. Status: Works with Claude skills and the firm's own templates.
-- An assistant that knows the firm's own data.: Claude gets read access to the files, the inbox and the database. Ask it which invoices are overdue and it checks, instead of guessing. Status: Works with Claude connectors (MCP) and the firm's own tools.
-- Bookings confirmed, reminded and rescheduled.: Clients pick a time on one screen. The confirmation goes out, the reminder goes out the day before, and when someone moves, the calendar moves with them. Status: Works with the calendar, the booking page and payments.
-- Every invoice followed up until it is paid.: When an invoice slips past its date, a polite reminder is drafted and waits for a yes. Then a firmer one, a week later. Nobody has to remember to chase. Status: Works with the accounting tool and email.
-- New clients onboarded without the paperwork chase.: The new client fills in one form, signs once and uploads what's needed. It all lands in their folder, and the team hears when the last piece arrives. Status: Works with forms, e-signature and shared drives.
-- Weekly figures prepared before anyone asks.: Monday morning, the numbers are already in one place, with a short note in Slack saying what moved. Nobody spent Sunday on a spreadsheet. Status: Works with spreadsheets, databases and Slack.
-- Orders, stock and listings kept in step.: Something sells on Etsy, and Shopify knows a second later. Stock stays right on every channel, so the last one is never sold twice. Status: Works with Shopify, Etsy and spreadsheets.
-- A newsletter that assembles itself.: By Thursday the week's posts and updates are pulled into a draft that sounds like the firm. Someone reads it, tweaks a line, and sends. Status: Works with Substack and the firm's email platform.
-- Posts scheduled across every channel.: One approved piece becomes a LinkedIn post, an Instagram caption and a blog excerpt, each sized for where it goes, and scheduled on a calendar the team can see. Status: Works with LinkedIn, Instagram and the content calendar.
-- Meeting notes turned into actions.: After the call, a summary lands in the CRM with the decisions and who owns what. The reminders go to those people, not to everyone. Status: Works with the calendar, call recordings and the CRM.
-- Documents filed where they belong.: A signed contract arrives as an attachment. It's renamed properly and filed in the client's folder before anyone opens their inbox. Status: Works with email, shared drives and the firm's database.
-- A website that search engines and AI assistants can read.: When someone asks ChatGPT or Perplexity who does this kind of work, the firm's pages are written and marked up so the answer can name it. Status: Works with the website and its content.
+- Answering new enquiries: It reads your inbox, spots enquiries and quotes that went quiet, and drafts a reply. You check it, then it sends. Status: Works with email, quotes and invoices.
+- Screening candidates: Each candidate is checked against the job's own criteria, with the reason written next to the score. You make the call. Status: Works with your recruiting system.
+- Writing and posting: One idea becomes an article and a week of posts, with every figure checked against a source. Status: Works with your blog, Substack, LinkedIn and Instagram.
+- Turning notes into reports: Rough interview notes become a finished report in your format. Gaps are flagged, never guessed. Status: Works with your notes and report template.
+- Doing a task the same way every time: Your weekly report or client proposal, written down once as a Claude skill, so anyone on your team gets the same result. Status: Works with Claude skills and your templates.
+- Answering questions from your own data: Ask your AI assistant which invoices are overdue, and it checks your real files instead of guessing. Status: Works with Claude connectors (MCP) and your tools.
+- Bookings and reminders: Clients book on one screen. Confirmations and reminders go out by themselves, and your calendar stays right. Status: Works with your calendar, booking page and payments.
+- Chasing unpaid invoices: When an invoice is late, a polite reminder is drafted for you to approve, then a firmer one later. Status: Works with your accounting tool and email.
+- Onboarding new clients: One form, one signature, every document in the right folder, and a message to you when it's all in. Status: Works with forms, e-signature and shared drives.
+- Your weekly numbers: Your figures in one dashboard, with a short summary sent to whoever needs it. Status: Works with spreadsheets, databases and Slack.
+- Shop stock: A sale on Etsy updates Shopify straight away, so the last one is never sold twice. Status: Works with Shopify, Etsy and spreadsheets.
+- Newsletters: The week's posts and updates gathered into a draft in your voice, ready to read and send. Status: Works with Substack and your email platform.
+- Social media posts: One approved post, resized for each platform and scheduled on a calendar you can see. Status: Works with LinkedIn, Instagram and your content calendar.
+- Meeting follow-up: After a call, the summary and next steps go into your CRM, and each person gets their reminder. Status: Works with your calendar, call recordings and CRM.
+- Filing documents: Contracts and attachments are renamed and filed in the right folder, automatically. Status: Works with email, shared drives and your database.
+- Being found on Google and ChatGPT: Your pages are written and set up so search engines and AI assistants can find you and understand what you do. Status: Works with your website.
 
 ## Pricing
 
-Starting prices in US dollars. The exact price is set after the audit and confirmed in writing before work begins. There is no hourly billing.
+Starting prices in US dollars. After the audit you get one fixed price, confirmed in writing. No hourly billing.
 
-- Free review: Free. A one-page review of where the firm loses time. No call required.
-- Systems audit: $1,500. The first fixes ranked by what they return. The fee is credited toward the build.
-- Automation: from $3,000. Follow-up, bookings, reports or screening, built inside the tools the team already opens every day.
-- AI assistant setup: from $4,500. Claude connected to the firm's data, with skills for the repeated tasks and a session to show the team how to use it.
+- Free review: Free. A one-page look at where your time goes. No call needed.
+- Systems audit: $1,500. Your first fixes, ranked by how much they'll save. The fee counts toward the build.
+- Automation: from $3,000. Follow-ups, bookings, reports or screening, built into the tools you already use.
+- AI assistant setup: from $4,500. Claude connected to your data, with skills for your repeated tasks and a session to show your team.
 - Websites and online shops: from $5,000. Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers.
-- Applications and integrations: from $9,000. Booking applications, dashboards, client portals and custom API or MCP connections.
-- Brand and content: from $3,500. Identity, illustration, video and a content system that turns one idea into a week of publishing.
-- Ongoing support: $600 a month. Small changes, a watchful eye, and new routines as the firm grows. Optional, and easy to stop.
+- Applications and integrations: from $9,000. Booking apps, dashboards, client portals and custom API or MCP connections.
+- Brand and content: from $3,500. Identity, illustration, video and a simple system for writing and posting.
+- Ongoing support: $600 a month. Small changes, a watchful eye and new automations as you grow. Cancel anytime.
 
 ## How an engagement starts
 
-1. Find the loose end. A free one-page review of where the firm loses time. No call required.
-2. Measure it. A paid audit ranks the first three fixes by what they return. The fee is credited toward the build.
-3. Build one thing. The fix with the most hours in it, at one price agreed in writing.
+1. Find the loose end. A free one-page review of where your time goes. No call needed.
+2. Measure it. A paid audit ranks the first fixes by how much time they'll save. The fee counts toward the build.
+3. Build one thing. We start with the fix that saves the most time, at a price agreed in writing.
 
 ## Contact
 
@@ -127,7 +127,7 @@ Request a free review from the contact section of the site: https://houssem-gabs
 - [The home page as Markdown](https://houssem-gabsi.vercel.app/index.md)
 - [Claude Consulting and Setup for Business](https://houssem-gabsi.vercel.app/claude-consulting/): Claude consulting for businesses of any size: setup, connection to your own tools and data, reusable instructions and team training. Designed and built end to end.
 - [AI Automation Services for Business](https://houssem-gabsi.vercel.app/ai-automation/): AI automation built inside the tools a business already has: follow-up, bookings, screening, reports and publishing, approved by a person before sending.
-- [MCP Integrations: Connect Claude to Your Tools](https://houssem-gabsi.vercel.app/mcp-integrations/): MCP integration services: Claude connected to email, Slack, Shopify, Etsy, Substack, spreadsheets, Loxo, BrightHire and the tools specific to your business.
+- [MCP Integrations: Connect Claude to Your Tools](https://houssem-gabsi.vercel.app/mcp-integrations/): MCP integration services: Claude connected to email, Slack, Shopify, Etsy, Substack, spreadsheets, recruiting systems and the tools specific to your business.
 - [Website and Online Shop Design: Shopify and Etsy](https://houssem-gabsi.vercel.app/websites-and-online-shops/): Websites, booking applications and online shops on Shopify and Etsy, designed and built by one person and connected to the rest of your tools.
 - [SEO and GEO: Visibility in Search and AI Answers](https://houssem-gabsi.vercel.app/seo-geo/): SEO and generative engine optimisation: sites and content structured so Google, ChatGPT, Claude and Perplexity can find them, understand them and cite them.
 - [Stock, sales and production tracker](https://houssem-gabsi.vercel.app/tools/stock-sales-production-tracker/): a free tracker for product businesses.
@@ -137,7 +137,7 @@ Request a free review from the contact section of the site: https://houssem-gabs
 - [What Is MCP? Model Context Protocol in Plain Language](https://houssem-gabsi.vercel.app/blog/what-is-mcp-model-context-protocol/): MCP, the Model Context Protocol, is an open standard that lets AI assistants reach a firm's tools and data. How a connector works, and what to connect first.
 - [Claude Setup for Teams: Working From the Firm's Own Data](https://houssem-gabsi.vercel.app/blog/claude-setup-for-teams/): Setting up Claude for a team means a shared workspace, projects that hold the firm's context, connections to its tools, reusable instructions and training.
 - [AI Assistant Adoption Gap: Why Teams Use So Little of It](https://houssem-gabsi.vercel.app/blog/ai-assistant-adoption-gap/): Most teams use a fraction of their AI assistant because of the blank page, no access to the firm's data, no shared instructions and no owner. Each has a fix.
-- [Connect Claude to a Recruiting Database Such as Loxo](https://houssem-gabsi.vercel.app/blog/connect-claude-to-recruiting-database/): Connecting Claude to a recruiting database such as Loxo lets a search firm's team question its own candidate data in plain language, with access controlled.
+- [Connect Claude to a Recruiting Database](https://houssem-gabsi.vercel.app/blog/connect-claude-to-recruiting-database/): Connecting Claude to a recruiting database lets a search firm's team question its own candidate data in plain language, with access controlled.
 - [Custom API Integration When No Connector Exists](https://houssem-gabsi.vercel.app/blog/custom-api-integration-when-no-connector/): When a tool has no ready connector, a custom integration can be built against its API. What that involves, the risks, the upkeep, and who owns the result.
 - [Automate enquiry follow-up so no quote goes quiet](https://houssem-gabsi.vercel.app/blog/automate-enquiry-follow-up/): Enquiry follow-up can be automated. A system reads the inbox, quotes and invoices, finds what went quiet and drafts replies a person approves before sending.
 - [Automate invoice reminders with a person approving each one](https://houssem-gabsi.vercel.app/blog/automate-invoice-reminders/): Invoice reminders can run on a schedule. The system checks the accounting tool, drafts a reminder for each stage, and a person approves it before it goes out.

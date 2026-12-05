@@ -76,7 +76,7 @@
    {
     "h2": "How does Loose Ends set up MCP connections?",
     "body": [
-     "The studio connects Claude and other assistants to the tools a firm already runs on: email, calendar, Slack, spreadsheets and databases, Loxo, BrightHire, Shopify, Etsy and Substack. It uses a ready Claude connector where one exists and builds a custom API integration where none does. Each connection gets the narrowest access that does the job, and it's tested on real questions from the team before handover.",
+     "The studio connects Claude and other assistants to the tools a firm already runs on: email, calendar, Slack, spreadsheets and databases, recruiting systems, Shopify, Etsy and Substack. It uses a ready Claude connector where one exists and builds a custom API integration where none does. Each connection gets the narrowest access that does the job, and it's tested on real questions from the team before handover.",
      "At handover, every routine that uses a connection has a named owner inside the firm. The team learns what the assistant can and can't reach. Code, accounts and access belong to the firm.",
      "To find out where a connection would save the most copying and retyping, ask Loose Ends for the free one-page review of where the firm loses time. No call is needed."
     ]
@@ -322,16 +322,16 @@
  },
  {
   "slug": "connect-claude-to-recruiting-database",
-  "title": "Connect Claude to a Recruiting Database Such as Loxo",
-  "h1": "How to connect an AI assistant to a recruiting database such as Loxo",
-  "desc": "Connecting Claude to a recruiting database such as Loxo lets a search firm's team question its own candidate data in plain language, with access controlled.",
+  "title": "Connect Claude to a Recruiting Database",
+  "h1": "How to connect an AI assistant to a recruiting database",
+  "desc": "Connecting Claude to a recruiting database lets a search firm's team question its own candidate data in plain language, with access controlled.",
   "category": "Connections",
-  "lead": "Connect an AI assistant such as Claude to a recruiting database such as Loxo, and a search firm's team can ask questions of its own candidate and role data in plain language. Nobody has to build searches by hand or export lists. The link runs through a connector or an integration with the database's API, with access limited to what the team needs and a person approving anything sent to a candidate or client.",
+  "lead": "Connect an AI assistant such as Claude to a recruiting database, and a search firm's team can ask questions of its own candidate and role data in plain language. Nobody has to build searches by hand or export lists. The link runs through a connector or an integration with the database's API, with access limited to what the team needs and a person approving anything sent to a candidate or client.",
   "short": [
    "A connected assistant answers from the firm's own candidate and role records.",
    "The connection runs through MCP or through an integration built against the recruiting system's API.",
    "Start with read access, and decide in writing which fields the assistant may see.",
-   "An executive search firm in Washington D.C. uses this setup, alongside open roles that flow from Loxo to its website."
+   "An executive search firm in Washington D.C. uses this setup, alongside open roles that flow from the recruiting system to its website."
   ],
   "sections": [
    {
@@ -376,8 +376,8 @@
    {
     "h2": "How was this set up for an executive search firm in Washington D.C.?",
     "body": [
-     "Loose Ends works with an executive search firm in Washington D.C. that runs its searches in Loxo. The work connects the recruiting system to the firm's other tools, so information gets entered once.",
-     "Open roles go into Loxo and appear on the firm's eighteen-page website without anyone retyping them. Candidate CVs are put into the firm's format in one step. And the same database answers the team's questions through their AI assistant. Both the recruiting database and the firm's internal chat are connected to it, so a consultant can ask a question and get an answer from the firm's records.",
+     "Loose Ends works with an executive search firm in Washington D.C. that runs its searches in a recruiting system. The work connects the recruiting system to the firm's other tools, so information gets entered once.",
+     "Open roles go into the recruiting system and appear on the firm's eighteen-page website without anyone retyping them. Candidate CVs are put into the firm's format in one step. And the same database answers the team's questions through their AI assistant. Both the recruiting database and the firm's internal chat are connected to it, so a consultant can ask a question and get an answer from the firm's records.",
      "The website is live. Candidate scoring is in development."
     ]
    },
@@ -401,8 +401,8 @@
   ],
   "faq": [
    {
-    "q": "Can Claude connect to Loxo?",
-    "a": "Yes. Loose Ends has connected an executive search firm's Loxo database to its AI assistant, through an integration with Loxo's API that the assistant uses as a connector."
+    "q": "Can Claude connect to a recruiting system?",
+    "a": "Yes. Loose Ends has connected an executive search firm's recruiting database to its AI assistant, through an integration with the recruiting system's API that the assistant uses as a connector."
    },
    {
     "q": "Will the assistant change or delete candidate records?",
@@ -413,14 +413,14 @@
     "a": "In a Loose Ends setup it only drafts messages. A consultant reads and approves each one before it's sent."
    },
    {
-    "q": "Does this work with recruiting systems other than Loxo?",
+    "q": "Does this work with any recruiting system?",
     "a": "The approach is the same for any recruiting system that has a connector or an API. Fields, permissions and tests are set up for each one."
    }
   ],
   "keywords": [
-   "connect Claude to Loxo",
+   "connect Claude to a recruiting database",
    "AI assistant recruiting database",
-   "Loxo AI integration",
+   "recruiting database AI integration",
    "query candidate database with AI",
    "executive search AI",
    "recruiting CRM MCP connector",
@@ -469,7 +469,7 @@
       "Add a review step wherever the result reaches a client, so a person approves it first.",
       "Write down how it works, where it runs and who to contact if it stops."
      ],
-     "Here's a typical case. A firm enters open roles in its recruiting system, and an integration places them on its website, so nobody retypes them. Loose Ends built this for an executive search firm in Washington D.C. Open roles go into Loxo and appear on the firm's website, and the same database answers the team's questions through its AI assistant."
+     "Here's a typical case. A firm enters open roles in its recruiting system, and an integration places them on its website, so nobody retypes them. Loose Ends built this for an executive search firm in Washington D.C. Open roles go into the recruiting system and appear on the firm's website, and the same database answers the team's questions through its AI assistant."
     ]
    },
    {

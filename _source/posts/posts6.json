@@ -464,7 +464,7 @@
    {
     "h2": "How does this look inside an executive search firm?",
     "body": [
-     "One example from the studio's client work is an executive search firm in Washington D.C. Its open roles go into the firm's recruiting system, Loxo, and appear on its website without anyone retyping them. Candidate CVs are put into the firm's format in one step.",
+     "One example from the studio's client work is an executive search firm in Washington D.C. Its open roles go into the firm's recruiting system and appear on its website without anyone retyping them. Candidate CVs are put into the firm's format in one step.",
      "The same database answers the team's questions through their AI assistant, because the recruiting database and the firm's internal chat are connected to it. A recruiter can ask about a candidate or a search and get an answer drawn from the firm's records. The website is live, and candidate scoring is in development."
     ]
    },
@@ -485,7 +485,7 @@
     "h2": "What should a recruiting firm set up first?",
     "body": [
      "Usually the chore that eats the most time with the least judgment involved. For many firms that's retyping, whether it's copying roles to the website, reformatting CVs or rebuilding reports by hand. Connecting the recruiting system to the website and to the team's assistant tends to come next. Assessment comes once the firm has agreed its criteria in writing for each search, because scoring against loose criteria only produces confident-looking guesses.",
-     "Loose Ends connects tools such as Loxo and BrightHire, sets up AI assistants for teams, and builds the routines around them at a fixed price. To see where a recruiting team's week goes, start with the free one-page review."
+     "Loose Ends connects recruiting systems, sets up AI assistants for teams, and builds the routines around them at a fixed price. To see where a recruiting team's week goes, start with the free one-page review."
     ]
    }
   ],
@@ -495,8 +495,8 @@
     "a": "No. The system ranks and explains, and the recruiter decides who to contact and who to put forward."
    },
    {
-    "q": "Can AI work with Loxo?",
-    "a": "Yes. Loose Ends has connected Loxo to a firm's website and to its AI assistant, so open roles and candidate records don't need retyping."
+    "q": "Can AI work with a recruiting system?",
+    "a": "Yes. Loose Ends has connected a recruiting system to a firm's website and to its AI assistant, so open roles and candidate records don't need retyping."
    },
    {
     "q": "How does a recruiter check an AI assessment?",
