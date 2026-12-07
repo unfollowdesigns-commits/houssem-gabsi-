@@ -1672,53 +1672,41 @@ html.js .rv.in,html.js .team li.rv.in{transform:none}
 .hwork{display:inline-block;margin-top:16px;font-size:14px;color:var(--wall);text-decoration:none;border-bottom:1px solid rgba(233,231,222,.35);padding-bottom:2px}
 .hwork:hover{border-color:var(--wall)}
 @media(max-width:860px) and (max-height:760px){.hproof,.hwork{display:none}}
-/* ══ real work: screenshots in device frames ══ */
-.cviz.shot{position:relative;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 10%,#EDEAE1,#D9D5C9 70%);perspective:1400px}
-.cviz.shot .dev{position:relative;will-change:transform;border-radius:12px;overflow:hidden;background:#0F1210;
-  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 2px 6px rgba(20,24,21,.18),0 30px 60px -22px rgba(20,24,21,.55),0 60px 120px -60px rgba(20,24,21,.45)}
-.cviz.shot.web .dev{width:84%;margin-top:4%}
-.cviz.shot.web .dbar{display:flex;gap:6px;align-items:center;height:26px;padding:0 12px;background:#1B201C}
-.cviz.shot.web .dbar i{width:8px;height:8px;border-radius:50%;background:rgba(233,231,222,.28)}
+/* ══ real work: the screenshot itself, cropped on purpose, with a museum label ══ */
+.cviz.shot{position:relative;display:block;margin:0;overflow:visible;background:none!important;border:0!important;aspect-ratio:auto;border-radius:0}
+.cviz.shot .dev{position:relative;overflow:hidden;background:var(--wall-2);border:1px solid rgba(27,32,28,.14);will-change:transform}
 .cviz.shot img{display:block;width:100%;height:auto}
-.cviz.shot.phone .dev{width:34%;aspect-ratio:9 / 18.6;margin-top:10%;border-radius:30px;padding:7px;background:#14181A}
-.cviz.shot.phone img{height:100%;object-fit:cover;object-position:top;border-radius:23px;padding-top:30px;box-sizing:border-box;background:#F4F1EC}
-.mwork .cviz.shot.phone img,.wk-more .cviz.shot.phone img{padding-top:16px}
-.cviz.shot.phone .dnotch{position:absolute;top:13px;left:50%;width:30%;height:14px;margin-left:-15%;border-radius:10px;background:#14181A;z-index:1}
-html.js .case .cviz.shot .dev{opacity:0;transform:translate3d(0,40px,0) rotateX(8deg) scale(.96)}
-html.js .case.in .cviz.shot .dev{opacity:1;transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
-.wk-viz .cviz.shot{aspect-ratio:16 / 8;background:none}
-.wk-viz .cviz.shot.web .dev{width:min(860px,80%);margin:6% 0 0}
-.wk-viz .cviz.shot.phone .dev{width:min(260px,30%);margin:5% 0 -6%}
-.mwork .cviz.shot.web .dev,.wk-more .cviz.shot.web .dev{width:86%;border-radius:8px}
-.mwork .cviz.shot .dbar,.wk-more .cviz.shot .dbar{height:16px;padding:0 8px;gap:4px}
-.mwork .cviz.shot .dbar i,.wk-more .cviz.shot .dbar i{width:5px;height:5px}
-.mwork .cviz.shot.phone .dev,.wk-more .cviz.shot.phone .dev{width:30%;border-radius:18px;padding:4px}
-.mwork .cviz.shot.phone img,.wk-more .cviz.shot.phone img{border-radius:14px}
-.mwork .cviz.shot .dnotch,.wk-more .cviz.shot .dnotch{top:7px;height:8px}
-@media(max-width:760px){.case .cviz.shot{aspect-ratio:4 / 3.3}.cviz.shot.web .dev{width:90%}.cviz.shot.phone .dev{width:42%;margin-top:18%}
-  .wk-viz .cviz.shot{aspect-ratio:4 / 3.4}.wk-viz .cviz.shot.web .dev{width:90%}.wk-viz .cviz.shot.phone .dev{width:44%}}
-@media (prefers-reduced-motion:reduce){html.js .case .cviz.shot .dev{opacity:1!important;transform:none!important}}
+.cviz.shot.web .dev{aspect-ratio:4 / 3}
+.cviz.shot.web img{width:150%;max-width:none;margin:9% 0 0 9%}
+.cviz.shot.phone .dev{aspect-ratio:4 / 3;background:var(--wall-2)}
+.cviz.shot.phone img{position:absolute;left:12%;top:10%;width:38%;border:1px solid rgba(27,32,28,.14)}
+.flab{display:block;margin-top:12px;font-size:13px;line-height:1.45;color:var(--ink-soft);max-width:46ch}
+.flab span{display:inline-block;min-width:5.5em;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+html.js .case .cviz.shot .dev{opacity:0;transition:opacity 1.4s var(--ease)}
+html.js .case.in .cviz.shot .dev{opacity:1}
+.mwork .cviz.shot .flab,.wk-more .cviz.shot .flab{display:none}
+.mwork .cviz.shot .dev,.wk-more .cviz.shot .dev{aspect-ratio:595 / 400}
+.wk-viz .cviz.shot{max-width:none;aspect-ratio:auto}
+.wk-viz .cviz.shot .dev{aspect-ratio:16 / 7;border:0}
+.wk-viz .cviz.shot.web img{width:84%;margin:5% 0 0 8%;border:1px solid rgba(27,32,28,.14)}
+.wk-viz .cviz.shot.phone img{left:8%;width:22%}
+.wk-viz .cviz.shot .flab{padding:0 0 14px 8%}
+@media(max-width:760px){.cviz.shot.web img{width:170%}.cviz.shot.phone img{width:46%}.wk-viz .cviz.shot .dev{aspect-ratio:4 / 3}.wk-viz .cviz.shot.phone img{width:44%}}
+@media (prefers-reduced-motion:reduce){html.js .case .cviz.shot .dev{opacity:1!important}}
 
-/* ══ design and video ══ */
-#craft{background:#14181A;color:var(--wall)}
-#craft .lab{color:rgba(233,231,222,.6)}
-#craft h2{color:var(--wall)}
-#craft .intro-l{color:rgba(233,231,222,.72)}
-.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:var(--h2gap,48px)}
+/* ══ design and video: paper, one large piece, two small, labels ══ */
+#craft{background:var(--wall)}
+.films{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:var(--h2gap,48px);align-items:start}
 .film{margin:0}
-.fbox{position:relative;aspect-ratio:4 / 5;border-radius:var(--r-card,18px);overflow:hidden;background:#0C0F0D;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
-.fbox video{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.film:hover .fbox video{transform:scale(1.025)}
-.fplay{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:rgba(233,231,222,.92);
-  display:grid;place-items:center;transition:transform .4s var(--ease),opacity .4s var(--ease);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
-.fplay span{width:0;height:0;margin-left:4px;border-left:14px solid #14181A;border-top:9px solid transparent;border-bottom:9px solid transparent}
-.fplay:hover{transform:scale(1.07)}
-.film.playing .fplay{opacity:0;pointer-events:none}
-.film figcaption{margin-top:16px;font-size:var(--t-small,15px);line-height:1.5;color:rgba(233,231,222,.62)}
-.film figcaption b{display:block;font-weight:500;color:var(--wall);margin-bottom:2px}
-#craft .swipe{display:none}
-@media(max-width:760px){.films{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:calc(-1 * var(--inset,20px));padding-right:var(--inset,20px);scrollbar-width:none}
-  .films::-webkit-scrollbar{display:none}.film{flex:0 0 78%;scroll-snap-align:start}#craft .swipe{display:block;color:rgba(233,231,222,.5)}}
+.film.f1{grid-column:1 / span 7;grid-row:1 / span 2}
+.film.f2{grid-column:9 / span 4;margin-top:clamp(40px,8vw,120px)}
+.film.f3{grid-column:9 / span 4}
+.fbox{position:relative;aspect-ratio:4 / 5;overflow:hidden;background:var(--wall-2);border:1px solid rgba(27,32,28,.14)}
+.fbox video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.fplay{margin-left:6px;padding:0;border:0;background:none;font:inherit;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.film.playing .fplay{visibility:hidden}
+.film .flab b{font-weight:500;color:var(--ink)}
+@media(max-width:760px){.films{display:block}.film + .film{margin-top:36px}.film.f2,.film.f3{width:72%;margin-left:auto}.film.f2{margin-top:36px}}
 
 </style></head><body>
 NAVBARHERE
@@ -1788,9 +1776,9 @@ NAVBARHERE
 
 <section id="craft"><div class="wrap">
   <p class="lab">Design and video</p>
-  <h2>I design and animate, too.</h2>
-  <p class="intro-l">Brand identity, illustration, motion graphics and video editing are part of the studio. A few pieces made in house.</p>
-  <div class="films"><figure class="film rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/whatido.jpg" width="540" height="676"><source src="/media/whatido.webm" type="video/webm"><source src="/media/whatido-s.mp4" type="video/mp4"></video><button class="fplay" type="button" aria-label="Play typography in motion"><span></span></button></div><figcaption><b>Typography in motion</b>A title film for the studio's own channels.</figcaption></figure><figure class="film rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/leak.jpg" width="540" height="676"><source src="/media/leak.webm" type="video/webm"><source src="/media/leak-s.mp4" type="video/mp4"></video><button class="fplay" type="button" aria-label="Play motion graphic"><span></span></button></div><figcaption><b>Motion graphic</b>Where money slips away in a working week. Sample data.</figcaption></figure><figure class="film rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/shortlist.jpg" width="540" height="676"><source src="/media/shortlist.webm" type="video/webm"><source src="/media/shortlist-s.mp4" type="video/mp4"></video><button class="fplay" type="button" aria-label="Play product film"><span></span></button></div><figcaption><b>Product film</b>Interview notes read and turned into a shortlist. Sample data.</figcaption></figure></div><p class="swipe" aria-hidden="true">Swipe</p>
+  <h2>Brand, illustration, motion and editing.</h2>
+  <p class="intro-l">Made in the studio, for clients and for my own products.</p>
+  <div class="films"><figure class="film f1 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/whatido.jpg" width="540" height="676"><source src="/media/whatido.webm" type="video/webm"><source src="/media/whatido-s.mp4" type="video/mp4"></video></div><figcaption class="flab"><span>Fig. 05</span><b>Typography in motion.</b> Title film for the studio. <button class="fplay" type="button">Play</button></figcaption></figure><figure class="film f2 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/leak.jpg" width="540" height="676"><source src="/media/leak.webm" type="video/webm"><source src="/media/leak-s.mp4" type="video/mp4"></video></div><figcaption class="flab"><span>Fig. 06</span><b>Motion graphic.</b> Where money slips away in a week. Sample data. <button class="fplay" type="button">Play</button></figcaption></figure><figure class="film f3 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/shortlist.jpg" width="540" height="676"><source src="/media/shortlist.webm" type="video/webm"><source src="/media/shortlist-s.mp4" type="video/mp4"></video></div><figcaption class="flab"><span>Fig. 07</span><b>Product film.</b> Interview notes turned into a shortlist. Sample data. <button class="fplay" type="button">Play</button></figcaption></figure></div>
 </div></section>
 
 <section class="panel" id="services" data-mesh=".18" data-mesh-soft><div class="wrap">
@@ -2043,7 +2031,7 @@ FOOTERHERE
     o.addEventListener('focusin',function(){pick(o);});});
 
   /* the statement lights up word by word; browsers with scroll-driven CSS do this without script */
-  var SDA=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')), stm=$('.stp'), stw=$$('.stp span'), litN=-1, vz=$$('.cviz svg,.cviz .dev');
+  var SDA=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')), stm=$('.stp'), stw=$$('.stp span'), litN=-1, vz=$$('.cviz svg');
 
   /* capacity: one illustrative day, each process acting at its own hours */
   var day=$('#day');
@@ -2286,15 +2274,16 @@ def viz_law():        # one site in three languages, a page per area of law, one
     o.append(_r(11, 395, 352, 86, 30, "door", 15))
     return "".join(o)
 VIZ = [viz_roles, viz_tiles, viz_booking, viz_law, viz_week, viz_rank, viz_zone]
-SHOTS = {0: ("work-search.jpg", "web", 751, 340), 2: ("work-yoga.jpg", "phone", 600, 1186),
-         5: ("work-vero.jpg", "web", 1200, 750), 6: ("work-zonedinout.jpg", "web", 1200, 750)}
+SHOTS = {0: ("work-search.jpg", "web", 751, 340, "Website. Executive search firm, Washington D.C."),
+         2: ("work-yoga.jpg", "phone", 600, 1186, "Booking app in French and English. Yoga studio."),
+         5: ("work-vero.jpg", "web", 1200, 750, "Vero. Recruiting software, own product."),
+         6: ("work-zonedinout.jpg", "web", 1200, 750, "ZonedInOut. Market analytics, own product.")}
 def viz(i):
     k = i % len(VIZ)
     if k in SHOTS:
-        f, kind, w, h = SHOTS[k]
-        bar = '<span class="dbar"><i></i><i></i><i></i></span>' if kind == "web" else '<span class="dnotch"></span>'
-        return ('<div class="cviz shot %s" aria-hidden="true"><div class="dev">%s<img src="/media/%s" width="%d" height="%d" alt="" loading="lazy" decoding="async"></div></div>'
-                % (kind, bar, f, w, h))
+        f, kind, w, h, cap = SHOTS[k]
+        return ('<figure class="cviz shot %s"><div class="dev"><img src="/media/%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></div>'
+                '<figcaption class="flab"><span>Fig. %02d</span>%s</figcaption></figure>' % (kind, f, w, h, e(cap), sorted(SHOTS).index(k) + 1, e(cap)))
     return '<div class="cviz" aria-hidden="true"><svg viewBox="0 0 595 476">%s</svg></div>' % VIZ[k]()
 from work import WORKPAGES
 def visit(c, i=0):
