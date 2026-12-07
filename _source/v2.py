@@ -11,9 +11,9 @@ FONTS = "\n".join(l for l in open("build.py").read().splitlines() if l.startswit
 
 # real pictures for the pieces that have them: file, kind, width, height
 PICS = {0: ("work-search.jpg", "web", 751, 340), 2: ("work-yoga.jpg", "phone", 600, 1186),
-        5: ("work-vero.jpg", "web", 1200, 750), 6: ("work-zonedinout.jpg", "web", 1200, 750)}
+        5: ("work-vero.jpg", "web", 2400, 1500), 6: ("work-zonedinout.jpg", "web", 2400, 1500)}
 # the scroll story uses the whole page where there is one, with the phone view beside it
-FULL = {5: ("work-vero-full.jpg", 1440, 5000, "work-vero-m.jpg"), 6: ("work-zonedinout-full.jpg", 1440, 5200, "work-zonedinout-m.jpg")}
+FULL = {5: ("work-vero-full.jpg", 1800, 6600, "work-vero-m.jpg"), 6: ("work-zonedinout-full.jpg", 1800, 6600, "work-zonedinout-m.jpg")}
 SHORT = {0: "Website", 2: "Booking app", 5: "Vero", 6: "ZonedInOut"}
 
 def head(n, label, title, extra=""):
@@ -21,9 +21,7 @@ def head(n, label, title, extra=""):
 
 # 01 hero: giant line, the offer, then a strip of the real work
 strip = "".join('<figure><img src="/media/%s" alt="" width="%d" height="%d" decoding="async"><figcaption><span>Fig. %02d</span>%s</figcaption></figure>'
-                % (PICS[k][0], PICS[k][2], PICS[k][3], n + 1, e(SHORT[k])) for n, k in enumerate([0, 2, 5, 6]))
-strip += ('<figure><img src="/media/whatido.jpg" alt="" width="1080" height="1350" decoding="async"><figcaption><span>Fig. 05</span>Type and motion</figcaption></figure>'
-          '<figure><img src="/media/leak.jpg" alt="" width="540" height="676" decoding="async"><figcaption><span>Fig. 06</span>Motion graphic</figcaption></figure>')
+                % (PICS[k][0], PICS[k][2], PICS[k][3], n + 1, e(SHORT[k])) for n, k in enumerate([6, 5, 2]))
 words = HEAD_TEXT.split()
 h1 = "%s<br>%s" % (" ".join(words[:4]), " ".join(words[4:]))
 hero = '''<section class="hero" id="top">
@@ -38,7 +36,7 @@ hero = '''<section class="hero" id="top">
 
 # 02 work: one project per screen where there is a picture; the rest as a list
 pj = ""
-for n, k in enumerate([0, 2, 5, 6]):
+for n, k in enumerate([6, 5, 2]):
     c, w = WORK[k], WORKPAGES[k]
     f, kind, iw, ih = PICS[k]
     pj += '''<article class="pj %s rv">
@@ -47,9 +45,9 @@ for n, k in enumerate([0, 2, 5, 6]):
     <p class="pnow">%s <a class="tl" href="/work/%s/">Read the case</a></p></div>
 </article>''' % (kind, f, e(c["who"]), iw, ih, n + 1, e(c["kind"]), e(c["who"]), e(c["did"]), e(c["now"]), w["slug"])
 also = "".join('<li class="rv"><a href="/work/%s/"><small>%s</small><b>%s</b><span>%s</span></a></li>'
-               % (WORKPAGES[k]["slug"], e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["now"])) for k in (1, 3, 4))
+               % (WORKPAGES[k]["slug"], e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["now"])) for k in (0, 1, 3, 4))
 # the scroll story: the picture stays on screen, each project slides up over the last, the text changes beside it
-ORDER = [0, 2, 5, 6]
+ORDER = [6, 5, 2]
 st_text = "".join('<div class="st-t%s" data-k="%d"><p class="plab"><span>Fig. %02d</span>%s</p><h3>%s</h3><p class="pdid">%s</p>'
                   '<p class="pnow">%s <a class="tl" href="/work/%s/">Read the case</a></p></div>'
                   % (" on" if n == 0 else "", n, n + 1, e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["did"]), e(WORK[k]["now"]), WORKPAGES[k]["slug"])
@@ -58,7 +56,7 @@ def st_fig(n, k):
     if k in FULL:
         f, iw, ih, m = FULL[k]
         return ('<figure class="st-i web tall" data-k="%d"><img src="/media/%s" alt="" width="%d" height="%d" decoding="async">'
-                '<img class="ph" src="/media/%s" alt="" width="360" height="720" decoding="async"></figure>' % (n, f, iw, ih, m))
+                '<img class="ph" src="/media/%s" alt="" width="780" height="1560" decoding="async"></figure>' % (n, f, iw, ih, m))
     return ('<figure class="st-i %s" data-k="%d"><img src="/media/%s" alt="" width="%d" height="%d" decoding="async"></figure>'
             % (PICS[k][1], n, PICS[k][0], PICS[k][2], PICS[k][3]))
 st_img = "".join(st_fig(n, k) for n, k in enumerate(ORDER))
@@ -88,18 +86,18 @@ prices = "".join('<li class="rv"><b>%s</b><span>%s</span><em>%s<strong>%s</stron
                  for a, p, fr, d in PRICING)
 services = '''<section id="services">%s<ul class="svc">%s</ul>
   <div id="prices" class="prices"><p class="sn small">Prices</p><ul>%s</ul><p class="pnote">%s</p></div>
-</section>''' % (head("04", "Services", "What I can do for you."), svc, prices, e(PRICING_INTRO))
+</section>''' % (head("03", "Services", "What I can do for you."), svc, prices, e(PRICING_INTRO))
 
 # 05 process
 steps = "".join('<li class="rv"><span>%d</span><h3>%s</h3><p>%s</p><small>%s</small></li>' % (i + 1, e(a), e(b), e(c)) for i, (a, b, c) in enumerate(HOW))
-process = '<section id="process">%s<ol class="steps">%s</ol></section>' % (head("05", "Process", "How working together works.", '<p class="sin">%s</p>' % e(PROCESS_INTRO)), steps)
+process = '<section id="process">%s<ol class="steps">%s</ol></section>' % (head("04", "Process", "How working together works.", '<p class="sin">%s</p>' % e(PROCESS_INTRO)), steps)
 
 # 06 questions
 qa = "".join('<details class="rv"><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in FAQ)
-questions = '<section id="questions">%s<div class="qa">%s</div></section>' % (head("06", "Questions", "Questions people ask first."), qa)
+questions = '<section id="questions">%s<div class="qa">%s</div></section>' % (head("05", "Questions", "Questions people ask first."), qa)
 
-# 07 contact
-close = '''<section id="contact"><p class="sn"><span>07</span>Contact</p>
+# 06 contact
+close = '''<section id="contact"><p class="sn"><span>06</span>Contact</p>
   <h2 class="ch rv">%s</h2>
   <div class="cgrid rv"><p>%s</p><div><a class="btn inv" href="/#contact">Request a free review</a><small>%s</small></div></div>
 </section>''' % (e(CLOSE_HEAD), e(CLOSE_TEXT), e(CLOSE_NOTE))
@@ -213,7 +211,7 @@ footer a{color:inherit}
 /* scroll story (wide screens only) */
 .story{display:none}
 @media(min-width:821px) and (prefers-reduced-motion:no-preference){
-  html.js .story{display:block;height:calc(var(--n) * 140vh);margin-top:-40px}
+  html.js .story{display:block;height:calc(var(--n) * 190vh);margin-top:-40px}
   html.js .pjs{display:none}
   .stage{position:sticky;top:57px;height:calc(100vh - 57px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:center}
   .st-text{grid-column:1 / span 4;position:relative;align-self:stretch}
@@ -269,7 +267,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
       if(k<=i)c=0;else if(k===i+1)c=1-ease(Math.min(1,Math.max(0,(l-.55)/.45)));else c=1;
       if(k===0)c=0;im.style.transform='translate3d(0,'+(c*100).toFixed(2)+'%,0)';
       var z=k===i?l:(k<i?1:0);
-      if(ph){var pz=ease(Math.min(1,z/.62)),over=Math.max(0,g.offsetHeight-im.offsetHeight);
+      if(ph){var pz=ease(Math.min(1,Math.max(0,(z-.1)/.55))),over=Math.max(0,g.offsetHeight-im.offsetHeight);
         g.style.transform='translate3d(0,'+(-pz*over).toFixed(1)+'px,0)';ph.style.transform='translate3d(0,'+(-z*14).toFixed(2)+'%,0)';}
       else g.style.transform='scale('+(1.1-z*.04).toFixed(4)+') translate3d(0,'+(-z*4).toFixed(2)+'%,0)';});
     var a=l>.78&&i<N-1?i+1:i;
@@ -282,9 +280,8 @@ doc = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 <title>Loose Ends | Version 2</title><meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>%s</style></head><body>
-<div class="top"><b>Loose Ends</b><nav><a href="#work">Work</a><a href="#craft">Design and video</a><a href="#services">Services</a><a href="#process">Process</a><a href="#questions">Questions</a></nav><a class="r tl" href="/#contact">Free review</a></div>
+<div class="top"><b>Loose Ends</b><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#questions">Questions</a></nav><a class="r tl" href="/#contact">Free review</a></div>
 <main>
-%s
 %s
 %s
 %s
@@ -294,7 +291,7 @@ doc = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 </main>
 <footer><span>Loose Ends. Websites, automation and AI.</span><a href="/">Current version of the site</a></footer>
 %s
-</body></html>''' % (CSS, hero, work, craft, services, process, questions, close, JS)
+</body></html>''' % (CSS, hero, work, services, process, questions, close, JS)
 
 os.makedirs("../v2", exist_ok=True)
 open("../v2/index.html", "w").write(doc)

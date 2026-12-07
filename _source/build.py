@@ -1722,7 +1722,8 @@ html.js .case.in .cviz.shot .dev{opacity:1}
 .c-max{width:calc((min(var(--wrap),100vw - 2 * var(--gut) - 2 * var(--inset)) - 24px) * .567 * .62)}
 html.js .offer > .svc .card .c-max .ex,.offer .svc .c-max .ex{grid-template-columns:1fr}
 @media(min-width:861px){.offer{height:clamp(560px,46vw,640px)}}
-.offer > .svc:first-child .c-img img{object-position:14% 40%}
+.offer > .svc:first-child .c-img img{object-position:50% 0}
+.c-img img{object-position:50% 0!important}
 @media(max-width:860px){.c-img,.svc.act .c-img{position:static;width:auto;margin:20px 20px 0}.c-img img{height:auto;aspect-ratio:16 / 10}
   .c-max{width:auto}}
 
@@ -1790,13 +1791,6 @@ NAVBARHERE
     <ol class="windex">WINDEXHERE</ol>
     <div class="cases">CASESHERE</div>
   </div>
-</div></section>
-
-<section id="craft"><div class="wrap">
-  <p class="lab">Design and video</p>
-  <h2>Brand, illustration, motion and editing.</h2>
-  <p class="intro-l">Made in the studio, for clients and for my own products.</p>
-  <div class="films"><figure class="film f1 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/whatido.jpg" width="540" height="676"><source src="/media/whatido.webm" type="video/webm"><source src="/media/whatido-s.mp4" type="video/mp4"></video></div><figcaption class="flab"><span>Fig. 05</span><b>Typography in motion.</b> Title film for the studio. <button class="fplay" type="button">Play</button></figcaption></figure><figure class="film f2 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/leak.jpg" width="540" height="676"><source src="/media/leak.webm" type="video/webm"><source src="/media/leak-s.mp4" type="video/mp4"></video></div><figcaption class="flab"><span>Fig. 06</span><b>Motion graphic.</b> Where money slips away in a week. Sample data. <button class="fplay" type="button">Play</button></figcaption></figure><figure class="film f3 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/shortlist.jpg" width="540" height="676"><source src="/media/shortlist.webm" type="video/webm"><source src="/media/shortlist-s.mp4" type="video/mp4"></video></div><figcaption class="flab"><span>Fig. 07</span><b>Product film.</b> Interview notes turned into a shortlist. Sample data. <button class="fplay" type="button">Play</button></figcaption></figure></div>
 </div></section>
 
 <section class="panel" id="services" data-mesh=".18" data-mesh-soft><div class="wrap">
@@ -2178,14 +2172,15 @@ FOOTERHERE
 # services: each card has a closed face (index and title) and an open face (mark, title, text, points, page links)
 SVC_LINKS = {"build": ["websites-and-online-shops"], "automate": ["ai-automation", "claude-consulting", "mcp-integrations"], "create": ["seo-geo"]}
 _pg = {pg["slug"]: pg for pg in PAGES}
-SVC_IMG = {"build": ("work-search.jpg", "Website"), "automate": ("shortlist.jpg", "AI tool, sample data"), "create": ("whatido.jpg", "Type and motion")}
+SVC_IMG = {"build": ("work-zonedinout-m.jpg", "Web app, own product"), "automate": ("work-vero-m.jpg", "AI tool, own product"), "create": None}
 what = "\n".join(
  '<div class="svc%s"><div class="card" tabindex="0" role="button" aria-expanded="%s">'
- '<div class="c-img"><img src="/media/%s" alt="" loading="lazy" decoding="async"><small>%s</small></div>'
+ '%s'
  '<div class="c-min" aria-hidden="true"><span class="idx">%02d</span><span class="c-t">%s</span></div>'
  '<div class="c-max">%s<span class="pl">%s</span><h3>%s</h3><p>%s</p><ul class="ex">%s</ul><p class="c-links">%s</p></div>'
  '</div></div>'
- % (" act" if i == 0 else "", "true" if i == 0 else "false", SVC_IMG[m][0], e(SVC_IMG[m][1]), i + 1, e(a), mark(m), e(k), e(a), e(b),
+ % (" act" if i == 0 else "", "true" if i == 0 else "false",
+    ('<div class="c-img"><img src="/media/%s" alt="" loading="lazy" decoding="async"><small>%s</small></div>' % (SVC_IMG[m][0], e(SVC_IMG[m][1]))) if SVC_IMG[m] else "", i + 1, e(a), mark(m), e(k), e(a), e(b),
     "".join("<li>%s</li>" % e(x) for x in EXAMPLES[m]),
     "".join('<a href="/%s/">%s</a>' % (s, e(_pg[s]["nav"])) for s in SVC_LINKS[m]))
  for i, (m, k, a, b) in enumerate(WHAT))
@@ -2294,8 +2289,7 @@ def viz_law():        # one site in three languages, a page per area of law, one
     o.append(_r(11, 395, 352, 86, 30, "door", 15))
     return "".join(o)
 VIZ = [viz_roles, viz_tiles, viz_booking, viz_law, viz_week, viz_rank, viz_zone]
-SHOTS = {0: ("work-search.jpg", "web", 751, 340, "Website. Executive search firm, Washington D.C."),
-         2: ("work-yoga.jpg", "phone", 600, 1186, "Booking app in French and English. Yoga studio."),
+SHOTS = {2: ("work-yoga.jpg", "phone", 600, 1186, "Booking app in French and English. Yoga studio."),
          5: ("work-vero.jpg", "web", 1200, 750, "Vero. Recruiting software, own product."),
          6: ("work-zonedinout.jpg", "web", 1200, 750, "ZonedInOut. Market analytics, own product.")}
 def viz(i):
@@ -2424,7 +2418,6 @@ HTML = (HTML.replace("HEADLINE", HEAD_HTML).replace("INTROHERE", e(INTRO)).repla
             .replace("TOOLSHERE", "".join('<article class="tcard"><p class="tst"><i></i>%s</p><h3>%s</h3><p class="ttx">%s</p><a class="tl" href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true"> &#8599;</span></a></article>' % (e(TOOLS_STATUS), e(n), e(t), e(u), e(TOOLS_LINK_TEXT)) for n, t, u in TOOLS)).replace("FAQHERE", faq).replace("ENSOHERE", HEROMARK).replace("LDHERE", LD).replace("OGTITLEHERE", e(OG_TITLE)).replace("OGDESCHERE", e(OG_DESC)).replace("OGALTHERE", e(OG_ALT)).replace("TITLEHERE", e(TITLE)).replace("DESCHERE", e(DESC)).replace("SITEHERE", SITE).replace("HOURSVAL", str(HOURS)))
 HTML = HTML.replace("DIVHERE", "").replace("FORMEMAIL", EMAIL).replace("FORMACTION", FORM_ACTION)   # the animated cell dividers are removed in the v2 structure
 FILMS_JS = "\n<script>(function(){\n  var fs=[].slice.call(document.querySelectorAll('.film'));\n  function play(f){var v=f.querySelector('video');try{v.currentTime=0}catch(e){}var p=v.play();f.classList.add('playing');\n    if(p&&p.catch)p.catch(function(){f.classList.remove('playing')});}\n  fs.forEach(function(f){var v=f.querySelector('video');\n    f.querySelector('.fplay').addEventListener('click',function(){play(f)});\n    v.addEventListener('click',function(){if(v.paused)play(f);else{v.pause();f.classList.remove('playing')}});\n    v.addEventListener('ended',function(){f.classList.remove('playing')});});\n  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;\n  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>.6){io.unobserve(en.target);play(en.target)}})},{threshold:[.6]});\n  fs.forEach(function(f){io.observe(f)});\n})();</script>\n</body></html>"
-HTML = HTML[:HTML.rindex("</body></html>")] + FILMS_JS.strip() + "\n"
 open("../index.html","w").write(HTML)
 open("../llms.txt","w").write(LLMS)
 open("../index.md","w").write(PAGE_MD)
