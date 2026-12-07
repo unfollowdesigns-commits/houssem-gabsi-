@@ -1714,18 +1714,6 @@ html.js .case.in .cviz.shot .dev{opacity:1}
 .btn,.btn.big,.btn.big2,.btn.inv{color:var(--on-acc)}
 .btn:hover{opacity:.86}
 
-/* ══ services: each card carries a real piece ══ */
-.c-img{position:absolute;left:clamp(18px,2vw,28px);right:clamp(18px,2vw,28px);top:clamp(96px,11vw,150px);bottom:clamp(18px,2vw,28px);margin:0;transition:opacity .35s var(--ease)}
-.c-img img{display:block;width:100%;height:calc(100% - 26px);object-fit:cover;object-position:50% 20%;border:1px solid rgba(233,231,222,.18)}
-.c-img small{display:block;margin-top:9px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(233,231,222,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.svc.act .c-img{left:auto;top:clamp(22px,2.6vw,36px);bottom:clamp(22px,2.6vw,36px);right:clamp(22px,2.6vw,36px);width:36%}
-.c-max{width:calc((min(var(--wrap),100vw - 2 * var(--gut) - 2 * var(--inset)) - 24px) * .567 * .62)}
-html.js .offer > .svc .card .c-max .ex,.offer .svc .c-max .ex{grid-template-columns:1fr}
-@media(min-width:861px){.offer{height:clamp(560px,46vw,640px)}}
-.offer > .svc:first-child .c-img img{object-position:50% 0}
-.c-img img{object-position:50% 0!important}
-@media(max-width:860px){.c-img,.svc.act .c-img{position:static;width:auto;margin:20px 20px 0}.c-img img{height:auto;aspect-ratio:16 / 10}
-  .c-max{width:auto}}
 
 </style></head><body>
 NAVBARHERE
@@ -2172,7 +2160,7 @@ FOOTERHERE
 # services: each card has a closed face (index and title) and an open face (mark, title, text, points, page links)
 SVC_LINKS = {"build": ["websites-and-online-shops"], "automate": ["ai-automation", "claude-consulting", "mcp-integrations"], "create": ["seo-geo"]}
 _pg = {pg["slug"]: pg for pg in PAGES}
-SVC_IMG = {"build": ("work-zonedinout-m.jpg", "Web app, own product"), "automate": ("work-vero-m.jpg", "AI tool, own product"), "create": None}
+SVC_IMG = {"build": None, "automate": None, "create": None}
 what = "\n".join(
  '<div class="svc%s"><div class="card" tabindex="0" role="button" aria-expanded="%s">'
  '%s'
@@ -2289,9 +2277,7 @@ def viz_law():        # one site in three languages, a page per area of law, one
     o.append(_r(11, 395, 352, 86, 30, "door", 15))
     return "".join(o)
 VIZ = [viz_roles, viz_tiles, viz_booking, viz_law, viz_week, viz_rank, viz_zone]
-SHOTS = {2: ("work-yoga.jpg", "phone", 600, 1186, "Booking app in French and English. Yoga studio."),
-         5: ("work-vero.jpg", "web", 1200, 750, "Vero. Recruiting software, own product."),
-         6: ("work-zonedinout.jpg", "web", 1200, 750, "ZonedInOut. Market analytics, own product.")}
+SHOTS = {}
 def viz(i):
     k = i % len(VIZ)
     if k in SHOTS:

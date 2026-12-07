@@ -31,8 +31,7 @@ hero = '''<section class="hero" id="top">
     <div class="hcta"><a class="btn" href="/#contact">Request a free review</a><a class="tl" href="#prices">See prices</a>
       <ul class="hp">%s</ul></div>
   </div>
-  <div class="strip">%s</div>
-</section>''' % (e(h1).replace("&lt;br&gt;", "<br>"), e(INTRO), "".join("<li>%s</li>" % e(x) for x in HERO_PROOF), strip)
+</section>''' % (e(h1).replace("&lt;br&gt;", "<br>"), e(INTRO), "".join("<li>%s</li>" % e(x) for x in HERO_PROOF))
 
 # 02 work: one project per screen where there is a picture; the rest as a list
 pj = ""
@@ -64,9 +63,11 @@ story = '''<div class="story" style="--n:%d"><div class="stage">
   <div class="st-text">%s<p class="st-count"><b>01</b> / %02d</p></div>
   <div class="st-view">%s</div>
 </div></div>''' % (len(ORDER), st_text, len(ORDER), st_img)
-work = '''<section id="work">%s%s<div class="pjs">%s</div>
-  <div class="also"><p class="sn small">Also</p><ul>%s</ul></div>
-</section>''' % (head("02", "Work", "Recent projects."), story, pj, also)
+# work as a typographic index: no screenshots, the words carry it
+idx = "".join('<li class="rv"><a href="/work/%s/"><span class="wn">%02d</span><small>%s</small><b>%s</b><p>%s<em>%s</em></p></a></li>'
+              % (WORKPAGES[k]["slug"], n + 1, e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["did"]), e(WORK[k]["now"]))
+              for n, k in enumerate([6, 5, 2, 0, 1, 3, 4]))
+work = '<section id="work">%s<ol class="widx">%s</ol></section>' % (head("02", "Work", "Recent projects."), idx)
 
 # 03 design and video
 FILMS = [("whatido", "Typography in motion", "Title film for the studio."),
@@ -153,6 +154,15 @@ figcaption span{display:inline-block;margin-right:12px;font-size:10.5px;font-wei
 .pnow{grid-column:9 / span 4;font-size:13px;color:var(--soft)}
 .pnow .tl{color:var(--ink);margin-left:8px}
 .pj.phone h3,.pj.phone .pdid,.pj.phone .pnow,.pj.phone .plab{margin-top:18px}
+.widx{border-bottom:1px solid var(--rule)}
+.widx a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px var(--g);padding:clamp(28px,5vh,52px) 0;border-top:1px solid var(--rule);text-decoration:none;align-items:baseline}
+.widx .wn{grid-column:1 / span 1;font-size:11px;font-weight:500;letter-spacing:.16em;color:var(--soft)}
+.widx small{grid-column:2 / span 2;font-size:12px;color:var(--soft)}
+.widx b{grid-column:4 / span 9;font-family:Fraunces,serif;font-weight:300;font-size:clamp(2rem,4.6vw,4.8rem);line-height:.98;letter-spacing:-.04em;max-width:18ch}
+.widx p{grid-column:4 / span 5;font-size:15px;max-width:52ch}
+.widx em{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--soft)}
+.widx a:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+@media(max-width:820px){.widx a{display:block}.widx small,.widx b,.widx p{display:block;margin-top:10px}}
 .also ul{border-bottom:1px solid var(--rule)}
 .also li a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding:28px 0;border-top:1px solid var(--rule);text-decoration:none;align-items:baseline}
 .also small{grid-column:1 / span 3;font-size:12px;color:var(--soft)}
