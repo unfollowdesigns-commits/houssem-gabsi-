@@ -47,7 +47,7 @@ for n, k in enumerate([0, 2, 5, 6]):
     <p class="pnow">%s <a class="tl" href="/work/%s/">Read the case</a></p></div>
 </article>''' % (kind, f, e(c["who"]), iw, ih, n + 1, e(c["kind"]), e(c["who"]), e(c["did"]), e(c["now"]), w["slug"])
 also = "".join('<li class="rv"><a href="/work/%s/"><small>%s</small><b>%s</b><span>%s</span></a></li>'
-               % (WORKPAGES[k]["slug"], e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["now"])) for k in (1, 3, 4))
+               % (WORKPAGES[k]["slug"], e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["now"])) for k in (1, 3, 4, 7))
 # the scroll story: the picture stays on screen, each project slides up over the last, the text changes beside it
 ORDER = [0, 2, 5, 6]
 st_text = "".join('<div class="st-t%s" data-k="%d"><p class="plab"><span>Fig. %02d</span>%s</p><h3>%s</h3><p class="pdid">%s</p>'
