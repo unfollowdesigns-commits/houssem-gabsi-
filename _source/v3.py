@@ -236,7 +236,7 @@ function tick(){var vh=innerHeight;
   requestAnimationFrame(tick);}
 requestAnimationFrame(tick);})();</script>'''
 
-ROPE = "<script>" + open("rope.js").read() + "</script>"
+ROPE = "<script>" + open("rope_engine.js").read() + open("rope_v3.js").read() + "</script>"
 doc = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loose Ends | Version 3</title><meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>

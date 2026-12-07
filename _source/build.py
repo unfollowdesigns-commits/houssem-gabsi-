@@ -499,6 +499,7 @@ section{padding:clamp(54px,8vh,100px) 0}
 .rule{height:1px;background:var(--sand)}
 h2{font-size:clamp(1.65rem,3.3vw,2.6rem);max-width:17ch}
 .intro-l{margin-top:16px;max-width:52ch;color:var(--ink-soft)}
+#process .intro-l{max-width:64ch;text-wrap:balance;margin-bottom:clamp(20px,3vh,36px)}
 
 .offer{margin-top:clamp(34px,5vh,54px);display:grid;
   grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:clamp(26px,3.2vw,46px)}
@@ -2421,6 +2422,8 @@ HTML = (HTML.replace("HEADLINE", HEAD_HTML).replace("INTROHERE", e(INTRO)).repla
             .replace("TOOLSHERE", "".join('<article class="tcard"><p class="tst"><i></i>%s</p><h3>%s</h3><p class="ttx">%s</p><a class="tl" href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true"> &#8599;</span></a></article>' % (e(TOOLS_STATUS), e(n), e(t), e(u), e(TOOLS_LINK_TEXT)) for n, t, u in TOOLS)).replace("FAQHERE", faq).replace("ENSOHERE", HEROMARK).replace("LDHERE", LD).replace("OGTITLEHERE", e(OG_TITLE)).replace("OGDESCHERE", e(OG_DESC)).replace("OGALTHERE", e(OG_ALT)).replace("TITLEHERE", e(TITLE)).replace("DESCHERE", e(DESC)).replace("SITEHERE", SITE).replace("HOURSVAL", str(HOURS)))
 HTML = HTML.replace("DIVHERE", "").replace("FORMEMAIL", EMAIL).replace("FORMACTION", FORM_ACTION)   # the animated cell dividers are removed in the v2 structure
 FILMS_JS = "\n<script>(function(){\n  var fs=[].slice.call(document.querySelectorAll('.film'));\n  function play(f){var v=f.querySelector('video');try{v.currentTime=0}catch(e){}var p=v.play();f.classList.add('playing');\n    if(p&&p.catch)p.catch(function(){f.classList.remove('playing')});}\n  fs.forEach(function(f){var v=f.querySelector('video');\n    f.querySelector('.fplay').addEventListener('click',function(){play(f)});\n    v.addEventListener('click',function(){if(v.paused)play(f);else{v.pause();f.classList.remove('playing')}});\n    v.addEventListener('ended',function(){f.classList.remove('playing')});});\n  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;\n  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>.6){io.unobserve(en.target);play(en.target)}})},{threshold:[.6]});\n  fs.forEach(function(f){io.observe(f)});\n})();</script>\n</body></html>"
+# the thread: one 3D cord that runs through the home page (same engine as /v3/), drawn above the content, never in the way of a click
+HTML = HTML.replace("</body></html>", '<canvas id="rope3" aria-hidden="true"></canvas>\n<style>#rope3{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}</style>\n<script>' + open("rope_engine.js").read() + open("rope_home.js").read() + '</script>\n</body></html>', 1)
 open("../index.html","w").write(HTML)
 open("../llms.txt","w").write(LLMS)
 open("../index.md","w").write(PAGE_MD)
