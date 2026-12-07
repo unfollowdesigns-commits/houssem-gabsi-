@@ -30,6 +30,14 @@ Clients used to book through Instagram messages. Now they see the schedule, choo
 
 Live.
 
+### A law practice clients can reach from anywhere.
+
+Lawyer, Tunis
+
+A website in French, Arabic and English, with a page for each area of law, plain guides, and a clear way to start a case from abroad: documents sent by photo, a power of attorney signed where the client lives, and updates by phone or WhatsApp. Visitors can message the office on WhatsApp in one tap, with the first message already written.
+
+Built. The lawyer is reviewing the content before launch.
+
 ### An AI assistant set up around his week.
 
 Video journalist

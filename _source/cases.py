@@ -9,7 +9,7 @@ INTRO = "I'm Houssem. Through my studio, Loose Ends, I build websites and set up
 
 HERO_EYEBROW = 'Websites, automation and AI, by Loose Ends'
 
-HERO_PROOF = 'Recent projects: a website for an executive search firm in Washington D.C., the brand of a guesthouse in La Marsa, a booking app for a yoga studio and an AI setup for a video journalist.'
+HERO_PROOF = 'Recent projects: a website for an executive search firm in Washington D.C., a website in three languages for a lawyer in Tunis, the brand of a guesthouse in La Marsa, a booking app for a yoga studio and an AI setup for a video journalist.'
 
 HERO_BTN = "Request a free review"
 HERO_LINK = "See the work"
@@ -43,6 +43,9 @@ CASES = [
  dict(kind="Yoga studio", who="Booking a class on one screen, not by direct message.",
   did="Clients used to book through Instagram messages. Now they see the schedule, choose a place and pay on one screen, in French or English.",
   now="Live."),
+ dict(kind="Lawyer, Tunis", who="A law practice clients can reach from anywhere.",
+  did="A website in French, Arabic and English, with a page for each area of law, plain guides, and a clear way to start a case from abroad: documents sent by photo, a power of attorney signed where the client lives, and updates by phone or WhatsApp. Visitors can message the office on WhatsApp in one tap, with the first message already written.",
+  now="Built. The lawyer is reviewing the content before launch."),
  dict(kind="Video journalist", who="An AI assistant set up around his week.",
   did="He had AI tools but wasn't getting much from them. I set his assistant up around the way his editorial week actually runs, so the tasks he repeats are done the same way every time, with video at the centre.",
   now="Delivered in 2026."),

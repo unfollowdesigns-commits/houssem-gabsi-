@@ -2211,7 +2211,19 @@ def viz_zone():       # a price line, the entry zone and the stop level
             + '<line class="d" style="--j:2" x1="70" y1="338" x2="525" y2="338" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="4 6"/>'
             + '<polyline class="draw" pathLength="1" points="%s" fill="none" stroke="var(--door)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' % " ".join("%d,%d" % p for p in pts)
             + '<circle class="d" style="--j:12" cx="525" cy="156" r="7" fill="var(--door)"/>')
-VIZ = [viz_roles, viz_tiles, viz_booking, viz_week, viz_rank, viz_zone]
+def viz_law():        # one site in three languages, a page per area of law, one tap to write
+    o = ['<rect x="90" y="70" width="415" height="336" rx="12" fill="var(--wall)" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/>']
+    for k, (x, on) in enumerate([(116, True), (170, False), (224, False)]):
+        o.append(_r(k, x, 92, 44, 22, "door" if on else "none", 11, "" if on else ' stroke="rgba(27,32,28,.25)" stroke-width="1.2"'))
+    o.append(_r(3, 116, 138, 180, 14, "door"))
+    for i in range(5):
+        y = 176 + i * 38
+        o.append(_r(4 + i, 116, y, 260 - (i % 3) * 40, 24, "none", 6, ' stroke="rgba(27,32,28,.22)" stroke-width="1.2"'))
+        o.append(_r(4 + i, 128, y + 9, 90 - (i % 2) * 24, 6, "sand", 3))
+    o.append(_r(10, 395, 176, 86, 86, "ochre", 10))
+    o.append(_r(11, 395, 352, 86, 30, "door", 15))
+    return "".join(o)
+VIZ = [viz_roles, viz_tiles, viz_booking, viz_law, viz_week, viz_rank, viz_zone]
 def viz(i): return '<div class="cviz" aria-hidden="true"><svg viewBox="0 0 595 476">%s</svg></div>' % VIZ[i % len(VIZ)]()
 from work import WORKPAGES
 def visit(c, i=0):
