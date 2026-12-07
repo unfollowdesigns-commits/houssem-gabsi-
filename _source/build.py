@@ -69,7 +69,7 @@ def conn_detail(i, b):
             % (conn_scene(i), e(b), "".join("<li>%s</li>" % e(x) for x in steps),
                CN_PRICE[i], "from " + dict((n, v) for n, v, u, d in PRICING)[CN_PRICE[i]], "MAILTOHERE"))
 connects = "\n".join(
- '<li class="cn" style="--i:%d" tabindex="0" role="button" aria-haspopup="dialog" aria-label="%s. Show how it works">%s<b>%s</b><span>%s</span><span class="smore" aria-hidden="true">+</span>%s</li>'
+ '<li class="cn" style="--i:%d"><button type="button" class="ovb" aria-haspopup="dialog" aria-label="%s. Show how it works"></button>%s<b>%s</b><span>%s</span><span class="smore" aria-hidden="true">+</span>%s</li>'
  % (i, e(a), svg(ic), e(a), e(b), conn_detail(i, b))
  for i,(ic,a,b) in enumerate(CONNECTS))
 
@@ -245,6 +245,8 @@ LDHERE
   --ink-soft:#4E554E;
   --door:#2B4C6F;       /* deep Tunisian door blue */
   --ochre:#B4743A;
+  --ochre-btn:#BC7D45;
+  --ochre-text:#855220;
   --sand:#CFC9B8;
   --pad:clamp(22px,5vw,78px);
   --ease:cubic-bezier(.22,1,.36,1);
@@ -1011,7 +1013,7 @@ section[id]{scroll-margin-top:calc(var(--inset) + 16px + 62px + 12px)}
 
 /* ══ v2 step 4: buttons ══ */
 .btn,.btn.big,.btn.big2,.btn.inv{height:50px;padding:0 26px;border-radius:999px;font-family:Archivo,sans-serif;font-size:15.7px;font-weight:500;
-  background:var(--ochre);color:var(--ink);transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+  background:var(--ochre-btn);color:var(--ink);transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
 .btn.sm{height:38px;padding:0 18px;font-size:14px}
 @media(hover:hover){.btn:hover{transform:translateY(-1px)}}
 .tl{border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .2s var(--ease)}
@@ -1148,6 +1150,7 @@ html.js .how li.on::before{color:var(--ink)}
 /* ══ v2 step 12: footer with the studio name set very large behind it ══ */
 .ft{position:relative;overflow:hidden;padding-bottom:clamp(110px,19vw,330px)}
 .ft .wrap{position:relative;z-index:1}
+.ftbig::before{content:attr(data-t)}
 .ftbig{position:absolute;left:0;right:0;bottom:-.2em;text-align:center;white-space:nowrap;font-family:Fraunces,Georgia,serif;font-weight:300;
   font-size:clamp(4.6rem,19.5vw,24rem);line-height:1;letter-spacing:-.035em;color:#292E2A;pointer-events:none;user-select:none;font-variation-settings:"opsz" 144,"SOFT" 30,"WONK" 0}
 
@@ -1339,6 +1342,12 @@ html.sxlock,html.sxlock body{overflow:hidden}
 @media(max-width:860px){.htoast{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-card::after{animation:none}.htoast{display:none}.sx-body > *{opacity:1;transform:none}}
 /* ── connections open too ── */
+.ovb{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;padding:0;border:0;background:none;border-radius:inherit;cursor:pointer;font:inherit;color:inherit}
+.ovb:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.offer .svc .card{position:relative}
+html.js .offer > .svc.act .c-ovb{pointer-events:none}
+html:not(.js) .c-ovb{display:none}
+@media(max-width:860px){.c-ovb{display:none}}
 .team li.cn{position:relative;cursor:pointer;padding-right:44px}
 .team li.cn .smore{right:16px;bottom:16px;width:26px;height:26px;font-size:16px}
 @media(hover:hover){.team li.cn:hover .smore{background:var(--ink);color:var(--wall);transform:rotate(90deg)}.team li.cn:hover b{color:var(--door)}}
@@ -1474,7 +1483,7 @@ html.js .mm .cviz .d,html.js .wk-viz .cviz .d,html.js .wk-more .cviz .d{opacity:
 .mres a{display:grid;gap:3px;padding:12px 0}.mres b{font-weight:500;font-size:16px}.mres span{font-size:13.5px;color:var(--ink-soft)}
 .mres a:hover b{color:var(--door)}
 .mfeat{position:relative;display:block}.mfeat .sviz{border-radius:14px;margin-bottom:12px}
-.mfeat small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre)}
+.mfeat small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre-text)}
 .mfeat h3{font-size:1.3rem;margin-top:6px;padding-right:44px}.mfeat p{font-size:13.5px;color:var(--ink-soft);margin-top:4px;padding-right:44px}
 .mp-mob{grid-template-columns:1fr;gap:0}
 .mp-mob a:not(.btn){display:block;padding:14px 2px;border-bottom:1px solid var(--sand);font-family:Fraunces,serif;font-size:1.5rem;font-weight:300}
@@ -1490,7 +1499,7 @@ html.js .mm .cviz .d,html.js .wk-viz .cviz .d,html.js .wk-more .cviz .d{opacity:
 .l0{left:16%;top:16%}.l1{right:16%;top:16%}.l2{left:50%;bottom:6%;transform:translateX(-50%)}
 .ov-pill{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:999px;background:var(--ink);color:#E8B07A;font-size:14px;font-weight:500;white-space:nowrap}
 .ov-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--sand)}
-.ov-list li{padding:clamp(22px,3.4vh,34px) 0;border-bottom:1px solid var(--sand);opacity:.35;transition:opacity .5s var(--ease)}
+.ov-list li{padding:clamp(22px,3.4vh,34px) 0;border-bottom:1px solid var(--sand);opacity:.86;transition:opacity .5s var(--ease)}
 .ov-list li.on,.ov-list li.ov-end{opacity:1}
 .ov-list h3{font-size:clamp(1.5rem,2.4vw,2.2rem);font-weight:300;letter-spacing:-.02em;line-height:1.1}
 .ov-list p{margin-top:10px;font-size:clamp(15.5px,1.15vw,17px);color:var(--ink-soft);max-width:52ch}
@@ -1835,7 +1844,7 @@ FOOTERHERE
 
   /* services: one card is open and wide, the other two show only an index and a title */
   var offs=$$('.offer > .svc');
-  function pick(el){offs.forEach(function(o){var on=o===el;o.classList.toggle('act',on);var c=$('.card',o);if(c)c.setAttribute('aria-expanded',String(on));});}
+  function pick(el){offs.forEach(function(o){var on=o===el;o.classList.toggle('act',on);var c=$('.c-ovb',o);if(c)c.setAttribute('aria-expanded',String(on));});}
   offs.forEach(function(o){o.addEventListener('mouseenter',function(){if(FINE)pick(o);});o.addEventListener('click',function(){pick(o);});
     o.addEventListener('focusin',function(){pick(o);});});
 
@@ -1891,7 +1900,7 @@ FOOTERHERE
     a.onfinish=function(){sx.classList.add('in');sxBusy=false;$('.sx-x',sx).focus({preventScroll:true});};}
   function sxClose(){if(sxBusy||sx.hidden)return;sxBusy=true;sx.classList.remove('in');sx.classList.remove('open');
     var tile=sxFrom, done=function(){sx.hidden=true;root.classList.remove('sxlock');tile.classList.remove('sx-src');sxBusy=false;
-      if(sxScene){tl.splice(tl.indexOf(sxScene),1);sxScene=null;}tile.focus({preventScroll:true});};
+      if(sxScene){tl.splice(tl.indexOf(sxScene),1);sxScene=null;}($('.ovb',tile)||tile).focus({preventScroll:true});};
     if(RM||!sxc.animate){done();return;}
     var r1=tile.getBoundingClientRect(), r2=sxRect();
     var a=sxc.animate([{transform:'none',borderRadius:'22px',opacity:1},
@@ -1970,11 +1979,11 @@ FOOTERHERE
 SVC_LINKS = {"build": ["websites-and-online-shops"], "automate": ["ai-automation", "claude-consulting", "mcp-integrations"], "create": ["seo-geo"]}
 _pg = {pg["slug"]: pg for pg in PAGES}
 what = "\n".join(
- '<div class="svc%s"><div class="card" tabindex="0" role="button" aria-expanded="%s">'
+ '<div class="svc%s"><div class="card"><button type="button" class="ovb c-ovb" aria-expanded="%s" aria-label="%s"></button>'
  '<div class="c-min" aria-hidden="true"><span class="idx">%02d</span><span class="c-t">%s</span></div>'
  '<div class="c-max">%s<span class="pl">%s</span><h3>%s</h3><p>%s</p><ul class="ex">%s</ul><p class="c-links">%s</p></div>'
  '</div></div>'
- % (" act" if i == 0 else "", "true" if i == 0 else "false", i + 1, e(a), mark(m), e(k), e(a), e(b),
+ % (" act" if i == 0 else "", "true" if i == 0 else "false", e(a), i + 1, e(a), mark(m), e(k), e(a), e(b),
     "".join("<li>%s</li>" % e(x) for x in EXAMPLES[m]),
     "".join('<a href="/%s/">%s</a>' % (s, e(_pg[s]["nav"])) for s in SVC_LINKS[m]))
  for i, (m, k, a, b) in enumerate(WHAT))
@@ -2001,7 +2010,7 @@ def footer_html(home):
             '<nav aria-label="Services"><b>Services</b>%s</nav>'
             '<div class="ftc"><b>Contact</b>%s<span>English, français, العربية</span>'
             '<a href="/tools/stock-sales-production-tracker/">Free stock, sales and production tracker</a></div>'
-            '</div><div class="askai"><b>Ask AI about this studio</b>%s</div></div><div class="ftbig" aria-hidden="true">Loose Ends</div></footer>') % (home or "", e(ABOUT), sec, pgs, contact, ask)
+            '</div><div class="askai"><b>Ask AI about this studio</b>%s</div></div><div class="ftbig" aria-hidden="true" data-t="Loose Ends"></div></footer>') % (home or "", e(ABOUT), sec, pgs, contact, ask)
 DEMOS = {}   # demo films removed from the Systems section at Houssem's request
 def demo(name):
     if name not in DEMOS: return ""
@@ -2165,8 +2174,8 @@ def sys_detail(i, a, c, dd):
             '<p class="sd-cta"><a class="btn" href="%s">Request a free review</a><a class="tl" href="/blog/%s/">Read the guide</a></p></div></div>'
             % (e(c), "".join("<i>%s</i>" % e(x) for x in _tools(dd)), e(SYS_PRICE[i]), e(price), MAILTO, SYS_POST[i]))
 systems = "\n".join(
- '<article class="stile" tabindex="0" role="button" aria-haspopup="dialog" aria-label="%s. Show details">%s<h3>%s</h3><p class="swith">%s</p><span class="smore" aria-hidden="true">+</span>%s</article>'
- % (e(a), scene(15 if i == 4 else (i if i < 4 else i - 1)), e(a), e(dd.replace("Works with ", "").rstrip(".")), sys_detail(i, a, c, dd))
+ '<article class="stile"><button type="button" class="ovb" aria-haspopup="dialog" aria-label="%s. Show details"></button>%s<h3>%s</h3><p class="swith">%s</p><span class="smore" aria-hidden="true">+</span>%s</article>'
+ % (e(a.rstrip('.')), scene(15 if i == 4 else (i if i < 4 else i - 1)), e(a), e(dd.replace("Works with ", "").rstrip(".")), sys_detail(i, a, c, dd))
  for i,(a,b,c,dd) in enumerate(SYSTEMS))
 faq = "\n".join(
  '<div class="acc q%s"><h3><button type="button" class="acch" aria-expanded="%s"><span>%s</span><i class="pm2"></i></button></h3>'
@@ -2349,7 +2358,7 @@ for po in POSTS:
     po["mins"] = max(3, round(_words(po) / 220))
 BLOG_CSS = """
 .bmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:clamp(18px,3vh,28px);font-size:13.5px;color:var(--ink-soft)}
-.bmeta b{font-weight:500;color:var(--ochre)}
+.bmeta b{font-weight:500;color:var(--ochre-text)}
 .bshort{max-width:760px;margin-top:clamp(28px,5vh,44px);padding:22px 26px;border-radius:var(--r-card);background:var(--wall-2);box-shadow:inset 0 0 0 1px rgba(27,32,28,.06)}
 .bshort > b{display:block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
 .bshort ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}
@@ -2366,7 +2375,7 @@ BLOG_CSS = """
   box-shadow:inset 0 0 0 1px rgba(27,32,28,.06),0 24px 40px -34px rgba(27,32,28,.45);transition:transform .4s var(--ease)}
 @media(hover:hover){.bcard:hover{transform:translateY(-4px)}.bcard:hover h3{color:var(--door)}}
 .bcard .sviz{margin-bottom:16px}
-.bcard small{display:block;margin:0 6px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre)}
+.bcard small{display:block;margin:0 6px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre-text)}
 .bcard h3{margin:10px 6px 0;font-size:clamp(1.15rem,1.4vw,1.35rem);line-height:1.2;letter-spacing:-.012em;font-weight:400;transition:color .2s var(--ease)}
 .bcard p{margin:10px 6px 0;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
 .bcard span{margin:14px 6px 0;font-size:12.5px;color:var(--ink-soft)}

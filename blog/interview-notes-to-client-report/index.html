@@ -137,6 +137,8 @@
   --ink-soft:#4E554E;
   --door:#2B4C6F;       /* deep Tunisian door blue */
   --ochre:#B4743A;
+  --ochre-btn:#BC7D45;
+  --ochre-text:#855220;
   --sand:#CFC9B8;
   --pad:clamp(22px,5vw,78px);
   --ease:cubic-bezier(.22,1,.36,1);
@@ -903,7 +905,7 @@ section[id]{scroll-margin-top:calc(var(--inset) + 16px + 62px + 12px)}
 
 /* ══ v2 step 4: buttons ══ */
 .btn,.btn.big,.btn.big2,.btn.inv{height:50px;padding:0 26px;border-radius:999px;font-family:Archivo,sans-serif;font-size:15.7px;font-weight:500;
-  background:var(--ochre);color:var(--ink);transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+  background:var(--ochre-btn);color:var(--ink);transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
 .btn.sm{height:38px;padding:0 18px;font-size:14px}
 @media(hover:hover){.btn:hover{transform:translateY(-1px)}}
 .tl{border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .2s var(--ease)}
@@ -1040,6 +1042,7 @@ html.js .how li.on::before{color:var(--ink)}
 /* ══ v2 step 12: footer with the studio name set very large behind it ══ */
 .ft{position:relative;overflow:hidden;padding-bottom:clamp(110px,19vw,330px)}
 .ft .wrap{position:relative;z-index:1}
+.ftbig::before{content:attr(data-t)}
 .ftbig{position:absolute;left:0;right:0;bottom:-.2em;text-align:center;white-space:nowrap;font-family:Fraunces,Georgia,serif;font-weight:300;
   font-size:clamp(4.6rem,19.5vw,24rem);line-height:1;letter-spacing:-.035em;color:#292E2A;pointer-events:none;user-select:none;font-variation-settings:"opsz" 144,"SOFT" 30,"WONK" 0}
 
@@ -1231,6 +1234,12 @@ html.sxlock,html.sxlock body{overflow:hidden}
 @media(max-width:860px){.htoast{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-card::after{animation:none}.htoast{display:none}.sx-body > *{opacity:1;transform:none}}
 /* ── connections open too ── */
+.ovb{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;padding:0;border:0;background:none;border-radius:inherit;cursor:pointer;font:inherit;color:inherit}
+.ovb:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+.offer .svc .card{position:relative}
+html.js .offer > .svc.act .c-ovb{pointer-events:none}
+html:not(.js) .c-ovb{display:none}
+@media(max-width:860px){.c-ovb{display:none}}
 .team li.cn{position:relative;cursor:pointer;padding-right:44px}
 .team li.cn .smore{right:16px;bottom:16px;width:26px;height:26px;font-size:16px}
 @media(hover:hover){.team li.cn:hover .smore{background:var(--ink);color:var(--wall);transform:rotate(90deg)}.team li.cn:hover b{color:var(--door)}}
@@ -1366,7 +1375,7 @@ html.js .mm .cviz .d,html.js .wk-viz .cviz .d,html.js .wk-more .cviz .d{opacity:
 .mres a{display:grid;gap:3px;padding:12px 0}.mres b{font-weight:500;font-size:16px}.mres span{font-size:13.5px;color:var(--ink-soft)}
 .mres a:hover b{color:var(--door)}
 .mfeat{position:relative;display:block}.mfeat .sviz{border-radius:14px;margin-bottom:12px}
-.mfeat small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre)}
+.mfeat small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre-text)}
 .mfeat h3{font-size:1.3rem;margin-top:6px;padding-right:44px}.mfeat p{font-size:13.5px;color:var(--ink-soft);margin-top:4px;padding-right:44px}
 .mp-mob{grid-template-columns:1fr;gap:0}
 .mp-mob a:not(.btn){display:block;padding:14px 2px;border-bottom:1px solid var(--sand);font-family:Fraunces,serif;font-size:1.5rem;font-weight:300}
@@ -1382,7 +1391,7 @@ html.js .mm .cviz .d,html.js .wk-viz .cviz .d,html.js .wk-more .cviz .d{opacity:
 .l0{left:16%;top:16%}.l1{right:16%;top:16%}.l2{left:50%;bottom:6%;transform:translateX(-50%)}
 .ov-pill{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:999px;background:var(--ink);color:#E8B07A;font-size:14px;font-weight:500;white-space:nowrap}
 .ov-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--sand)}
-.ov-list li{padding:clamp(22px,3.4vh,34px) 0;border-bottom:1px solid var(--sand);opacity:.35;transition:opacity .5s var(--ease)}
+.ov-list li{padding:clamp(22px,3.4vh,34px) 0;border-bottom:1px solid var(--sand);opacity:.86;transition:opacity .5s var(--ease)}
 .ov-list li.on,.ov-list li.ov-end{opacity:1}
 .ov-list h3{font-size:clamp(1.5rem,2.4vw,2.2rem);font-weight:300;letter-spacing:-.02em;line-height:1.1}
 .ov-list p{margin-top:10px;font-size:clamp(15.5px,1.15vw,17px);color:var(--ink-soft);max-width:52ch}
@@ -1422,7 +1431,7 @@ html.js .mm .cviz .d,html.js .wk-viz .cviz .d,html.js .wk-more .cviz .d{opacity:
 @media(max-width:700px){.lpshort{grid-template-columns:1fr}}
 
 .bmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:clamp(18px,3vh,28px);font-size:13.5px;color:var(--ink-soft)}
-.bmeta b{font-weight:500;color:var(--ochre)}
+.bmeta b{font-weight:500;color:var(--ochre-text)}
 .bshort{max-width:760px;margin-top:clamp(28px,5vh,44px);padding:22px 26px;border-radius:var(--r-card);background:var(--wall-2);box-shadow:inset 0 0 0 1px rgba(27,32,28,.06)}
 .bshort > b{display:block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
 .bshort ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}
@@ -1439,7 +1448,7 @@ html.js .mm .cviz .d,html.js .wk-viz .cviz .d,html.js .wk-more .cviz .d{opacity:
   box-shadow:inset 0 0 0 1px rgba(27,32,28,.06),0 24px 40px -34px rgba(27,32,28,.45);transition:transform .4s var(--ease)}
 @media(hover:hover){.bcard:hover{transform:translateY(-4px)}.bcard:hover h3{color:var(--door)}}
 .bcard .sviz{margin-bottom:16px}
-.bcard small{display:block;margin:0 6px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre)}
+.bcard small{display:block;margin:0 6px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre-text)}
 .bcard h3{margin:10px 6px 0;font-size:clamp(1.15rem,1.4vw,1.35rem);line-height:1.2;letter-spacing:-.012em;font-weight:400;transition:color .2s var(--ease)}
 .bcard p{margin:10px 6px 0;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
 .bcard span{margin:14px 6px 0;font-size:12.5px;color:var(--ink-soft)}
@@ -1495,7 +1504,7 @@ addEventListener('scroll',function(){if(cur&&!fine)return;if(cur&&fine&&scrollY>
   <p class="lead">Contact details will be added here shortly.</p>
 </div></section>
 </main>
-<footer class="ft"><div class="wrap"><div class="ftg"><div class="fta"><a class="brand" href="/#top">Loose Ends</a><p>Loose Ends is a one-person studio run by Houssem Gabsi. It builds websites, automation and content systems for established firms, in English, French and Arabic.</p></div><nav aria-label="Sections"><b>Sections</b><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#systems">Systems</a><a href="/#process">Process</a><a href="/#pricing">Pricing</a><a href="/#questions">Questions</a><a href="/blog/">Blog</a></nav><nav aria-label="Services"><b>Services</b><a href="/claude-consulting/">Claude consulting</a><a href="/ai-automation/">AI automation</a><a href="/mcp-integrations/">MCP integrations</a><a href="/websites-and-online-shops/">Websites and online shops</a><a href="/seo-geo/">SEO and GEO</a></nav><div class="ftc"><b>Contact</b><a href="/#contact">Request a free review</a><span>English, français, العربية</span><a href="/tools/stock-sales-production-tracker/">Free stock, sales and production tracker</a></div></div><div class="askai"><b>Ask AI about this studio</b><a href="https://chatgpt.com/?q=Tell%20me%20about%20Loose%20Ends%20%28houssem-gabsi.vercel.app%29%2C%20a%20studio%20run%20by%20Houssem%20Gabsi%20that%20builds%20websites%2C%20automation%20and%20content%20systems%20for%20established%20firms%2C%20and%20how%20it%20could%20help%20my%20business." target="_blank" rel="noopener">ChatGPT</a><a href="https://claude.ai/new?q=Tell%20me%20about%20Loose%20Ends%20%28houssem-gabsi.vercel.app%29%2C%20a%20studio%20run%20by%20Houssem%20Gabsi%20that%20builds%20websites%2C%20automation%20and%20content%20systems%20for%20established%20firms%2C%20and%20how%20it%20could%20help%20my%20business." target="_blank" rel="noopener">Claude</a><a href="https://www.perplexity.ai/search?q=Tell%20me%20about%20Loose%20Ends%20%28houssem-gabsi.vercel.app%29%2C%20a%20studio%20run%20by%20Houssem%20Gabsi%20that%20builds%20websites%2C%20automation%20and%20content%20systems%20for%20established%20firms%2C%20and%20how%20it%20could%20help%20my%20business." target="_blank" rel="noopener">Perplexity</a></div></div><div class="ftbig" aria-hidden="true">Loose Ends</div></footer>
+<footer class="ft"><div class="wrap"><div class="ftg"><div class="fta"><a class="brand" href="/#top">Loose Ends</a><p>Loose Ends is a one-person studio run by Houssem Gabsi. It builds websites, automation and content systems for established firms, in English, French and Arabic.</p></div><nav aria-label="Sections"><b>Sections</b><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#systems">Systems</a><a href="/#process">Process</a><a href="/#pricing">Pricing</a><a href="/#questions">Questions</a><a href="/blog/">Blog</a></nav><nav aria-label="Services"><b>Services</b><a href="/claude-consulting/">Claude consulting</a><a href="/ai-automation/">AI automation</a><a href="/mcp-integrations/">MCP integrations</a><a href="/websites-and-online-shops/">Websites and online shops</a><a href="/seo-geo/">SEO and GEO</a></nav><div class="ftc"><b>Contact</b><a href="/#contact">Request a free review</a><span>English, français, العربية</span><a href="/tools/stock-sales-production-tracker/">Free stock, sales and production tracker</a></div></div><div class="askai"><b>Ask AI about this studio</b><a href="https://chatgpt.com/?q=Tell%20me%20about%20Loose%20Ends%20%28houssem-gabsi.vercel.app%29%2C%20a%20studio%20run%20by%20Houssem%20Gabsi%20that%20builds%20websites%2C%20automation%20and%20content%20systems%20for%20established%20firms%2C%20and%20how%20it%20could%20help%20my%20business." target="_blank" rel="noopener">ChatGPT</a><a href="https://claude.ai/new?q=Tell%20me%20about%20Loose%20Ends%20%28houssem-gabsi.vercel.app%29%2C%20a%20studio%20run%20by%20Houssem%20Gabsi%20that%20builds%20websites%2C%20automation%20and%20content%20systems%20for%20established%20firms%2C%20and%20how%20it%20could%20help%20my%20business." target="_blank" rel="noopener">Claude</a><a href="https://www.perplexity.ai/search?q=Tell%20me%20about%20Loose%20Ends%20%28houssem-gabsi.vercel.app%29%2C%20a%20studio%20run%20by%20Houssem%20Gabsi%20that%20builds%20websites%2C%20automation%20and%20content%20systems%20for%20established%20firms%2C%20and%20how%20it%20could%20help%20my%20business." target="_blank" rel="noopener">Perplexity</a></div></div><div class="ftbig" aria-hidden="true" data-t="Loose Ends"></div></footer>
 <div class="fx" id="fx" hidden>
   <div class="fx-bg" data-fclose></div>
   <form class="fx-card" id="fxf" role="dialog" aria-modal="true" aria-labelledby="fx-t" novalidate>
