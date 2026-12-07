@@ -60,7 +60,6 @@ Keep all of these on the page. Houssem has had to repeat them.
 - Be honest about who the studio serves: businesses and independent professionals of any size, not only "firms".
 - No counts that make the studio look small. Use the loose end idea in three places only: process step 1, the work heading and the closing heading.
 - Motion stays calm: content fades in once, the hero background drifts slowly, nothing loops or performs.
-- Exception (Houssem, 7 Dec 2026): the home page carries the 3D thread from /v3/. One cord runs the length of the page, from the headline's full stop to a knot beside the closing heading, in the margins, gaps and process rules, never over text. Engine in `_source/rope_engine.js`, the home page path in `_source/rope_home.js`. Type sizes and layout stay as they are; the /v3/ project tunnel is not used.
 
 ### Other rules
 - Keep `tools/`, `downloads/`, `fonts/` and `media/` as they are unless asked.
