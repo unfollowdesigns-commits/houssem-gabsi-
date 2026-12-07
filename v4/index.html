@@ -122,6 +122,12 @@ footer{display:flex;justify-content:space-between;padding:28px var(--g);border-t
 }
 @media(prefers-reduced-motion:reduce){.c0 .hw{animation:none}}
 /* ── v4: the main site's look ── */
+/* step 1, calmer and quicker: a short soft rise, small travel */
+.c0 .hw{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.c0 .hw:nth-child(2){animation-delay:.05s}.c0 .hw:nth-child(3){animation-delay:.1s}.c0 .hw:nth-child(4){animation-delay:.15s}.c0 .hw:nth-child(5){animation-delay:.2s}.c0 .hw:nth-child(6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,.22em,0)}to{opacity:1;transform:none}}
+.w{transform:translate3d(0,calc((1 - var(--q)) * .2em),0)}
+.proof li{transform:translate3d(0,calc((1 - var(--q)) * 6px),0)}
 :root{--paper:#E9E7DE;--ink:#1B201C;--soft:#4E554E;--rule:rgba(27,32,28,.16);--wall:#E9E7DE;--door:#2B4C6F;--ochre:#1B201C;--sand:#CFC9B8;--inset:clamp(8px,1.1vw,16px);--rp:clamp(14px,1.4vw,21px);
   --navy:radial-gradient(70% 90% at 78% 18%,#2B4C6F 0%,rgba(43,76,111,0) 70%),radial-gradient(60% 80% at 10% 100%,#22374f 0%,rgba(34,55,79,0) 70%),#1B201C;
   --g:max(16px,(100vw - 1200px) / 2);--h1:clamp(2.5rem,5.6vw,5.1rem);--h2:clamp(2.1rem,4.2vw,3.6rem);--lede:clamp(1.02rem,1.2vw,1.12rem)}
@@ -137,7 +143,7 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:300}
 /* dark scenes sit in a rounded panel like the main site's */
 .c0 .sc::before,.c6 .sc::before{content:"";position:absolute;inset:var(--inset);border-radius:var(--rp);background:var(--navy);z-index:0}
 .c0 .sc,.c6 .sc{color:var(--wall)}
-.c0 .hl{top:auto;bottom:47vh;font-size:var(--h1);line-height:1.04;letter-spacing:-.02em;max-width:13ch;transform:translate3d(0,calc(var(--q) * -8vh),0);transform-origin:0 100%}
+.c0 .hl{top:auto;bottom:47vh;font-size:var(--h1);line-height:1.04;letter-spacing:-.02em;max-width:13ch;transform:translate3d(0,calc(var(--q) * -5vh),0) scale(calc(1 - var(--q) * .12));transform-origin:0 100%}
 .hbody{left:auto;right:var(--g);bottom:10vh;top:auto;width:min(500px,40vw)}
 .intro{font-size:var(--lede);line-height:1.55;color:rgba(233,231,222,.82)}
 .proof li{color:rgba(233,231,222,.6)}
@@ -183,12 +189,12 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:300}
 }
 </style></head><body>
 <div class="top"><b>Loose Ends</b><nav><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#prices">Prices</a></nav><a class="fr" href="/#contact">Free review</a></div>
-<main><section class="ch c0" style="--len:330"><div class="sc">
+<main><section class="ch c0" style="--len:190"><div class="sc">
   <p class="run"><span>Loose Ends</span><span>Ch. 00</span><span>Websites, automation and AI</span></p>
-  <h1 class="hl" data-r="0,.42"><span class="hw">Let</span> <span class="hw">your</span> <span class="hw">tools</span> <span class="hw">do</span> <span class="hw">the</span> <span class="hw last">busywork<i class="dot">.</i></span></h1>
+  <h1 class="hl" data-r="0,.6"><span class="hw">Let</span> <span class="hw">your</span> <span class="hw">tools</span> <span class="hw">do</span> <span class="hw">the</span> <span class="hw last">busywork<i class="dot">.</i></span></h1>
   <div class="hbody">
-    <p class="intro"><span class="w" data-r="0.420,0.546">I&#x27;m</span> <span class="w" data-r="0.427,0.553">Houssem.</span> <span class="w" data-r="0.433,0.559">Through</span> <span class="w" data-r="0.440,0.566">my</span> <span class="w" data-r="0.447,0.573">studio,</span> <span class="w" data-r="0.453,0.579">Loose</span> <span class="w" data-r="0.460,0.586">Ends,</span> <span class="w" data-r="0.467,0.593">I</span> <span class="w" data-r="0.474,0.600">build</span> <span class="w" data-r="0.480,0.606">websites</span> <span class="w" data-r="0.487,0.613">and</span> <span class="w" data-r="0.494,0.620">set</span> <span class="w" data-r="0.500,0.626">up</span> <span class="w" data-r="0.507,0.633">the</span> <span class="w" data-r="0.514,0.640">automations</span> <span class="w" data-r="0.520,0.646">and</span> <span class="w" data-r="0.527,0.653">AI</span> <span class="w" data-r="0.534,0.660">tools</span> <span class="w" data-r="0.541,0.667">that</span> <span class="w" data-r="0.547,0.673">answer</span> <span class="w" data-r="0.554,0.680">emails,</span> <span class="w" data-r="0.561,0.687">confirm</span> <span class="w" data-r="0.567,0.693">bookings</span> <span class="w" data-r="0.574,0.700">and</span> <span class="w" data-r="0.581,0.707">chase</span> <span class="w" data-r="0.587,0.713">invoices</span> <span class="w" data-r="0.594,0.720">for</span> <span class="w" data-r="0.601,0.727">you.</span> <span class="w" data-r="0.608,0.734">I</span> <span class="w" data-r="0.614,0.740">take</span> <span class="w" data-r="0.621,0.747">on</span> <span class="w" data-r="0.628,0.754">a</span> <span class="w" data-r="0.634,0.760">few</span> <span class="w" data-r="0.641,0.767">clients</span> <span class="w" data-r="0.648,0.774">at</span> <span class="w" data-r="0.654,0.780">a</span> <span class="w" data-r="0.661,0.787">time</span> <span class="w" data-r="0.668,0.794">and</span> <span class="w" data-r="0.675,0.801">stay</span> <span class="w" data-r="0.681,0.807">with</span> <span class="w" data-r="0.688,0.814">you</span> <span class="w" data-r="0.695,0.821">after</span> <span class="w" data-r="0.701,0.827">launch.</span></p>
-    <ul class="proof"><li data-r="0.70,0.80">Fixed price, agreed in writing</li><li data-r="0.75,0.85">You own everything I build</li><li data-r="0.80,0.90">Nothing goes out without your OK</li></ul>
+    <p class="intro"><span class="w" data-r="0.080,0.199">I&#x27;m</span> <span class="w" data-r="0.086,0.205">Houssem.</span> <span class="w" data-r="0.093,0.212">Through</span> <span class="w" data-r="0.099,0.218">my</span> <span class="w" data-r="0.105,0.224">studio,</span> <span class="w" data-r="0.112,0.231">Loose</span> <span class="w" data-r="0.118,0.237">Ends,</span> <span class="w" data-r="0.124,0.243">I</span> <span class="w" data-r="0.131,0.250">build</span> <span class="w" data-r="0.137,0.256">websites</span> <span class="w" data-r="0.143,0.262">and</span> <span class="w" data-r="0.150,0.269">set</span> <span class="w" data-r="0.156,0.275">up</span> <span class="w" data-r="0.162,0.281">the</span> <span class="w" data-r="0.169,0.288">automations</span> <span class="w" data-r="0.175,0.294">and</span> <span class="w" data-r="0.181,0.300">AI</span> <span class="w" data-r="0.188,0.307">tools</span> <span class="w" data-r="0.194,0.313">that</span> <span class="w" data-r="0.200,0.319">answer</span> <span class="w" data-r="0.207,0.326">emails,</span> <span class="w" data-r="0.213,0.332">confirm</span> <span class="w" data-r="0.219,0.338">bookings</span> <span class="w" data-r="0.225,0.344">and</span> <span class="w" data-r="0.232,0.351">chase</span> <span class="w" data-r="0.238,0.357">invoices</span> <span class="w" data-r="0.244,0.363">for</span> <span class="w" data-r="0.251,0.370">you.</span> <span class="w" data-r="0.257,0.376">I</span> <span class="w" data-r="0.263,0.382">take</span> <span class="w" data-r="0.270,0.389">on</span> <span class="w" data-r="0.276,0.395">a</span> <span class="w" data-r="0.282,0.401">few</span> <span class="w" data-r="0.289,0.408">clients</span> <span class="w" data-r="0.295,0.414">at</span> <span class="w" data-r="0.301,0.420">a</span> <span class="w" data-r="0.308,0.427">time</span> <span class="w" data-r="0.314,0.433">and</span> <span class="w" data-r="0.320,0.439">stay</span> <span class="w" data-r="0.327,0.446">with</span> <span class="w" data-r="0.333,0.452">you</span> <span class="w" data-r="0.339,0.458">after</span> <span class="w" data-r="0.346,0.465">launch.</span></p>
+    <ul class="proof"><li data-r="0.36,0.50">Fixed price, agreed in writing</li><li data-r="0.41,0.55">You own everything I build</li><li data-r="0.46,0.60">Nothing goes out without your OK</li></ul>
     <p class="cue" data-r="0,.08">Scroll</p>
   </div>
 </div></section><section class="ch c1" style="--len:380"><div class="sc">
@@ -230,7 +236,7 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:300}
 var chs=[].slice.call(document.querySelectorAll('.ch')),rs=[].slice.call(document.querySelectorAll('[data-r]')).map(function(el){var r=el.getAttribute('data-r').split(',');return{el:el,a:+r[0],b:+r[1],ch:el.closest('.ch'),v:-1}});
 var fl=[].slice.call(document.querySelectorAll('.pj')),cnt=document.querySelector('.c3 .cnt b'),lastF=-1;
 function tick(){var vh=innerHeight;
-  chs.forEach(function(c){var r=c.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));c._p=p;
+  chs.forEach(function(c){var r=c.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-vh))),p=c._s==null||Math.abs(t-c._s)>.5?t:c._s+(t-c._s)*.16;if(Math.abs(t-p)<.0004)p=t;c._s=p;c._p=p;
     if(r.bottom<-vh||r.top>vh*2)return;
     if(Math.abs((c._v||-1)-p)>.0005){c.style.setProperty('--p',p.toFixed(4));c._v=p;}});
   rs.forEach(function(o){var p=o.ch?o.ch._p:0,q=Math.min(1,Math.max(0,(p-o.a)/(o.b-o.a)));q=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;

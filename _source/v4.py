@@ -25,15 +25,15 @@ def words(text, a, b, cls="w"):
 # 00 the headline, enormous, then the whole line, then a thread drops from its full stop
 hw = HEAD_TEXT.rstrip(".").split()
 h1 = " ".join('<span class="hw">%s</span>' % e(w) for w in hw[:-1]) + ' <span class="hw last">%s<i class="dot">.</i></span>' % e(hw[-1])
-hero = '''<section class="ch c0" style="--len:330"><div class="sc">
+hero = '''<section class="ch c0" style="--len:190"><div class="sc">
   <p class="run"><span>Loose Ends</span><span>Ch. 00</span><span>Websites, automation and AI</span></p>
-  <h1 class="hl" data-r="0,.42">%s</h1>
+  <h1 class="hl" data-r="0,.6">%s</h1>
   <div class="hbody">
     <p class="intro">%s</p>
     <ul class="proof">%s</ul>
     <p class="cue" data-r="0,.08">Scroll</p>
   </div>
-</div></section>''' % (h1, words(INTRO, .42, .78), "".join('<li data-r="%.2f,%.2f">%s</li>' % (.7 + i * .05, .8 + i * .05, e(x)) for i, x in enumerate(HERO_PROOF)))
+</div></section>''' % (h1, words(INTRO, .08, .42), "".join('<li data-r="%.2f,%.2f">%s</li>' % (.36 + i * .05, .5 + i * .05, e(x)) for i, x in enumerate(HERO_PROOF)))
 
 # 01 the loose ends: the busywork floats in a tangle, scroll ties it into a list
 tasks = EXAMPLES["automate"][:6] + ["Copying the same data twice", "Answering the same question again"]
@@ -227,6 +227,12 @@ footer{display:flex;justify-content:space-between;padding:28px var(--g);border-t
 }
 @media(prefers-reduced-motion:reduce){.c0 .hw{animation:none}}
 /* ── v4: the main site's look ── */
+/* step 1, calmer and quicker: a short soft rise, small travel */
+.c0 .hw{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.c0 .hw:nth-child(2){animation-delay:.05s}.c0 .hw:nth-child(3){animation-delay:.1s}.c0 .hw:nth-child(4){animation-delay:.15s}.c0 .hw:nth-child(5){animation-delay:.2s}.c0 .hw:nth-child(6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,.22em,0)}to{opacity:1;transform:none}}
+.w{transform:translate3d(0,calc((1 - var(--q)) * .2em),0)}
+.proof li{transform:translate3d(0,calc((1 - var(--q)) * 6px),0)}
 :root{--paper:#E9E7DE;--ink:#1B201C;--soft:#4E554E;--rule:rgba(27,32,28,.16);--wall:#E9E7DE;--door:#2B4C6F;--ochre:#1B201C;--sand:#CFC9B8;--inset:clamp(8px,1.1vw,16px);--rp:clamp(14px,1.4vw,21px);
   --navy:radial-gradient(70% 90% at 78% 18%,#2B4C6F 0%,rgba(43,76,111,0) 70%),radial-gradient(60% 80% at 10% 100%,#22374f 0%,rgba(34,55,79,0) 70%),#1B201C;
   --g:max(16px,(100vw - 1200px) / 2);--h1:clamp(2.5rem,5.6vw,5.1rem);--h2:clamp(2.1rem,4.2vw,3.6rem);--lede:clamp(1.02rem,1.2vw,1.12rem)}
@@ -242,7 +248,7 @@ h1,h2,h3,h4{letter-spacing:-.02em;font-weight:300}
 /* dark scenes sit in a rounded panel like the main site's */
 .c0 .sc::before,.c6 .sc::before{content:"";position:absolute;inset:var(--inset);border-radius:var(--rp);background:var(--navy);z-index:0}
 .c0 .sc,.c6 .sc{color:var(--wall)}
-.c0 .hl{top:auto;bottom:47vh;font-size:var(--h1);line-height:1.04;letter-spacing:-.02em;max-width:13ch;transform:translate3d(0,calc(var(--q) * -8vh),0);transform-origin:0 100%}
+.c0 .hl{top:auto;bottom:47vh;font-size:var(--h1);line-height:1.04;letter-spacing:-.02em;max-width:13ch;transform:translate3d(0,calc(var(--q) * -5vh),0) scale(calc(1 - var(--q) * .12));transform-origin:0 100%}
 .hbody{left:auto;right:var(--g);bottom:10vh;top:auto;width:min(500px,40vw)}
 .intro{font-size:var(--lede);line-height:1.55;color:rgba(233,231,222,.82)}
 .proof li{color:rgba(233,231,222,.6)}
@@ -292,7 +298,7 @@ JS = r'''<script>(function(){
 var chs=[].slice.call(document.querySelectorAll('.ch')),rs=[].slice.call(document.querySelectorAll('[data-r]')).map(function(el){var r=el.getAttribute('data-r').split(',');return{el:el,a:+r[0],b:+r[1],ch:el.closest('.ch'),v:-1}});
 var fl=[].slice.call(document.querySelectorAll('.pj')),cnt=document.querySelector('.c3 .cnt b'),lastF=-1;
 function tick(){var vh=innerHeight;
-  chs.forEach(function(c){var r=c.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));c._p=p;
+  chs.forEach(function(c){var r=c.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-vh))),p=c._s==null||Math.abs(t-c._s)>.5?t:c._s+(t-c._s)*.16;if(Math.abs(t-p)<.0004)p=t;c._s=p;c._p=p;
     if(r.bottom<-vh||r.top>vh*2)return;
     if(Math.abs((c._v||-1)-p)>.0005){c.style.setProperty('--p',p.toFixed(4));c._v=p;}});
   rs.forEach(function(o){var p=o.ch?o.ch._p:0,q=Math.min(1,Math.max(0,(p-o.a)/(o.b-o.a)));q=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
