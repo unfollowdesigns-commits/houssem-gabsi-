@@ -1,0 +1,356 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loose Ends | Version 4</title><meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Archivo;font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--paper:#ECEAE3;--ink:#141714;--soft:#5A5F59;--rule:rgba(20,23,20,.18);--field:#D7F23A;--g:clamp(16px,3.2vw,48px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}h1,h2,h3,h4{margin:0;font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.04em}
+p,ul,ol{margin:0;padding:0;list-style:none}
+.btn{display:inline-flex;align-items:center;height:54px;padding:0 30px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:15px}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);font-size:13px;mix-blend-mode:difference;color:#ECEAE3}
+.top b{font-family:Fraunces,serif;font-weight:400;font-size:19px;letter-spacing:-.01em}
+.top a{text-decoration:none;font-weight:500}.top nav{display:flex;gap:24px}
+.run{position:absolute;left:var(--g);right:var(--g);top:64px;display:flex;gap:28px;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;z-index:3}
+.run .cnt{margin-left:auto}
+#rope{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.sc > *{z-index:2}.sc > .wipe,.sc > .ink{z-index:0}
+/* the engine */
+.ch{position:relative;height:calc(var(--len) * 1vh)}
+.sc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+[data-r]{--q:0}
+.w{display:inline-block;opacity:var(--q);transform:translate3d(0,calc((1 - var(--q)) * .45em),0)}
+
+/* 00 */
+.c0 .hl{position:absolute;left:var(--g);right:var(--g);top:17vh;font-size:clamp(3.2rem,11.4vw,14rem);line-height:.86;letter-spacing:-.06em;
+  transform-origin:0 0;transform:translate3d(0,calc(var(--q) * -6vh),0) scale(calc(1 - var(--q) * .3))}
+.c0 .hw{animation:rise 1.4s cubic-bezier(.22,.61,.36,1) both}
+.c0 .hw:nth-child(2){animation-delay:.08s}.c0 .hw:nth-child(3){animation-delay:.16s}.c0 .hw:nth-child(4){animation-delay:.24s}.c0 .hw:nth-child(5){animation-delay:.32s}.c0 .hw:nth-child(6){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,.35em,0)}to{opacity:1;transform:none}}
+.c0 .hw{display:inline-block}
+.c0 .dot{font-style:normal;display:inline-block}
+.hbody{position:absolute;right:var(--g);bottom:9vh;width:min(520px,42vw)}
+.intro{font-size:clamp(17px,1.5vw,21px);line-height:1.45}
+.proof{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px}
+.proof li{font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);opacity:var(--q)}
+.cue{position:fixed;right:var(--g);bottom:24px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;opacity:calc(1 - var(--q))}
+
+/* 01: a flat field grows out of the thread end, the tangle is tied into a list */
+.c1 .wipe{position:absolute;inset:0;background:var(--field);clip-path:circle(calc(var(--q) * 150%) at 70% 0%)}
+.c1in{position:absolute;inset:0;opacity:clamp(0,calc(var(--p) * 8 - .6),1)}
+.c1 .big{position:absolute;left:var(--g);top:16vh;font-size:clamp(3rem,9.4vw,11rem);line-height:.9;max-width:9ch}
+.tangle{position:absolute;right:var(--g);top:20vh;width:min(620px,48vw);counter-reset:t}
+.tangle li{display:flex;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(20,23,20,calc(var(--q) * .35));font-size:clamp(17px,1.9vw,28px);font-family:Fraunces,serif;font-weight:300;letter-spacing:-.02em;white-space:nowrap;
+  transform:translate3d(calc(var(--x) * 1vw * (1 - var(--q))),calc(var(--y) * 1vh * (1 - var(--q))),0) rotate(calc(var(--r) * 1deg * (1 - var(--q))));opacity:calc(.25 + var(--p) * 3)}
+.tangle li span{font:500 10.5px Archivo,sans-serif;letter-spacing:.16em}
+.c1note{position:absolute;left:var(--g);bottom:9vh;max-width:30ch;font-size:clamp(17px,1.5vw,21px);opacity:var(--q)}
+
+/* 02: the track slides sideways while you scroll down */
+.c2 .sc{background:var(--paper)}
+.track{position:absolute;top:0;bottom:0;left:0;display:flex;width:300vw;transform:translate3d(calc(var(--p) * -200vw),0,0)}
+.pan{position:relative;width:100vw;height:100%;padding:0 var(--g)}
+.pn{position:absolute;left:var(--g);top:16vh;font:500 10.5px Archivo,sans-serif;letter-spacing:.18em}
+.giant{position:absolute;left:calc(var(--g) - .06em);top:18vh;font-size:clamp(4rem,17vw,20rem);line-height:.8;letter-spacing:-.07em;white-space:nowrap}
+.pbody{position:absolute;right:var(--g);bottom:10vh;width:min(520px,80vw)}
+.pbody h4{font-size:clamp(1.8rem,3vw,3rem);line-height:1}
+.pbody p{margin-top:14px;font-size:16px;max-width:44ch}
+.pbody ul{margin-top:20px;border-bottom:1px solid var(--rule)}
+.pbody li{padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
+.bar{position:absolute;left:var(--g);right:var(--g);bottom:4vh;height:1px;background:var(--rule)}
+.bar i{display:block;height:100%;background:var(--ink);transform-origin:0 0;transform:scaleX(var(--p))}
+
+/* 03: a tunnel of projects */
+.c3 .sc{perspective:900px}
+.tunnel{position:absolute;inset:0;transform-style:preserve-3d}
+.fl{--d:calc(var(--p) * var(--n) * .999 - var(--i));position:absolute;left:50%;top:50%;width:min(1100px,88vw);text-decoration:none;text-align:center;
+  transform:translate3d(-50%,-50%,0) translateZ(calc((clamp(-.2, var(--d), 1.2) - .45) * 1100px));
+  opacity:clamp(0,min(calc(var(--d) * 4.5), calc((1 - var(--d)) * 4)),1);pointer-events:none}
+.fl.on{pointer-events:auto}
+.fl .fn{display:block;font:500 11px Archivo,sans-serif;letter-spacing:.18em}
+.fl small{display:block;margin-top:14px;font-size:13px;color:var(--soft)}
+.fl b{display:block;margin-top:18px;font-family:Fraunces,serif;font-weight:300;font-size:clamp(2.2rem,5.6vw,6rem);line-height:.96;letter-spacing:-.045em}
+.fl em{display:block;margin-top:20px;font-style:normal;font-size:14px;color:var(--soft)}
+.fl.on b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;text-decoration-color:transparent;transition:text-decoration-color .3s}
+.fl.on:hover b{text-decoration-color:currentColor}
+
+/* 04: the thread pulled straight, one knot per step */
+.pin{position:absolute;left:var(--g);top:16vh;max-width:24ch;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.8rem,3.6vw,3.6rem);line-height:1.02;letter-spacing:-.035em}
+.line{position:absolute;left:0;right:0;top:56vh;width:100%;height:40px}
+.knots{position:absolute;left:var(--g);right:var(--g);top:calc(56vh + 20px);display:grid;grid-template-columns:repeat(5,1fr);gap:var(--g)}
+.knots li{position:relative;padding-top:34px;opacity:var(--q);transform:translate3d(0,calc((1 - var(--q)) * 30px),0)}
+.knots i{position:absolute;left:0;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:scale(var(--q))}
+.knots span{font:500 10.5px Archivo,sans-serif;letter-spacing:.18em}
+.knots h3{margin-top:10px;font-size:clamp(1.3rem,1.9vw,2rem);line-height:1}
+.knots p{margin-top:10px;font-size:14px}
+.knots small{display:block;margin-top:10px;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+
+/* 05: the page turns to ink, the prices rise */
+.c5 .ink{position:absolute;inset:0;background:var(--ink);transform-origin:50% 100%;transform:scaleY(var(--q))}
+.c5in{position:absolute;inset:0;color:var(--paper)}
+.pr{position:absolute;left:var(--g);right:var(--g);top:15vh;border-bottom:1px solid rgba(236,234,227,.22)}
+.pr li{display:grid;grid-template-columns:4fr 6fr 3fr;gap:var(--g);align-items:baseline;padding:clamp(10px,1.7vh,18px) 0;border-top:1px solid rgba(236,234,227,.22);opacity:var(--q);transform:translate3d(0,calc((1 - var(--q)) * 40px),0)}
+.pr b{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.2rem,2vw,2rem);letter-spacing:-.03em;line-height:1.05}
+.pr span{font-size:13.5px;color:rgba(236,234,227,.66)}
+.pr em{font-style:normal;text-align:right;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.4rem,2.4vw,2.4rem);letter-spacing:-.03em}
+.pr em small{font:500 10.5px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,234,227,.6)}
+.pnote{position:absolute;left:var(--g);bottom:5vh;font-size:13px;color:rgba(236,234,227,.66);opacity:var(--q)}
+
+/* 06: the knot */
+.end{position:absolute;left:var(--g);right:var(--g);top:54vh;text-align:center;font-size:clamp(2.6rem,7vw,8rem);line-height:.92;letter-spacing:-.05em}
+.cta{position:absolute;left:0;right:0;bottom:7vh;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;opacity:var(--q)}
+.cta p{max-width:46ch;font-size:16px}.cta small{font-size:12px;color:var(--soft)}
+
+.faq{padding:clamp(80px,14vh,160px) var(--g) 120px;position:relative}
+.faq .run{position:static;margin-bottom:40px;padding-top:12px;border-top:1px solid var(--ink)}
+.qa{max-width:880px;margin-left:auto;border-bottom:1px solid var(--rule)}
+.qa details{border-top:1px solid var(--rule)}
+.qa summary{cursor:pointer;list-style:none;padding:22px 0;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.2rem,1.8vw,1.7rem);letter-spacing:-.02em}
+.qa summary::-webkit-details-marker{display:none}.qa details p{padding:0 0 24px;max-width:60ch}
+footer{display:flex;justify-content:space-between;padding:28px var(--g);border-top:1px solid var(--rule);font-size:12px;color:var(--soft)}
+
+/* phones */
+@media(max-width:820px){
+  .top nav{display:none}
+  .c0 .hl{top:16vh;font-size:17vw}.run span:nth-child(3){display:none}.giant{font-size:21vw}.hbody{width:auto;right:var(--g)}
+  .c1 .big{top:13vh}.tangle{left:var(--g);right:var(--g);top:auto;bottom:12vh;width:auto}.tangle li{white-space:normal;font-size:18px;padding:9px 0}.c1note{display:none}
+  .giant{top:20vh}.pbody{left:var(--g);right:var(--g);width:auto;bottom:8vh}.pbody ul{display:none}
+  .knots{grid-template-columns:1fr;top:30vh;gap:14px}.knots li{padding:0 0 0 30px}.knots i{top:4px}.knots p{display:none}
+  .pr li{grid-template-columns:1fr auto}.pr span{display:none}
+}
+@media(prefers-reduced-motion:reduce){.c0 .hw{animation:none}}
+/* ── v4: the main site's look ── */
+:root{--paper:#E9E7DE;--ink:#1B201C;--soft:#4E554E;--rule:rgba(27,32,28,.16);--wall:#E9E7DE;--door:#2B4C6F;--ochre:#1B201C;--sand:#CFC9B8;--inset:clamp(8px,1.1vw,16px);--rp:clamp(14px,1.4vw,21px);
+  --navy:radial-gradient(70% 90% at 78% 18%,#2B4C6F 0%,rgba(43,76,111,0) 70%),radial-gradient(60% 80% at 10% 100%,#22374f 0%,rgba(34,55,79,0) 70%),#1B201C;
+  --g:max(16px,(100vw - 1200px) / 2);--h1:clamp(2.5rem,5.6vw,5.1rem);--h2:clamp(2.1rem,4.2vw,3.6rem);--lede:clamp(1.02rem,1.2vw,1.12rem)}
+body{background:var(--paper);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.5;background-image:url(/grain.png);background-size:96px 96px}
+h1,h2,h3,h4{letter-spacing:-.02em;font-weight:300}
+.top{mix-blend-mode:normal;color:var(--ink);top:calc(var(--inset) + 16px);left:50%;right:auto;transform:translateX(-50%);width:min(1200px,100% - 32px);height:62px;padding:0 8px 0 26px;
+  background:rgba(233,231,222,.95);border-radius:999px;box-shadow:0 1px 0 rgba(27,32,28,.06),0 10px 30px rgba(0,0,0,.08)}
+.top b{font-size:17px}.top nav a{font-size:14px;font-weight:400;color:var(--soft)}
+.top .fr{height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14px}
+.run{top:clamp(110px,15vh,140px);font-size:11px;letter-spacing:.14em}
+.btn{border-radius:999px;height:52px;padding:0 28px;background:var(--paper);color:var(--ink)}
+/* dark scenes sit in a rounded panel like the main site's */
+.c0 .sc::before,.c6 .sc::before{content:"";position:absolute;inset:var(--inset);border-radius:var(--rp);background:var(--navy);z-index:0}
+.c0 .sc,.c6 .sc{color:var(--wall)}
+.c0 .hl{top:auto;bottom:47vh;font-size:var(--h1);line-height:1.04;letter-spacing:-.02em;max-width:13ch;transform:translate3d(0,calc(var(--q) * -8vh),0);transform-origin:0 100%}
+.hbody{left:auto;right:var(--g);bottom:10vh;top:auto;width:min(500px,40vw)}
+.intro{font-size:var(--lede);line-height:1.55;color:rgba(233,231,222,.82)}
+.proof li{color:rgba(233,231,222,.6)}
+.cue{color:var(--soft)}
+.c1 .wipe{background:var(--navy);clip-path:circle(calc(var(--q) * 150%) at 70% 0%)}
+.c1in{color:var(--wall)}.c1 .big{font-size:var(--h2);line-height:1.04;max-width:11ch;top:22vh}
+.tangle{top:22vh}.tangle li{font-size:clamp(17px,1.6vw,24px);border-top-color:rgba(233,231,222,calc(var(--q) * .28))}
+.c1note{font-size:var(--lede);color:rgba(233,231,222,.78)}
+.giant{top:22vh;font-size:var(--h1);letter-spacing:-.02em;line-height:1.04;left:var(--g)}
+.pn{top:calc(22vh - 34px)}
+.pan{padding:0}.pbody{right:var(--g)}.pbody h4{font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.1}
+.bar{left:var(--g);right:var(--g)}
+/* work: one project at a time, its text beside its drawing */
+.pjs{position:absolute;left:var(--g);right:var(--g);top:0;bottom:0}
+.pj{--d:calc(var(--p) * var(--n) * .999 - var(--i));position:absolute;inset:0;display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,90px);align-items:center;padding-top:8vh;
+  opacity:clamp(0,min(calc(var(--d) * 5 + 1), calc((1 - var(--d)) * 5)),1);pointer-events:none}
+.pj.on{pointer-events:auto}
+.pt{transform:translate3d(0,calc(clamp(-1,var(--d),1) * -40px),0)}
+.pt small{display:block;font-size:13px;color:var(--soft)}
+.pt h3{margin-top:12px;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.1;max-width:18ch}
+.pt p{margin-top:16px;font-size:15px;color:var(--soft);max-width:44ch}
+.pt .tl{display:inline-block;margin-top:22px;font-size:14px;font-weight:500;border-bottom:1px solid currentColor;text-decoration:none}
+.pv{background:var(--wall-2,#DFDCD1);border-radius:16px;aspect-ratio:595/476;overflow:hidden;transform:translate3d(0,calc(clamp(-1,var(--d),1) * -90px),0) scale(calc(1 - min(1,abs(var(--d) - .5)) * .08))}
+.pv svg{width:100%;height:100%;display:block}
+.pv .d{opacity:clamp(0,calc((var(--d) + .25) * 6 - var(--j,0) * .35),1);transition:none}
+.pin{font-size:var(--h2);line-height:1.04;letter-spacing:-.02em;max-width:22ch;top:22vh}
+.knots h3{font-size:clamp(1.25rem,1.7vw,1.75rem)}
+.c5 .ink{inset:var(--inset);border-radius:var(--rp);background:var(--navy)}
+.c5in{color:var(--wall)}.pr{top:22vh}
+.pr b{font-size:clamp(1.15rem,1.6vw,1.6rem)}.pr em{font-size:clamp(1.3rem,2vw,2rem)}
+.end{font-size:var(--h2);line-height:1.04;letter-spacing:-.02em;top:46vh}
+.c6 .btn{background:var(--paper);color:var(--ink)}.cta small{color:rgba(233,231,222,.6)}
+.faq .run{top:auto}
+.qa summary{font-size:clamp(1.15rem,1.5vw,1.45rem)}
+@media(max-width:820px){
+  .top{width:calc(100% - 16px);padding-left:20px}
+  .c0 .hl{font-size:var(--h1);bottom:56vh}.hbody{left:var(--g);right:calc(var(--g) + 18px);width:auto;bottom:auto;top:47vh}.giant{font-size:var(--h1)}
+  .pin{top:17vh;font-size:1.65rem;max-width:none;right:calc(var(--g) + 10px)}.knots{top:auto;bottom:6vh}
+  .c1 .big{top:16vh}.tangle{bottom:8vh}.tangle li{font-size:16px;padding:7px 0}
+  .pbody{bottom:16vh}
+  .pj{grid-template-columns:1fr;align-content:center;gap:24px;padding-top:12vh}.pt p{display:none}
+  .pr li{grid-template-columns:1fr auto}
+}
+</style></head><body>
+<div class="top"><b>Loose Ends</b><nav><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#prices">Prices</a></nav><a class="fr" href="/#contact">Free review</a></div>
+<canvas id="rope" aria-hidden="true"></canvas>
+<main><section class="ch c0" style="--len:330"><div class="sc">
+  <p class="run"><span>Loose Ends</span><span>Ch. 00</span><span>Websites, automation and AI</span></p>
+  <h1 class="hl" data-r="0,.42"><span class="hw">Let</span> <span class="hw">your</span> <span class="hw">tools</span> <span class="hw">do</span> <span class="hw">the</span> <span class="hw last">busywork<i class="dot">.</i></span></h1>
+  <div class="hbody">
+    <p class="intro"><span class="w" data-r="0.420,0.546">I&#x27;m</span> <span class="w" data-r="0.427,0.553">Houssem.</span> <span class="w" data-r="0.433,0.559">Through</span> <span class="w" data-r="0.440,0.566">my</span> <span class="w" data-r="0.447,0.573">studio,</span> <span class="w" data-r="0.453,0.579">Loose</span> <span class="w" data-r="0.460,0.586">Ends,</span> <span class="w" data-r="0.467,0.593">I</span> <span class="w" data-r="0.474,0.600">build</span> <span class="w" data-r="0.480,0.606">websites</span> <span class="w" data-r="0.487,0.613">and</span> <span class="w" data-r="0.494,0.620">set</span> <span class="w" data-r="0.500,0.626">up</span> <span class="w" data-r="0.507,0.633">the</span> <span class="w" data-r="0.514,0.640">automations</span> <span class="w" data-r="0.520,0.646">and</span> <span class="w" data-r="0.527,0.653">AI</span> <span class="w" data-r="0.534,0.660">tools</span> <span class="w" data-r="0.541,0.667">that</span> <span class="w" data-r="0.547,0.673">answer</span> <span class="w" data-r="0.554,0.680">emails,</span> <span class="w" data-r="0.561,0.687">confirm</span> <span class="w" data-r="0.567,0.693">bookings</span> <span class="w" data-r="0.574,0.700">and</span> <span class="w" data-r="0.581,0.707">chase</span> <span class="w" data-r="0.587,0.713">invoices</span> <span class="w" data-r="0.594,0.720">for</span> <span class="w" data-r="0.601,0.727">you.</span> <span class="w" data-r="0.608,0.734">I</span> <span class="w" data-r="0.614,0.740">take</span> <span class="w" data-r="0.621,0.747">on</span> <span class="w" data-r="0.628,0.754">a</span> <span class="w" data-r="0.634,0.760">few</span> <span class="w" data-r="0.641,0.767">clients</span> <span class="w" data-r="0.648,0.774">at</span> <span class="w" data-r="0.654,0.780">a</span> <span class="w" data-r="0.661,0.787">time</span> <span class="w" data-r="0.668,0.794">and</span> <span class="w" data-r="0.675,0.801">stay</span> <span class="w" data-r="0.681,0.807">with</span> <span class="w" data-r="0.688,0.814">you</span> <span class="w" data-r="0.695,0.821">after</span> <span class="w" data-r="0.701,0.827">launch.</span></p>
+    <ul class="proof"><li data-r="0.70,0.80">Fixed price, agreed in writing</li><li data-r="0.75,0.85">You own everything I build</li><li data-r="0.80,0.90">Nothing goes out without your OK</li></ul>
+    <p class="cue" data-r="0,.08">Scroll</p>
+  </div>
+</div></section><section class="ch c1" style="--len:380"><div class="sc">
+  <div class="wipe" data-r="0,.2"></div>
+  <div class="c1in">
+    <p class="run"><span>Ch. 01</span><span>Find the loose end</span></p>
+    <h2 class="big" data-r=".12,.3"><span class="w" data-r="0.100,0.156">Find</span> <span class="w" data-r="0.132,0.188">the</span> <span class="w" data-r="0.164,0.220">loose</span> <span class="w" data-r="0.196,0.252">end.</span></h2>
+    <ol class="tangle"><li style="--x:-38;--y:-30;--r:-14" data-r=".30,.78"><span>01</span>Enquiry and invoice follow-up</li><li style="--x:30;--y:-36;--r:9" data-r=".30,.78"><span>02</span>Booking confirmations</li><li style="--x:-30;--y:26;--r:11" data-r=".30,.78"><span>03</span>Screening of applications and enquiries</li><li style="--x:34;--y:22;--r:-8" data-r=".30,.78"><span>04</span>Weekly reports and newsletters</li><li style="--x:-6;--y:-44;--r:5" data-r=".30,.78"><span>05</span>Social media scheduling</li><li style="--x:8;--y:40;--r:-12" data-r=".30,.78"><span>06</span>Claude and other AI assistants set up for the team</li></ol>
+    <p class="c1note" data-r=".78,.92">A free one-page review of where your time goes. No call needed.</p>
+  </div>
+</div></section><section class="ch c2" id="services" style="--len:420"><div class="sc">
+  <p class="run"><span>Ch. 02</span><span>What I can do for you</span></p>
+  <div class="track"><article class="pan"><p class="pn">01</p><h3 class="giant">Build</h3>
+  <div class="pbody"><h4>Websites and apps.</h4><p>Websites, online shops, booking apps and dashboards, designed and built from scratch.</p><ul><li>Company and marketing websites</li><li>Online shops on Shopify and Etsy</li><li>Booking applications</li><li>Dashboards and reporting</li><li>Internal tools and client portals</li><li>Web applications built to order</li></ul></div></article><article class="pan"><p class="pn">02</p><h3 class="giant">Automate</h3>
+  <div class="pbody"><h4>Automations and AI.</h4><p>Follow-ups, confirmations, reports and an AI assistant that knows your business. You approve anything before it&#x27;s sent.</p><ul><li>Enquiry and invoice follow-up</li><li>Booking confirmations</li><li>Screening of applications and enquiries</li><li>Weekly reports and newsletters</li><li>Social media scheduling</li><li>Claude and other AI assistants set up for the team</li><li>Custom Claude skills for the tasks the team repeats</li><li>Connectors (MCP) and custom API integrations</li></ul></div></article><article class="pan"><p class="pn">03</p><h3 class="giant">Create</h3>
+  <div class="pbody"><h4>Brand and content.</h4><p>A visual identity, and a simple way to write and post regularly in your own voice.</p><ul><li>Brand identity and illustration</li><li>Video editing and motion graphics</li><li>Articles, blog posts and Substack newsletters</li><li>LinkedIn and Instagram content</li><li>Visibility in search and AI answers (SEO and GEO)</li></ul></div></article></div>
+  <div class="bar"><i></i></div>
+</div></section><section class="ch c3" id="work" style="--len:600;--n:8"><div class="sc">
+  <p class="run"><span>Ch. 03</span><span>Recent projects</span><span class="cnt"><b>01</b> / 08</span></p>
+  <div class="pjs"><article class="pj" style="--i:0"><div class="pt"><small>Market analytics</small><h3>ZonedInOut: a daily risk score for stocks, funds and crypto.</h3><p>In use.</p><a class="tl" href="/work/zonedinout-market-analytics/">Read the case</a></div><div class="pv"><svg viewBox="0 0 595 476"><line x1="70" y1="92" x2="70" y2="388" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><line x1="70" y1="388" x2="525" y2="388" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:0" x="70" y="236" width="455" height="62" rx="0" fill="var(--ochre)" fill-opacity=".22"/><line class="d" style="--j:2" x1="70" y1="338" x2="525" y2="338" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="4 6"/><polyline class="draw" pathLength="1" points="70,300 112,284 150,310 196,252 238,268 282,206 324,228 368,170 412,196 458,138 525,156" fill="none" stroke="var(--door)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle class="d" style="--j:12" cx="525" cy="156" r="7" fill="var(--door)"/></svg></div></article><article class="pj" style="--i:1"><div class="pt"><small>Recruiting software</small><h3>Vero: candidate ranking that shows its reasoning.</h3><p>In use.</p><a class="tl" href="/work/vero-recruiting-software/">Read the case</a></div><div class="pv"><svg viewBox="0 0 595 476"><rect class="d" style="--j:0" x="70" y="86" width="330" height="20" rx="3" fill="var(--ochre)"/><rect class="d" style="--j:1" x="70" y="113" width="204.6" height="5" rx="3" fill="var(--sand)"/><circle class="d" style="--j:2" cx="505" cy="99" r="13" fill="var(--ochre)"/><rect class="d" style="--j:1" x="70" y="140" width="286" height="20" rx="3" fill="var(--door)"/><rect class="d" style="--j:2" x="70" y="167" width="177.32" height="5" rx="3" fill="var(--sand)"/><circle class="d" style="--j:3" cx="505" cy="153" r="13" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:2" x="70" y="194" width="250" height="20" rx="3" fill="var(--door)"/><rect class="d" style="--j:3" x="70" y="221" width="155" height="5" rx="3" fill="var(--sand)"/><circle class="d" style="--j:4" cx="505" cy="207" r="13" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:3" x="70" y="248" width="196" height="20" rx="3" fill="var(--door)"/><rect class="d" style="--j:4" x="70" y="275" width="121.52" height="5" rx="3" fill="var(--sand)"/><circle class="d" style="--j:5" cx="505" cy="261" r="13" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:4" x="70" y="302" width="150" height="20" rx="3" fill="var(--door)"/><rect class="d" style="--j:5" x="70" y="329" width="93" height="5" rx="3" fill="var(--sand)"/><circle class="d" style="--j:6" cx="505" cy="315" r="13" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:5" x="70" y="356" width="96" height="20" rx="3" fill="var(--door)"/><rect class="d" style="--j:6" x="70" y="383" width="59.52" height="5" rx="3" fill="var(--sand)"/><circle class="d" style="--j:7" cx="505" cy="369" r="13" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/></svg></div></article><article class="pj" style="--i:2"><div class="pt"><small>Decision dashboard</small><h3>A desk that turns a plan into the next step.</h3><p>In daily use. Shown without any figures.</p><a class="tl" href="/work/a-plan-turned-into-the-next-step/">Read the case</a></div><div class="pv"><svg viewBox="0 0 595 476"><rect class="d" style="--j:0" x="70" y="96" width="120" height="52" rx="8" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:0" x="86" y="117" width="64" height="8" rx="4" fill="var(--sand)"/><line class="d" style="--j:3" x1="190" y1="122" x2="250" y2="200" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/><rect class="d" style="--j:1" x="70" y="176" width="120" height="52" rx="8" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:1" x="86" y="197" width="54" height="8" rx="4" fill="var(--sand)"/><line class="d" style="--j:4" x1="190" y1="202" x2="250" y2="200" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/><rect class="d" style="--j:2" x="70" y="256" width="120" height="52" rx="8" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:2" x="86" y="277" width="44" height="8" rx="4" fill="var(--sand)"/><line class="d" style="--j:5" x1="190" y1="282" x2="250" y2="200" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/><rect class="d" style="--j:6" x="250" y="150" width="110" height="100" rx="10" fill="var(--wall)" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:7" x="266" y="170" width="78" height="7" rx="3" fill="var(--door)"/><rect class="d" style="--j:8" x="266" y="192" width="64" height="7" rx="3" fill="var(--door)"/><rect class="d" style="--j:9" x="266" y="214" width="50" height="7" rx="3" fill="var(--door)"/><line class="d" style="--j:10" x1="360" y1="200" x2="410" y2="200" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/><rect class="d" style="--j:11" x="410" y="168" width="115" height="64" rx="32" fill="var(--ochre)"/><line class="d" style="--j:12" x1="467" y1="232" x2="467" y2="320" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/><rect class="d" style="--j:13" x="70" y="320" width="102" height="56" rx="6" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><circle class="d" style="--j:17" cx="92" cy="348" r="7" fill="var(--door)"/><rect class="d" style="--j:21" x="108" y="344" width="50" height="7" rx="3" fill="var(--sand)"/><rect class="d" style="--j:14" x="188" y="320" width="102" height="56" rx="6" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><circle class="d" style="--j:18" cx="210" cy="348" r="7" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:22" x="226" y="344" width="50" height="7" rx="3" fill="var(--sand)"/><rect class="d" style="--j:15" x="306" y="320" width="102" height="56" rx="6" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><circle class="d" style="--j:19" cx="328" cy="348" r="7" fill="var(--door)"/><rect class="d" style="--j:23" x="344" y="344" width="50" height="7" rx="3" fill="var(--sand)"/><rect class="d" style="--j:16" x="424" y="320" width="102" height="56" rx="6" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><circle class="d" style="--j:20" cx="446" cy="348" r="7" fill="var(--door)"/><rect class="d" style="--j:24" x="462" y="344" width="50" height="7" rx="3" fill="var(--sand)"/></svg></div></article><article class="pj" style="--i:3"><div class="pt"><small>Yoga studio</small><h3>Booking a class on one screen, not by direct message.</h3><p>Live.</p><a class="tl" href="/work/a-class-booked-on-one-screen/">Read the case</a></div><div class="pv"><svg viewBox="0 0 595 476"><rect x="187" y="40" width="221" height="396" rx="28" fill="var(--wall)" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:0" x="211" y="72" width="96" height="12" rx="3" fill="var(--door)"/><rect class="d" style="--j:1" x="211" y="92" width="58" height="7" rx="3" fill="var(--sand)"/><rect class="d" style="--j:2" x="207" y="124" width="181" height="46" rx="8" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:3" x="219" y="137" width="44" height="8" rx="3" fill="var(--door)"/><rect class="d" style="--j:3" x="219" y="151" width="74" height="6" rx="3" fill="var(--sand)"/><circle class="d" style="--j:4" cx="366" cy="147" r="7" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:3" x="207" y="182" width="181" height="46" rx="8" fill="var(--door)"/><rect class="d" style="--j:4" x="219" y="195" width="44" height="8" rx="3" fill="var(--wall)"/><rect class="d" style="--j:4" x="219" y="209" width="74" height="6" rx="3" fill="var(--sand)"/><circle class="d" style="--j:5" cx="366" cy="205" r="7" fill="var(--ochre)"/><rect class="d" style="--j:4" x="207" y="240" width="181" height="46" rx="8" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:5" x="219" y="253" width="44" height="8" rx="3" fill="var(--door)"/><rect class="d" style="--j:5" x="219" y="267" width="74" height="6" rx="3" fill="var(--sand)"/><circle class="d" style="--j:6" cx="366" cy="263" r="7" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:5" x="207" y="298" width="181" height="46" rx="8" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:6" x="219" y="311" width="44" height="8" rx="3" fill="var(--door)"/><rect class="d" style="--j:6" x="219" y="325" width="74" height="6" rx="3" fill="var(--sand)"/><circle class="d" style="--j:7" cx="366" cy="321" r="7" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:8" x="207" y="372" width="181" height="38" rx="19" fill="var(--ochre)"/></svg></div></article><article class="pj" style="--i:4"><div class="pt"><small>Executive search firm, Washington D.C.</small><h3>A website that updates itself from the recruiting system.</h3><p>The website is live. Candidate scoring is in progress.</p><a class="tl" href="/work/open-roles-entered-once/">Read the case</a></div><div class="pv"><svg viewBox="0 0 595 476"><rect class="d" style="--j:0" x="70" y="104" width="180" height="24" rx="3" fill="var(--door)"/><line class="d" style="--j:3" x1="262" y1="116" x2="333" y2="116" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="3 5"/><rect class="d" style="--j:5" x="345" y="104" width="180" height="24" rx="3" fill="var(--door)"/><rect class="d" style="--j:1" x="70" y="162" width="180" height="24" rx="3" fill="var(--door)"/><line class="d" style="--j:4" x1="262" y1="174" x2="333" y2="174" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="3 5"/><rect class="d" style="--j:6" x="345" y="162" width="150" height="24" rx="3" fill="var(--ochre)"/><rect class="d" style="--j:2" x="70" y="220" width="180" height="24" rx="3" fill="var(--door)"/><line class="d" style="--j:5" x1="262" y1="232" x2="333" y2="232" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="3 5"/><rect class="d" style="--j:7" x="345" y="220" width="168" height="24" rx="3" fill="var(--door)"/><rect class="d" style="--j:3" x="70" y="278" width="180" height="24" rx="3" fill="var(--door)"/><line class="d" style="--j:6" x1="262" y1="290" x2="333" y2="290" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="3 5"/><rect class="d" style="--j:8" x="345" y="278" width="124" height="24" rx="3" fill="var(--door)"/><rect class="d" style="--j:4" x="70" y="336" width="180" height="24" rx="3" fill="var(--door)"/><line class="d" style="--j:7" x1="262" y1="348" x2="333" y2="348" stroke="var(--ochre)" stroke-width="1.6" stroke-dasharray="3 5"/><rect class="d" style="--j:9" x="345" y="336" width="172" height="24" rx="3" fill="var(--door)"/></svg></div></article><article class="pj" style="--i:5"><div class="pt"><small>Guesthouse, La Marsa</small><h3>A brand drawn from the house itself.</h3><p>Brand and print delivered. Website in progress.</p><a class="tl" href="/work/a-house-that-looks-like-itself-online/">Read the case</a></div><div class="pv"><svg viewBox="0 0 595 476"><rect x="57.5" y="78" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:0" d="M137.5,158 L57.5,158 A80,80 0 0 0 137.5,78 Z" fill="var(--door)"/><rect x="137.5" y="78" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:1" d="M137.5,158 L137.5,78 A80,80 0 0 0 217.5,158 Z" fill="var(--door)"/><rect x="217.5" y="78" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:2" d="M297.5,158 L217.5,158 A80,80 0 0 0 297.5,78 Z" fill="var(--door)"/><rect x="297.5" y="78" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:3" d="M297.5,158 L297.5,78 A80,80 0 0 0 377.5,158 Z" fill="var(--door)"/><rect x="377.5" y="78" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:4" d="M457.5,158 L377.5,158 A80,80 0 0 0 457.5,78 Z" fill="var(--door)"/><rect x="457.5" y="78" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:5" d="M457.5,158 L457.5,78 A80,80 0 0 0 537.5,158 Z" fill="var(--door)"/><rect x="57.5" y="158" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:1" d="M137.5,158 L137.5,238 A80,80 0 0 0 57.5,158 Z" fill="var(--door)"/><rect x="137.5" y="158" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:2" d="M137.5,158 L217.5,158 A80,80 0 0 0 137.5,238 Z" fill="var(--door)"/><rect x="217.5" y="158" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:3" d="M297.5,158 L297.5,238 A80,80 0 0 0 217.5,158 Z" fill="var(--ochre)"/><rect x="297.5" y="158" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:4" d="M297.5,158 L377.5,158 A80,80 0 0 0 297.5,238 Z" fill="var(--ochre)"/><rect x="377.5" y="158" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:5" d="M457.5,158 L457.5,238 A80,80 0 0 0 377.5,158 Z" fill="var(--door)"/><rect x="457.5" y="158" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:6" d="M457.5,158 L537.5,158 A80,80 0 0 0 457.5,238 Z" fill="var(--door)"/><rect x="57.5" y="238" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:2" d="M137.5,318 L57.5,318 A80,80 0 0 0 137.5,238 Z" fill="var(--door)"/><rect x="137.5" y="238" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:3" d="M137.5,318 L137.5,238 A80,80 0 0 0 217.5,318 Z" fill="var(--door)"/><rect x="217.5" y="238" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:4" d="M297.5,318 L217.5,318 A80,80 0 0 0 297.5,238 Z" fill="var(--ochre)"/><rect x="297.5" y="238" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:5" d="M297.5,318 L297.5,238 A80,80 0 0 0 377.5,318 Z" fill="var(--ochre)"/><rect x="377.5" y="238" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:6" d="M457.5,318 L377.5,318 A80,80 0 0 0 457.5,238 Z" fill="var(--door)"/><rect x="457.5" y="238" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:7" d="M457.5,318 L457.5,238 A80,80 0 0 0 537.5,318 Z" fill="var(--door)"/><rect x="57.5" y="318" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:3" d="M137.5,318 L137.5,398 A80,80 0 0 0 57.5,318 Z" fill="var(--door)"/><rect x="137.5" y="318" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:4" d="M137.5,318 L217.5,318 A80,80 0 0 0 137.5,398 Z" fill="var(--door)"/><rect x="217.5" y="318" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:5" d="M297.5,318 L297.5,398 A80,80 0 0 0 217.5,318 Z" fill="var(--door)"/><rect x="297.5" y="318" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:6" d="M297.5,318 L377.5,318 A80,80 0 0 0 297.5,398 Z" fill="var(--door)"/><rect x="377.5" y="318" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:7" d="M457.5,318 L457.5,398 A80,80 0 0 0 377.5,318 Z" fill="var(--door)"/><rect x="457.5" y="318" width="80" height="80" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><path class="d" style="--j:8" d="M457.5,318 L537.5,318 A80,80 0 0 0 457.5,398 Z" fill="var(--door)"/></svg></div></article><article class="pj" style="--i:6"><div class="pt"><small>Lawyer, Tunis</small><h3>A law practice clients can reach from anywhere.</h3><p>Built. The lawyer is reviewing the content before launch.</p><a class="tl" href="/work/a-law-practice-reachable-from-anywhere/">Read the case</a></div><div class="pv"><svg viewBox="0 0 595 476"><rect x="90" y="70" width="415" height="336" rx="12" fill="var(--wall)" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:0" x="116" y="92" width="44" height="22" rx="11" fill="var(--door)"/><rect class="d" style="--j:1" x="170" y="92" width="44" height="22" rx="11" fill="none" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/><rect class="d" style="--j:2" x="224" y="92" width="44" height="22" rx="11" fill="none" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/><rect class="d" style="--j:3" x="116" y="138" width="180" height="14" rx="3" fill="var(--door)"/><rect class="d" style="--j:4" x="116" y="176" width="260" height="24" rx="6" fill="none" stroke="rgba(27,32,28,.22)" stroke-width="1.2"/><rect class="d" style="--j:4" x="128" y="185" width="90" height="6" rx="3" fill="var(--sand)"/><rect class="d" style="--j:5" x="116" y="214" width="220" height="24" rx="6" fill="none" stroke="rgba(27,32,28,.22)" stroke-width="1.2"/><rect class="d" style="--j:5" x="128" y="223" width="66" height="6" rx="3" fill="var(--sand)"/><rect class="d" style="--j:6" x="116" y="252" width="180" height="24" rx="6" fill="none" stroke="rgba(27,32,28,.22)" stroke-width="1.2"/><rect class="d" style="--j:6" x="128" y="261" width="90" height="6" rx="3" fill="var(--sand)"/><rect class="d" style="--j:7" x="116" y="290" width="260" height="24" rx="6" fill="none" stroke="rgba(27,32,28,.22)" stroke-width="1.2"/><rect class="d" style="--j:7" x="128" y="299" width="66" height="6" rx="3" fill="var(--sand)"/><rect class="d" style="--j:8" x="116" y="328" width="220" height="24" rx="6" fill="none" stroke="rgba(27,32,28,.22)" stroke-width="1.2"/><rect class="d" style="--j:8" x="128" y="337" width="90" height="6" rx="3" fill="var(--sand)"/><rect class="d" style="--j:10" x="395" y="176" width="86" height="86" rx="10" fill="var(--ochre)"/><rect class="d" style="--j:11" x="395" y="352" width="86" height="30" rx="15" fill="var(--door)"/></svg></div></article><article class="pj" style="--i:7"><div class="pt"><small>Video journalist</small><h3>An AI assistant set up around his week.</h3><p>Delivered in 2026.</p><a class="tl" href="/work/an-ai-assistant-that-works-his-way/">Read the case</a></div><div class="pv"><svg viewBox="0 0 595 476"><line x1="62" y1="388" x2="533" y2="388" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:0" x="70" y="92" width="46" height="64" rx="3" fill="var(--door)"/><rect class="d" style="--j:1" x="70" y="164" width="46" height="34" rx="3" fill="var(--ochre)"/><rect class="d" style="--j:2" x="70" y="206" width="46" height="96" rx="3" fill="var(--door)"/><rect class="d" style="--j:3" x="70" y="310" width="46" height="64" rx="3" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:1" x="136" y="92" width="46" height="64" rx="3" fill="var(--door)"/><rect class="d" style="--j:2" x="136" y="164" width="46" height="34" rx="3" fill="var(--ochre)"/><rect class="d" style="--j:3" x="136" y="206" width="46" height="96" rx="3" fill="var(--door)"/><rect class="d" style="--j:4" x="136" y="310" width="46" height="64" rx="3" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:2" x="202" y="92" width="46" height="64" rx="3" fill="var(--door)"/><rect class="d" style="--j:3" x="202" y="164" width="46" height="34" rx="3" fill="var(--ochre)"/><rect class="d" style="--j:4" x="202" y="206" width="46" height="96" rx="3" fill="var(--door)"/><rect class="d" style="--j:5" x="202" y="310" width="46" height="64" rx="3" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:3" x="268" y="92" width="46" height="64" rx="3" fill="var(--door)"/><rect class="d" style="--j:4" x="268" y="164" width="46" height="34" rx="3" fill="var(--ochre)"/><rect class="d" style="--j:5" x="268" y="206" width="46" height="96" rx="3" fill="var(--door)"/><rect class="d" style="--j:6" x="268" y="310" width="46" height="64" rx="3" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect class="d" style="--j:4" x="334" y="92" width="46" height="64" rx="3" fill="var(--door)"/><rect class="d" style="--j:5" x="334" y="164" width="46" height="34" rx="3" fill="var(--ochre)"/><rect class="d" style="--j:6" x="334" y="206" width="46" height="96" rx="3" fill="var(--door)"/><rect class="d" style="--j:7" x="334" y="310" width="46" height="64" rx="3" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect x="400" y="92" width="46" height="282" rx="3" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/><rect x="466" y="92" width="46" height="282" rx="3" fill="none" stroke="rgba(27,32,28,.2)" stroke-width="1.2"/></svg></div></article></div>
+</div></section><section class="ch c4" id="process" style="--len:380"><div class="sc">
+  <p class="run"><span>Ch. 04</span><span>How working together works</span></p>
+  <p class="pin">The first step is free, and the audit is yours to keep, whether we build anything or not.</p>
+  <ol class="knots"><li style="--k:0" data-r="0.080,0.200"><i></i><span>01</span><h3>Find the loose end.</h3><p>A free one-page review of where your time goes. No call needed.</p><small>Free</small></li><li style="--k:1" data-r="0.250,0.370"><i></i><span>02</span><h3>Measure it.</h3><p>A paid audit ranks the first fixes by how much time they&#x27;ll save. The fee counts toward the build.</p><small>Credited</small></li><li style="--k:2" data-r="0.420,0.540"><i></i><span>03</span><h3>Build one thing.</h3><p>We start with the fix that saves the most time, at a price agreed in writing.</p><small>Fixed price</small></li><li style="--k:3" data-r="0.590,0.710"><i></i><span>04</span><h3>Hand it over.</h3><p>I train your team and every routine gets a named owner. Code, domain and accounts are yours.</p><small>Handover</small></li><li style="--k:4" data-r="0.760,0.880"><i></i><span>05</span><h3>Stay in touch.</h3><p>Monthly support, if you want it.</p><small>Optional</small></li></ol>
+</div></section><section class="ch c5" id="prices" style="--len:340"><div class="sc">
+  <div class="ink" data-r="0,.16"></div>
+  <div class="c5in">
+    <p class="run"><span>Ch. 05</span><span>Prices</span></p>
+    <ul class="pr"><li data-r="0.180,0.320"><b>Free review</b><span>A one-page look at where your time goes. No call needed.</span><em>Free</em></li><li data-r="0.250,0.390"><b>Systems audit</b><span>Your first fixes, ranked by how much they&#x27;ll save. The fee counts toward the build.</span><em>$1,500</em></li><li data-r="0.320,0.460"><b>Automation</b><span>Follow-ups, bookings, reports or screening, built into the tools you already use.</span><em><small>from </small>$3,000</em></li><li data-r="0.390,0.530"><b>AI assistant setup</b><span>Claude connected to your data, with skills for your repeated tasks and a session to show your team.</span><em><small>from </small>$4,500</em></li><li data-r="0.460,0.600"><b>Websites and online shops</b><span>Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers.</span><em><small>from </small>$5,000</em></li><li data-r="0.530,0.670"><b>Applications and integrations</b><span>Booking apps, dashboards, client portals and custom API or MCP connections.</span><em><small>from </small>$9,000</em></li><li data-r="0.600,0.740"><b>Brand and content</b><span>Identity, illustration, video and a simple system for writing and posting.</span><em><small>from </small>$3,500</em></li><li data-r="0.670,0.810"><b>Ongoing support</b><span>Small changes, a watchful eye and new automations as you grow. Cancel anytime.</span><em>$600 a month</em></li></ul>
+    <p class="pnote" data-r=".8,.95">Starting prices in US dollars. After the audit you get one fixed price, confirmed in writing. No hourly billing.</p>
+  </div>
+</div></section><section class="ch c6" id="contact" style="--len:260"><div class="sc">
+  <p class="run"><span>Ch. 06</span><span>Contact</span></p>
+  <h2 class="end" data-r=".35,.7"><span class="w" data-r="0.350,0.455">Let&#x27;s</span> <span class="w" data-r="0.380,0.485">find</span> <span class="w" data-r="0.410,0.515">the</span> <span class="w" data-r="0.440,0.545">loose</span> <span class="w" data-r="0.470,0.575">ends</span> <span class="w" data-r="0.500,0.605">in</span> <span class="w" data-r="0.530,0.635">your</span> <span class="w" data-r="0.560,0.665">week.</span></h2>
+  <div class="cta" data-r=".6,.85"><p>Tell me a little about your business. I&#x27;ll send back a free one-page review with the first three things I&#x27;d fix.</p><a class="btn" href="/#contact">Request a free review</a><small>You&#x27;ll hear back from me personally.</small></div>
+</div></section><section class="faq" id="questions"><p class="run"><span>Questions</span></p><div class="qa"><details><summary>What can Loose Ends build for me?</summary><p>Usually three things: the follow-up nobody has time for, the booking or intake process your clients go through, and the reports someone puts together by hand every week. Most of the work is connecting the tools you already have, not replacing them.</p></details><details><summary>What if a system gets something wrong?</summary><p>Nothing reaches a client without someone approving it, so a wrong draft is caught and fixed before it goes out. That step can&#x27;t be switched off.</p></details><details><summary>Who owns what you build?</summary><p>You do. The code, the domain and the accounts are handed over whenever you ask, at no extra cost.</p></details><details><summary>Will it work with the tools I already use?</summary><p>Yes. Everything is built around your existing email, calendar, spreadsheets and software. Replacing tools that already work is the most expensive way to automate.</p></details><details><summary>How much does it cost?</summary><p>It starts with a paid audit at a fixed price, which counts toward the build. After that, every build has one fixed price agreed in writing. No hourly billing.</p></details><details><summary>How is this different from hiring an automation freelancer?</summary><p>An automation is one piece. I also build the website or app it runs in, write the content that feeds it, and can make the short video that explains it to your clients.</p></details><details><summary>Where do you work?</summary><p>Remotely, with clients in different countries, in English, French or Arabic. Calls are scheduled in your time zone.</p></details></div></section></main>
+<footer><span>Loose Ends. Websites, automation and AI.</span><a href="/">Current version of the site</a></footer>
+<script>(function(){
+var chs=[].slice.call(document.querySelectorAll('.ch')),rs=[].slice.call(document.querySelectorAll('[data-r]')).map(function(el){var r=el.getAttribute('data-r').split(',');return{el:el,a:+r[0],b:+r[1],ch:el.closest('.ch'),v:-1}});
+var fl=[].slice.call(document.querySelectorAll('.pj')),cnt=document.querySelector('.c3 .cnt b'),lastF=-1;
+function tick(){var vh=innerHeight;
+  chs.forEach(function(c){var r=c.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));c._p=p;
+    if(r.bottom<-vh||r.top>vh*2)return;
+    if(Math.abs((c._v||-1)-p)>.0005){c.style.setProperty('--p',p.toFixed(4));c._v=p;}});
+  rs.forEach(function(o){var p=o.ch?o.ch._p:0,q=Math.min(1,Math.max(0,(p-o.a)/(o.b-o.a)));q=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
+    if(Math.abs(o.v-q)>.0005){o.el.style.setProperty('--q',q.toFixed(4));o.v=q;}});
+  var c3=document.querySelector('.c3');if(c3){var f=Math.min(fl.length-1,Math.max(0,Math.floor(c3._p*fl.length*.999)));
+    if(f!==lastF){lastF=f;fl.forEach(function(a,i){a.classList.toggle('on',i===f)});cnt.textContent=('0'+(f+1)).slice(-2);}}
+  requestAnimationFrame(tick);}
+requestAnimationFrame(tick);})();</script>
+<script>// The 3D thread (used by /v3/ and the home page): one twisted cord drawn with WebGL, its shape set by where you are in the page.
+// Each chapter has a shape; between chapters the cord morphs from one shape to the next.
+window.LooseRope=function(cv,page){
+if(!cv)return;
+var gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});if(!gl)return;
+var N=page.N||260,M=16,R0=6.5;                       // points along the cord, sides around it, radius in css px
+var VS='attribute vec3 p;attribute vec3 n;attribute vec2 u;attribute float k;uniform mat4 P;varying vec3 vn;varying vec2 vu;varying vec3 vp;varying float vk;'+
+ 'void main(){vn=n;vu=u;vp=p;vk=k;gl_Position=P*vec4(p.x,p.y,p.z-4.0,1.0);}';
+var FS='precision mediump float;varying vec3 vn;varying vec2 vu;varying vec3 vp;varying float vk;uniform vec3 C,C2;uniform float A,T,O;'+
+ 'void main(){vec3 n=normalize(vn);vec3 L=normalize(vec3(-.45,.75,.65));float d=max(dot(n,L),0.);'+
+ 'vec3 V=vec3(0.,0.,1.);float sp=pow(max(dot(reflect(-L,n),V),0.),14.)*.75;float rim=pow(1.-max(dot(n,V),0.),3.)*.18;'+
+ 'float s=fract(vu.x*T+O+vu.y*3.);float g=smoothstep(0.,.18,s)*smoothstep(1.,.62,s);'+
+ 'vec3 c=mix(C,C2,vk)*(.25+.75*d)*(.5+.5*g)+vec3(sp*(.4+.6*g))+rim;'+
+ 'float a=A*smoothstep(-16.,-4.,vp.z);gl_FragColor=vec4(c*a,a);}';
+function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o}
+var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+var pos=new Float32Array(N*M*3),nor=new Float32Array(N*M*3),uv=new Float32Array(N*M*2),idx=new Uint16Array((N-1)*M*6),k=0;
+for(var i=0;i<N;i++)for(var j=0;j<M;j++){uv[(i*M+j)*2]=i/(N-1);uv[(i*M+j)*2+1]=j/M;}
+for(i=0;i<N-1;i++)for(j=0;j<M;j++){var a=i*M+j,b=i*M+(j+1)%M,c=a+M,d=b+M;idx[k++]=a;idx[k++]=c;idx[k++]=b;idx[k++]=b;idx[k++]=c;idx[k++]=d;}
+function buf(arr,loc,size){var o=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);var l=gl.getAttribLocation(pr,loc);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);return o}
+var kk=new Float32Array(N*M),bp=buf(pos,'p',3),bn=buf(nor,'n',3),bk=buf(kk,'k',1);buf(uv,'u',2);
+var ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+var uP=gl.getUniformLocation(pr,'P'),uC=gl.getUniformLocation(pr,'C'),uA=gl.getUniformLocation(pr,'A'),uT=gl.getUniformLocation(pr,'T'),uC2=gl.getUniformLocation(pr,'C2'),uO=gl.getUniformLocation(pr,'O');
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+
+var W,H,hH=Math.tan(20*Math.PI/180)*4,hW,px;  // world half height at z=0 for a 40 degree lens 4 units away
+function size(){var r=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;gl.viewport(0,0,cv.width,cv.height);
+  hW=hH*W/H;px=2*hH/H;var f=1/Math.tan(20*Math.PI/180),as=W/H,ne=.1,fa=60;
+  gl.uniformMatrix4fv(uP,false,[f/as,0,0,0,0,f,0,0,0,0,(fa+ne)/(ne-fa),-1,0,0,2*fa*ne/(ne-fa),0]);}
+size();addEventListener('resize',size);
+function X(x){return (x/W*2-1)*hW}function Y(y){return (1-y/H*2)*hH}
+function ss(a,b,t){t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)}
+function resample(pl){ // polyline [x,y,z,...] to N points evenly by length
+  var L=[0],n=pl.length/3,i,o=new Float32Array(N*3);for(i=1;i<n;i++){var dx=pl[i*3]-pl[i*3-3],dy=pl[i*3+1]-pl[i*3-2],dz=pl[i*3+2]-pl[i*3-1];L.push(L[i-1]+Math.sqrt(dx*dx+dy*dy+dz*dz))}
+  var tot=L[n-1]||1,s=1;for(i=0;i<N;i++){var t=tot*i/(N-1);while(s<n-1&&L[s]<t)s++;var f=(t-L[s-1])/((L[s]-L[s-1])||1);for(var c=0;c<3;c++)o[i*3+c]=pl[s*3-3+c]+(pl[s*3+c]-pl[s*3-3+c])*f}
+  return o}
+function curve(fn){var o=[];for(var i=0;i<N;i++){var v=fn(i/(N-1));o.push(v[0],v[1],v[2])}return resample(o)}
+var U={X:X,Y:Y,ss:ss,curve:curve,resample:resample,N:N,get W(){return W},get H(){return H},get hW(){return hW},get hH(){return hH},get px(){return px},
+  mix:function(a,b,m){var o=new Float32Array(a.length);for(var i=0;i<a.length;i++)o[i]=a[i]+(b[i]-a[i])*m;return o},
+  cmix:function(a,b,m){return [a[0]+(b[0]-a[0])*m,a[1]+(b[1]-a[1])*m,a[2]+(b[2]-a[2])*m]}};
+var R=page.radius||R0;
+function frame(now){var f=page.shape(now,U);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  if(f&&f.P&&f.alpha>.01){build(f.P);gl.uniform3fv(uC,f.col);gl.uniform3fv(uC2,f.col2||f.col);gl.uniform1f(uO,f.off||0);
+    if(f.k){for(var q=0;q<N;q++)for(var w=0;w<M;w++)kk[q*M+w]=f.k[q];gl.bindBuffer(gl.ARRAY_BUFFER,bk);gl.bufferSubData(gl.ARRAY_BUFFER,0,kk)}gl.uniform1f(uA,f.alpha);var P=f.P,L=0;
+    for(var i=1;i<N;i++){var dx=P[i*3]-P[i*3-3],dy=P[i*3+1]-P[i*3-2],dz=P[i*3+2]-P[i*3-1];L+=Math.sqrt(dx*dx+dy*dy+dz*dz)}
+    gl.uniform1f(uT,L/(R*px*3.2));gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0)}
+  requestAnimationFrame(frame)}
+function build(P){var r=R*px*Math.min(1,.5+W/2200),nx=0,ny=0,nz=1,i,j;
+  for(i=0;i<N;i++){var a=Math.max(0,i-1),b=Math.min(N-1,i+1),tx=P[b*3]-P[a*3],ty=P[b*3+1]-P[a*3+1],tz=P[b*3+2]-P[a*3+2],tl=Math.sqrt(tx*tx+ty*ty+tz*tz)||1;tx/=tl;ty/=tl;tz/=tl;
+    if(i===0){nx=-ty;ny=tx;nz=0;if(Math.abs(nx)+Math.abs(ny)<1e-3){nx=1;ny=0;nz=0}}
+    var dp=nx*tx+ny*ty+nz*tz;nx-=tx*dp;ny-=ty*dp;nz-=tz*dp;var nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;nx/=nl;ny/=nl;nz/=nl;
+    var bx=ty*nz-tz*ny,by=tz*nx-tx*nz,bz=tx*ny-ty*nx,taper=Math.min(1,Math.min(page.open0?99:i,page.open1?99:N-1-i)/6+.35);
+    for(j=0;j<M;j++){var an=j/M*Math.PI*2,c=Math.cos(an),s=Math.sin(an),ox=c*nx+s*bx,oy=c*ny+s*by,oz=c*nz+s*bz,o=(i*M+j)*3;
+      nor[o]=ox;nor[o+1]=oy;nor[o+2]=oz;pos[o]=P[i*3]+ox*r*taper;pos[o+1]=P[i*3+1]+oy*r*taper;pos[o+2]=P[i*3+2]+oz*r*taper}}
+  gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.bufferSubData(gl.ARRAY_BUFFER,0,pos);gl.bindBuffer(gl.ARRAY_BUFFER,bn);gl.bufferSubData(gl.ARRAY_BUFFER,0,nor)}
+requestAnimationFrame(frame);
+};
+(function(){var X,Y,ss,curve,resample,px,W,H,hW,hH,N;
+var q=function(s){return document.querySelector(s)},T0=performance.now();
+
+// the shapes, one per chapter stage
+var S={
+ hang:function(t){var d=q('.c0 .dot').getBoundingClientRect(),ax=X(d.left+d.width*.42),ay=Y(d.bottom-d.height*.16);
+   var xe=W<820?X(W-9):ax;return curve(function(u){var sw=Math.sin(t*.0007+u*2.6)*.10*u*(W<820?.15:1),m=ss(0,.22,u);return [ax+(xe-ax)*m+sw+u*u*(W<820?0:.12),ay-u*(ay+hH*1.25),Math.sin(t*.0005+u*4)*.18*u]})},
+ tangle:function(t,p){var cx=X(W*.74),cy=Y(H*.52),k=Math.min(1,hW/1.9)*1.05,r=t*.00018+p*2.2;
+   return curve(function(u){u*=Math.PI*2;var x=.62*Math.sin(2*u+.3)+.24*Math.sin(7*u),y=.52*Math.sin(3*u+1.1)+.2*Math.cos(11*u),z=.42*Math.sin(5*u)+.16*Math.cos(13*u);
+     return [cx+(x*Math.cos(r)-z*Math.sin(r))*k,cy+y*k,(x*Math.sin(r)+z*Math.cos(r))*k]})},
+ rows:function(t){var li=[].slice.call(document.querySelectorAll('.tangle li')),pl=[];
+   li.forEach(function(e,j){var b=e.getBoundingClientRect(),y=Y(b.bottom-2),x0=X(b.left-8),x1=X(Math.min(W-8,b.left+b.width+8)),ra=(li[j+1]?(Y(b.bottom-2)-Y(li[j+1].getBoundingClientRect().bottom-2))/2:0);
+     var a=j%2?x1:x0,c=j%2?x0:x1;pl.push(a,y,0,c,y,0);
+     if(ra>0)for(var s=1;s<12;s++){var an=Math.PI*s/12;pl.push(c+(j%2?-1:1)*Math.sin(an)*ra,y-ra+Math.cos(an)*ra,Math.sin(an)*.15)}});
+   if(!pl.length)return S.tangle(t,0);return resample(pl)},
+ wave:function(t,p){var y0=Y(H*.9);return curve(function(u){var x=(u*2-1)*hW*1.3;return [x,y0+.06*Math.sin(x*2.2+p*16),.25*Math.sin(x*1.3+p*9)]})},
+ gap:function(t,p){var v=q('.pj.on .pv'),b=v?v.getBoundingClientRect():null,x0=X(b&&W>820?b.left-Math.min(45,b.left*.08)-20:W-10);return curve(function(u){var y=(1-u*2)*hH*1.25;return [x0+.04*Math.sin(y*3+p*20),y,-.2+.15*Math.cos(y*2+p*9)]})},
+ helix:function(t,p){var Rx=hW*.95,Ry=hH*.86;return curve(function(u){var an=u*Math.PI*2*6+p*9+t*.0002;return [Math.cos(an)*Rx,Math.sin(an)*Ry,3.1-u*18]})},
+ line:function(t,p){var k=q('.knots li'),y0=k?Y(k.getBoundingClientRect().top):0;return curve(function(u){var x=(u*2-1)*hW*1.25;return [x,y0+.02*Math.sin(x*3+p*6),.08*Math.sin(x*2+p*4)]})},
+ edge:function(t,p){var pl=q('.pr'),x0=X(pl?Math.max(5,pl.getBoundingClientRect().left*.42):20);return curve(function(u){var y=(1-u*2)*hH*1.25;return [x0+.03*Math.sin(y*3+p*8),y,.08*Math.cos(y*2+p*5)]})},
+ knot:function(t,p,loose){var cx=X(W*.5),cy=Y(H*.3),sc=Math.min(W*.8,H)*.055*px*(1+(loose||0)*.9),ry=p*2.4+t*.00012,rx=.45;
+   return curve(function(u){u*=Math.PI*2;var x=Math.sin(u)+2*Math.sin(2*u),y=Math.cos(u)-2*Math.cos(2*u),z=-Math.sin(3*u)*(1+(loose||0)*2);
+     var x1=x*Math.cos(ry)+z*Math.sin(ry),z1=-x*Math.sin(ry)+z*Math.cos(ry),y1=y*Math.cos(rx)-z1*Math.sin(rx),z2=y*Math.sin(rx)+z1*Math.cos(rx);return [cx+x1*sc,cy+y1*sc,z2*sc]})}
+};
+// chapter stages: [from p, shape, colour]; the last stage of a chapter morphs into the first of the next
+var INK=[.2,.2,.19],PAPER=[.93,.92,.89];
+var CH=[
+ {el:'.c0',st:[[0,'hang']],col:PAPER},
+ {el:'.c1',st:[[0,'tangle'],[.32,'rows',.78]],col:PAPER},
+ {el:'.c2',st:[[0,'wave']]},
+ {el:'.c3',st:[[0,'gap']]},
+ {el:'.c4',st:[[0,'line']]},
+ {el:'.c5',st:[[0,'edge']],col:PAPER},
+ {el:'.c6',st:[[0,'knotL'],[.05,'knot',.55]],col:PAPER}
+];
+S.knotL=function(t,p){return S.knot(t,p,1)};
+CH.forEach(function(c){c.node=q(c.el)});
+function shapeIn(c,p,t){var st=c.st,i;for(i=st.length-1;i>0&&p<st[i][0];i--);
+  var cur=S[st[i][1]](t,p);if(st[i][2]!==undefined&&i>0){var prev=S[st[i-1][1]](t,p),m=ss(st[i][0],st[i][2],p);return mix(prev,cur,m)}return cur}
+function firstOf(c,t){return S[c.st[0][1]](t,0)}
+function lastOf(c,t){var s=c.st[c.st.length-1];return S[s[1]](t,1)}
+function mix(a,b,m){var o=new Float32Array(a.length);for(var i=0;i<a.length;i++)o[i]=a[i]+(b[i]-a[i])*m;return o}
+function cmix(a,b,m){return [a[0]+(b[0]-a[0])*m,a[1]+(b[1]-a[1])*m,a[2]+(b[2]-a[2])*m]}
+
+function shape(now){
+  var y=scrollY,P=null,col=INK,alpha=1;
+  for(var i=0;i<CH.length;i++){var c=CH[i],r=c.node.getBoundingClientRect(),len=r.height-H;
+    if(r.top<=0&&-r.top<=len){P=shapeIn(c,-r.top/len,now);col=c.col||INK;break}
+    if(r.top>0){ // between the previous chapter's end and this one's start
+      var m=ss(0,1,1-r.top/H);if(i===0){P=firstOf(c,now);break}
+      var pc=CH[i-1];P=mix(lastOf(pc,now),firstOf(c,now),m);col=cmix(pc.col||INK,c.col||INK,m);break}}
+  if(!P){var lc=CH[CH.length-1],rr=lc.node.getBoundingClientRect();P=lastOf(lc,now);alpha=1-ss(0,.6,-rr.bottom/H+1)}
+  return {P:P,col:col,alpha:alpha}}
+LooseRope(document.getElementById('rope'),{shape:function(now,U){X=U.X;Y=U.Y;ss=U.ss;curve=U.curve;resample=U.resample;px=U.px;W=U.W;H=U.H;hW=U.hW;hH=U.hH;N=U.N;return shape(now)}});
+})();
+</script>
+</body></html>
