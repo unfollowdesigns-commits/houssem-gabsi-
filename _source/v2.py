@@ -12,6 +12,8 @@ FONTS = "\n".join(l for l in open("build.py").read().splitlines() if l.startswit
 # real pictures for the pieces that have them: file, kind, width, height
 PICS = {0: ("work-search.jpg", "web", 751, 340), 2: ("work-yoga.jpg", "phone", 600, 1186),
         5: ("work-vero.jpg", "web", 1200, 750), 6: ("work-zonedinout.jpg", "web", 1200, 750)}
+# the scroll story uses the whole page where there is one, with the phone view beside it
+FULL = {5: ("work-vero-full.jpg", 1440, 5000, "work-vero-m.jpg"), 6: ("work-zonedinout-full.jpg", 1440, 5200, "work-zonedinout-m.jpg")}
 SHORT = {0: "Website", 2: "Booking app", 5: "Vero", 6: "ZonedInOut"}
 
 def head(n, label, title, extra=""):
@@ -52,8 +54,14 @@ st_text = "".join('<div class="st-t%s" data-k="%d"><p class="plab"><span>Fig. %0
                   '<p class="pnow">%s <a class="tl" href="/work/%s/">Read the case</a></p></div>'
                   % (" on" if n == 0 else "", n, n + 1, e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["did"]), e(WORK[k]["now"]), WORKPAGES[k]["slug"])
                   for n, k in enumerate(ORDER))
-st_img = "".join('<figure class="st-i %s" data-k="%d"><img src="/media/%s" alt="" width="%d" height="%d" decoding="async"></figure>'
-                 % (PICS[k][1], n, PICS[k][0], PICS[k][2], PICS[k][3]) for n, k in enumerate(ORDER))
+def st_fig(n, k):
+    if k in FULL:
+        f, iw, ih, m = FULL[k]
+        return ('<figure class="st-i web tall" data-k="%d"><img src="/media/%s" alt="" width="%d" height="%d" decoding="async">'
+                '<img class="ph" src="/media/%s" alt="" width="360" height="720" decoding="async"></figure>' % (n, f, iw, ih, m))
+    return ('<figure class="st-i %s" data-k="%d"><img src="/media/%s" alt="" width="%d" height="%d" decoding="async"></figure>'
+            % (PICS[k][1], n, PICS[k][0], PICS[k][2], PICS[k][3]))
+st_img = "".join(st_fig(n, k) for n, k in enumerate(ORDER))
 story = '''<div class="story" style="--n:%d"><div class="stage">
   <div class="st-text">%s<p class="st-count"><b>01</b> / %02d</p></div>
   <div class="st-view">%s</div>
@@ -205,7 +213,7 @@ footer a{color:inherit}
 /* scroll story (wide screens only) */
 .story{display:none}
 @media(min-width:821px) and (prefers-reduced-motion:no-preference){
-  html.js .story{display:block;height:calc(var(--n) * 115vh);margin-top:-40px}
+  html.js .story{display:block;height:calc(var(--n) * 140vh);margin-top:-40px}
   html.js .pjs{display:none}
   .stage{position:sticky;top:57px;height:calc(100vh - 57px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:center}
   .st-text{grid-column:1 / span 4;position:relative;align-self:stretch}
@@ -221,6 +229,8 @@ footer a{color:inherit}
   .st-i{position:absolute;inset:0;margin:0;overflow:hidden;background:var(--paper-2);transform:translate3d(0,100%,0);will-change:transform;box-shadow:0 -1px 0 var(--rule)}
   .st-i[data-k="0"]{transform:none}
   .st-i img{width:100%;height:100%;object-fit:cover;object-position:0 0;transform-origin:0 0;will-change:transform}
+  .st-i.tall img{height:auto;object-fit:fill}
+  .st-i .ph{position:absolute;right:4%;bottom:-6%;width:min(21%,190px);height:auto!important;border:1px solid var(--ink);box-shadow:none;transform:none}
   .st-i.phone img{width:auto;height:118%;margin:6% auto 0;object-fit:contain;border:1px solid var(--rule)}
 }
 
@@ -255,10 +265,13 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   function f(){var r=st.getBoundingClientRect(),vh=innerHeight;
     if(getComputedStyle(st).display==='none'||r.bottom<-vh||r.top>vh*2){requestAnimationFrame(f);return;}
     var p=Math.min(1,Math.max(0,-r.top/(r.height-vh))),seg=p*N,i=Math.min(N-1,Math.floor(seg)),l=seg-i;
-    imgs.forEach(function(im,k){var g=im.firstChild,c;
+    imgs.forEach(function(im,k){var g=im.firstChild,ph=im.querySelector('.ph'),c;
       if(k<=i)c=0;else if(k===i+1)c=1-ease(Math.min(1,Math.max(0,(l-.55)/.45)));else c=1;
       if(k===0)c=0;im.style.transform='translate3d(0,'+(c*100).toFixed(2)+'%,0)';
-      var z=k===i?l:(k<i?1:0);g.style.transform='scale('+(1.1-z*.04).toFixed(4)+') translate3d(0,'+(-z*4).toFixed(2)+'%,0)';});
+      var z=k===i?l:(k<i?1:0);
+      if(ph){var pz=ease(Math.min(1,z/.62)),over=Math.max(0,g.offsetHeight-im.offsetHeight);
+        g.style.transform='translate3d(0,'+(-pz*over).toFixed(1)+'px,0)';ph.style.transform='translate3d(0,'+(-z*14).toFixed(2)+'%,0)';}
+      else g.style.transform='scale('+(1.1-z*.04).toFixed(4)+') translate3d(0,'+(-z*4).toFixed(2)+'%,0)';});
     var a=l>.78&&i<N-1?i+1:i;
     if(a!==on){on=a;txt.forEach(function(t,k){t.classList.toggle('on',k===a)});cnt.textContent=('0'+(a+1)).slice(-2);}
     requestAnimationFrame(f);}

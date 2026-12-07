@@ -113,7 +113,7 @@ footer a{color:inherit}
 /* scroll story (wide screens only) */
 .story{display:none}
 @media(min-width:821px) and (prefers-reduced-motion:no-preference){
-  html.js .story{display:block;height:calc(var(--n) * 115vh);margin-top:-40px}
+  html.js .story{display:block;height:calc(var(--n) * 140vh);margin-top:-40px}
   html.js .pjs{display:none}
   .stage{position:sticky;top:57px;height:calc(100vh - 57px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:center}
   .st-text{grid-column:1 / span 4;position:relative;align-self:stretch}
@@ -129,6 +129,8 @@ footer a{color:inherit}
   .st-i{position:absolute;inset:0;margin:0;overflow:hidden;background:var(--paper-2);transform:translate3d(0,100%,0);will-change:transform;box-shadow:0 -1px 0 var(--rule)}
   .st-i[data-k="0"]{transform:none}
   .st-i img{width:100%;height:100%;object-fit:cover;object-position:0 0;transform-origin:0 0;will-change:transform}
+  .st-i.tall img{height:auto;object-fit:fill}
+  .st-i .ph{position:absolute;right:4%;bottom:-6%;width:min(21%,190px);height:auto!important;border:1px solid var(--ink);box-shadow:none;transform:none}
   .st-i.phone img{width:auto;height:118%;margin:6% auto 0;object-fit:contain;border:1px solid var(--rule)}
 }
 
@@ -159,7 +161,7 @@ html.js .rv{opacity:0;transition:opacity 1.2s var(--ease)}html.js .rv.in{opacity
 </section>
 <section id="work"><header class="sh rv"><p class="sn"><span>02</span>Work</p><h2>Recent projects.</h2></header><div class="story" style="--n:4"><div class="stage">
   <div class="st-text"><div class="st-t on" data-k="0"><p class="plab"><span>Fig. 01</span>Executive search firm, Washington D.C.</p><h3>A website that updates itself from the recruiting system.</h3><p class="pdid">When the firm adds a role to its recruiting system, it appears on the website automatically, and nobody retypes it. CVs are reformatted into the firm&#x27;s own template in one step, and the team can ask its AI assistant questions about its own candidates.</p><p class="pnow">The website is live. Candidate scoring is in progress. <a class="tl" href="/work/open-roles-entered-once/">Read the case</a></p></div><div class="st-t" data-k="1"><p class="plab"><span>Fig. 02</span>Yoga studio</p><h3>Booking a class on one screen, not by direct message.</h3><p class="pdid">Clients used to book through Instagram messages. Now they see the schedule, choose a place and pay on one screen, in French or English.</p><p class="pnow">Live. <a class="tl" href="/work/a-class-booked-on-one-screen/">Read the case</a></p></div><div class="st-t" data-k="2"><p class="plab"><span>Fig. 03</span>Recruiting software</p><h3>Vero: candidate ranking that shows its reasoning.</h3><p class="pdid">Vero reads a pile of CVs against a job, ranks the candidates and shows exactly why, next to the lines from each CV that earned the score. It drafts the outreach too. The recruiter always makes the decision.</p><p class="pnow">In use. <a class="tl" href="/work/vero-recruiting-software/">Read the case</a></p></div><div class="st-t" data-k="3"><p class="plab"><span>Fig. 04</span>Market analytics</p><h3>ZonedInOut: a daily risk score for stocks, funds and crypto.</h3><p class="pdid">Every trading day it scores how far a price has drifted from its average and gives an entry zone and a stop level. Past calls are published and graded. It&#x27;s a scoring tool, not financial advice.</p><p class="pnow">In use. <a class="tl" href="/work/zonedinout-market-analytics/">Read the case</a></p></div><p class="st-count"><b>01</b> / 04</p></div>
-  <div class="st-view"><figure class="st-i web" data-k="0"><img src="/media/work-search.jpg" alt="" width="751" height="340" decoding="async"></figure><figure class="st-i phone" data-k="1"><img src="/media/work-yoga.jpg" alt="" width="600" height="1186" decoding="async"></figure><figure class="st-i web" data-k="2"><img src="/media/work-vero.jpg" alt="" width="1200" height="750" decoding="async"></figure><figure class="st-i web" data-k="3"><img src="/media/work-zonedinout.jpg" alt="" width="1200" height="750" decoding="async"></figure></div>
+  <div class="st-view"><figure class="st-i web" data-k="0"><img src="/media/work-search.jpg" alt="" width="751" height="340" decoding="async"></figure><figure class="st-i phone" data-k="1"><img src="/media/work-yoga.jpg" alt="" width="600" height="1186" decoding="async"></figure><figure class="st-i web tall" data-k="2"><img src="/media/work-vero-full.jpg" alt="" width="1440" height="5000" decoding="async"><img class="ph" src="/media/work-vero-m.jpg" alt="" width="360" height="720" decoding="async"></figure><figure class="st-i web tall" data-k="3"><img src="/media/work-zonedinout-full.jpg" alt="" width="1440" height="5200" decoding="async"><img class="ph" src="/media/work-zonedinout-m.jpg" alt="" width="360" height="720" decoding="async"></figure></div>
 </div></div><div class="pjs"><article class="pj web rv">
   <div class="pimg"><img src="/media/work-search.jpg" alt="A website that updates itself from the recruiting system." width="751" height="340" loading="lazy" decoding="async"></div>
   <div class="pmeta"><p class="plab"><span>Fig. 01</span>Executive search firm, Washington D.C.</p><h3>A website that updates itself from the recruiting system.</h3><p class="pdid">When the firm adds a role to its recruiting system, it appears on the website automatically, and nobody retypes it. CVs are reformatted into the firm&#x27;s own template in one step, and the team can ask its AI assistant questions about its own candidates.</p>
@@ -207,10 +209,13 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   function f(){var r=st.getBoundingClientRect(),vh=innerHeight;
     if(getComputedStyle(st).display==='none'||r.bottom<-vh||r.top>vh*2){requestAnimationFrame(f);return;}
     var p=Math.min(1,Math.max(0,-r.top/(r.height-vh))),seg=p*N,i=Math.min(N-1,Math.floor(seg)),l=seg-i;
-    imgs.forEach(function(im,k){var g=im.firstChild,c;
+    imgs.forEach(function(im,k){var g=im.firstChild,ph=im.querySelector('.ph'),c;
       if(k<=i)c=0;else if(k===i+1)c=1-ease(Math.min(1,Math.max(0,(l-.55)/.45)));else c=1;
       if(k===0)c=0;im.style.transform='translate3d(0,'+(c*100).toFixed(2)+'%,0)';
-      var z=k===i?l:(k<i?1:0);g.style.transform='scale('+(1.1-z*.04).toFixed(4)+') translate3d(0,'+(-z*4).toFixed(2)+'%,0)';});
+      var z=k===i?l:(k<i?1:0);
+      if(ph){var pz=ease(Math.min(1,z/.62)),over=Math.max(0,g.offsetHeight-im.offsetHeight);
+        g.style.transform='translate3d(0,'+(-pz*over).toFixed(1)+'px,0)';ph.style.transform='translate3d(0,'+(-z*14).toFixed(2)+'%,0)';}
+      else g.style.transform='scale('+(1.1-z*.04).toFixed(4)+') translate3d(0,'+(-z*4).toFixed(2)+'%,0)';});
     var a=l>.78&&i<N-1?i+1:i;
     if(a!==on){on=a;txt.forEach(function(t,k){t.classList.toggle('on',k===a)});cnt.textContent=('0'+(a+1)).slice(-2);}
     requestAnimationFrame(f);}
