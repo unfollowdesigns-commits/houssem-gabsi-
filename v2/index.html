@@ -109,6 +109,29 @@ figcaption span{display:inline-block;margin-right:12px;font-size:10.5px;font-wei
 .cgrid small{font-size:13px;color:rgba(236,234,227,.6)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:22px var(--g);background:var(--ink);color:rgba(236,234,227,.6);font-size:12px;border-top:1px solid rgba(236,234,227,.18)}
 footer a{color:inherit}
+
+/* scroll story (wide screens only) */
+.story{display:none}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+  html.js .story{display:block;height:calc(var(--n) * 115vh);margin-top:-40px}
+  html.js .pjs{display:none}
+  .stage{position:sticky;top:57px;height:calc(100vh - 57px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:center}
+  .st-text{grid-column:1 / span 4;position:relative;align-self:stretch}
+  .st-t{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);opacity:0;transition:opacity .7s var(--ease),transform .9s var(--ease);pointer-events:none}
+  .st-t.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+  .st-t h3{margin-top:18px;font-size:clamp(2rem,3.4vw,3.6rem);line-height:.98;letter-spacing:-.04em}
+  .st-t .pdid{margin-top:22px;font-size:15.5px;max-width:42ch}
+  .st-t .pnow{margin-top:16px;font-size:13px;color:var(--soft)}
+  .st-t .pnow .tl{color:var(--ink);margin-left:8px}
+  .st-count{position:absolute;left:0;bottom:clamp(24px,5vh,48px);font-size:11px;font-weight:500;letter-spacing:.16em;color:var(--soft)}
+  .st-count b{color:var(--ink);font-weight:500}
+  .st-view{grid-column:5 / span 8;position:relative;height:min(74vh,640px);overflow:hidden;background:var(--paper-2);border:1px solid var(--rule)}
+  .st-i{position:absolute;inset:0;margin:0;overflow:hidden;background:var(--paper-2);transform:translate3d(0,100%,0);will-change:transform;box-shadow:0 -1px 0 var(--rule)}
+  .st-i[data-k="0"]{transform:none}
+  .st-i img{width:100%;height:100%;object-fit:cover;object-position:0 0;transform-origin:0 0;will-change:transform}
+  .st-i.phone img{width:auto;height:118%;margin:6% auto 0;object-fit:contain;border:1px solid var(--rule)}
+}
+
 /* motion: one slow fade, once */
 html.js .rv{opacity:0;transition:opacity 1.2s var(--ease)}html.js .rv.in{opacity:1}
 @media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transition:none}}
@@ -134,7 +157,10 @@ html.js .rv{opacity:0;transition:opacity 1.2s var(--ease)}html.js .rv.in{opacity
   </div>
   <div class="strip"><figure><img src="/media/work-search.jpg" alt="" width="751" height="340" decoding="async"><figcaption><span>Fig. 01</span>Website</figcaption></figure><figure><img src="/media/work-yoga.jpg" alt="" width="600" height="1186" decoding="async"><figcaption><span>Fig. 02</span>Booking app</figcaption></figure><figure><img src="/media/work-vero.jpg" alt="" width="1200" height="750" decoding="async"><figcaption><span>Fig. 03</span>Vero</figcaption></figure><figure><img src="/media/work-zonedinout.jpg" alt="" width="1200" height="750" decoding="async"><figcaption><span>Fig. 04</span>ZonedInOut</figcaption></figure><figure><img src="/media/whatido.jpg" alt="" width="1080" height="1350" decoding="async"><figcaption><span>Fig. 05</span>Type and motion</figcaption></figure><figure><img src="/media/leak.jpg" alt="" width="540" height="676" decoding="async"><figcaption><span>Fig. 06</span>Motion graphic</figcaption></figure></div>
 </section>
-<section id="work"><header class="sh rv"><p class="sn"><span>02</span>Work</p><h2>Recent projects.</h2></header><article class="pj web rv">
+<section id="work"><header class="sh rv"><p class="sn"><span>02</span>Work</p><h2>Recent projects.</h2></header><div class="story" style="--n:4"><div class="stage">
+  <div class="st-text"><div class="st-t on" data-k="0"><p class="plab"><span>Fig. 01</span>Executive search firm, Washington D.C.</p><h3>A website that updates itself from the recruiting system.</h3><p class="pdid">When the firm adds a role to its recruiting system, it appears on the website automatically, and nobody retypes it. CVs are reformatted into the firm&#x27;s own template in one step, and the team can ask its AI assistant questions about its own candidates.</p><p class="pnow">The website is live. Candidate scoring is in progress. <a class="tl" href="/work/open-roles-entered-once/">Read the case</a></p></div><div class="st-t" data-k="1"><p class="plab"><span>Fig. 02</span>Yoga studio</p><h3>Booking a class on one screen, not by direct message.</h3><p class="pdid">Clients used to book through Instagram messages. Now they see the schedule, choose a place and pay on one screen, in French or English.</p><p class="pnow">Live. <a class="tl" href="/work/a-class-booked-on-one-screen/">Read the case</a></p></div><div class="st-t" data-k="2"><p class="plab"><span>Fig. 03</span>Recruiting software</p><h3>Vero: candidate ranking that shows its reasoning.</h3><p class="pdid">Vero reads a pile of CVs against a job, ranks the candidates and shows exactly why, next to the lines from each CV that earned the score. It drafts the outreach too. The recruiter always makes the decision.</p><p class="pnow">In use. <a class="tl" href="/work/vero-recruiting-software/">Read the case</a></p></div><div class="st-t" data-k="3"><p class="plab"><span>Fig. 04</span>Market analytics</p><h3>ZonedInOut: a daily risk score for stocks, funds and crypto.</h3><p class="pdid">Every trading day it scores how far a price has drifted from its average and gives an entry zone and a stop level. Past calls are published and graded. It&#x27;s a scoring tool, not financial advice.</p><p class="pnow">In use. <a class="tl" href="/work/zonedinout-market-analytics/">Read the case</a></p></div><p class="st-count"><b>01</b> / 04</p></div>
+  <div class="st-view"><figure class="st-i web" data-k="0"><img src="/media/work-search.jpg" alt="" width="751" height="340" decoding="async"></figure><figure class="st-i phone" data-k="1"><img src="/media/work-yoga.jpg" alt="" width="600" height="1186" decoding="async"></figure><figure class="st-i web" data-k="2"><img src="/media/work-vero.jpg" alt="" width="1200" height="750" decoding="async"></figure><figure class="st-i web" data-k="3"><img src="/media/work-zonedinout.jpg" alt="" width="1200" height="750" decoding="async"></figure></div>
+</div></div><div class="pjs"><article class="pj web rv">
   <div class="pimg"><img src="/media/work-search.jpg" alt="A website that updates itself from the recruiting system." width="751" height="340" loading="lazy" decoding="async"></div>
   <div class="pmeta"><p class="plab"><span>Fig. 01</span>Executive search firm, Washington D.C.</p><h3>A website that updates itself from the recruiting system.</h3><p class="pdid">When the firm adds a role to its recruiting system, it appears on the website automatically, and nobody retypes it. CVs are reformatted into the firm&#x27;s own template in one step, and the team can ask its AI assistant questions about its own candidates.</p>
     <p class="pnow">The website is live. Candidate scoring is in progress. <a class="tl" href="/work/open-roles-entered-once/">Read the case</a></p></div>
@@ -150,7 +176,7 @@ html.js .rv{opacity:0;transition:opacity 1.2s var(--ease)}html.js .rv.in{opacity
   <div class="pimg"><img src="/media/work-zonedinout.jpg" alt="ZonedInOut: a daily risk score for stocks, funds and crypto." width="1200" height="750" loading="lazy" decoding="async"></div>
   <div class="pmeta"><p class="plab"><span>Fig. 04</span>Market analytics</p><h3>ZonedInOut: a daily risk score for stocks, funds and crypto.</h3><p class="pdid">Every trading day it scores how far a price has drifted from its average and gives an entry zone and a stop level. Past calls are published and graded. It&#x27;s a scoring tool, not financial advice.</p>
     <p class="pnow">In use. <a class="tl" href="/work/zonedinout-market-analytics/">Read the case</a></p></div>
-</article>
+</article></div>
   <div class="also"><p class="sn small">Also</p><ul><li class="rv"><a href="/work/a-house-that-looks-like-itself-online/"><small>Guesthouse, La Marsa</small><b>A brand drawn from the house itself.</b><span>Brand and print delivered. Website in progress.</span></a></li><li class="rv"><a href="/work/a-law-practice-reachable-from-anywhere/"><small>Lawyer, Tunis</small><b>A law practice clients can reach from anywhere.</b><span>Built. The lawyer is reviewing the content before launch.</span></a></li><li class="rv"><a href="/work/an-ai-assistant-that-works-his-way/"><small>Video journalist</small><b>An AI assistant set up around his week.</b><span>Delivered in 2026.</span></a></li></ul></div>
 </section>
 <section id="craft"><header class="sh rv"><p class="sn"><span>03</span>Design and video</p><h2>Brand, illustration, motion and editing.</h2></header><div class="films"><figure class="film f1 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/whatido.jpg" width="540" height="676"><source src="/media/whatido.webm" type="video/webm"><source src="/media/whatido-s.mp4" type="video/mp4"></video></div><figcaption><span>Fig. 07</span><b>Typography in motion.</b> Title film for the studio. <button class="fplay" type="button">Play</button></figcaption></figure><figure class="film f2 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/leak.jpg" width="540" height="676"><source src="/media/leak.webm" type="video/webm"><source src="/media/leak-s.mp4" type="video/mp4"></video></div><figcaption><span>Fig. 08</span><b>Motion graphic.</b> Where money slips away in a week. Sample data. <button class="fplay" type="button">Play</button></figcaption></figure><figure class="film f3 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/shortlist.jpg" width="540" height="676"><source src="/media/shortlist.webm" type="video/webm"><source src="/media/shortlist-s.mp4" type="video/mp4"></video></div><figcaption><span>Fig. 09</span><b>Product film.</b> Interview notes turned into a shortlist. Sample data. <button class="fplay" type="button">Play</button></figcaption></figure></div></section>
@@ -175,5 +201,19 @@ function play(f){var v=f.querySelector('video');try{v.currentTime=0}catch(x){}va
 fs.forEach(function(f){var v=f.querySelector('video');f.querySelector('.fplay').addEventListener('click',function(){play(f)});
   v.addEventListener('click',function(){if(v.paused)play(f);else{v.pause();f.classList.remove('playing')}});v.addEventListener('ended',function(){f.classList.remove('playing')});});
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var fo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>.6){fo.unobserve(en.target);play(en.target)}})},{threshold:[.6]});fs.forEach(function(f){fo.observe(f)});}
-})();</script>
+})();
+(function(){var st=document.querySelector('.story');if(!st)return;
+  var imgs=[].slice.call(st.querySelectorAll('.st-i')),txt=[].slice.call(st.querySelectorAll('.st-t')),cnt=st.querySelector('.st-count b'),N=imgs.length,on=-1,ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+  function f(){var r=st.getBoundingClientRect(),vh=innerHeight;
+    if(getComputedStyle(st).display==='none'||r.bottom<-vh||r.top>vh*2){requestAnimationFrame(f);return;}
+    var p=Math.min(1,Math.max(0,-r.top/(r.height-vh))),seg=p*N,i=Math.min(N-1,Math.floor(seg)),l=seg-i;
+    imgs.forEach(function(im,k){var g=im.firstChild,c;
+      if(k<=i)c=0;else if(k===i+1)c=1-ease(Math.min(1,Math.max(0,(l-.55)/.45)));else c=1;
+      if(k===0)c=0;im.style.transform='translate3d(0,'+(c*100).toFixed(2)+'%,0)';
+      var z=k===i?l:(k<i?1:0);g.style.transform='scale('+(1.1-z*.04).toFixed(4)+') translate3d(0,'+(-z*4).toFixed(2)+'%,0)';});
+    var a=l>.78&&i<N-1?i+1:i;
+    if(a!==on){on=a;txt.forEach(function(t,k){t.classList.toggle('on',k===a)});cnt.textContent=('0'+(a+1)).slice(-2);}
+    requestAnimationFrame(f);}
+  requestAnimationFrame(f);})();
+</script>
 </body></html>

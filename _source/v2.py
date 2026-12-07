@@ -46,9 +46,21 @@ for n, k in enumerate([0, 2, 5, 6]):
 </article>''' % (kind, f, e(c["who"]), iw, ih, n + 1, e(c["kind"]), e(c["who"]), e(c["did"]), e(c["now"]), w["slug"])
 also = "".join('<li class="rv"><a href="/work/%s/"><small>%s</small><b>%s</b><span>%s</span></a></li>'
                % (WORKPAGES[k]["slug"], e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["now"])) for k in (1, 3, 4))
-work = '''<section id="work">%s%s
+# the scroll story: the picture stays on screen, each project slides up over the last, the text changes beside it
+ORDER = [0, 2, 5, 6]
+st_text = "".join('<div class="st-t%s" data-k="%d"><p class="plab"><span>Fig. %02d</span>%s</p><h3>%s</h3><p class="pdid">%s</p>'
+                  '<p class="pnow">%s <a class="tl" href="/work/%s/">Read the case</a></p></div>'
+                  % (" on" if n == 0 else "", n, n + 1, e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["did"]), e(WORK[k]["now"]), WORKPAGES[k]["slug"])
+                  for n, k in enumerate(ORDER))
+st_img = "".join('<figure class="st-i %s" data-k="%d"><img src="/media/%s" alt="" width="%d" height="%d" decoding="async"></figure>'
+                 % (PICS[k][1], n, PICS[k][0], PICS[k][2], PICS[k][3]) for n, k in enumerate(ORDER))
+story = '''<div class="story" style="--n:%d"><div class="stage">
+  <div class="st-text">%s<p class="st-count"><b>01</b> / %02d</p></div>
+  <div class="st-view">%s</div>
+</div></div>''' % (len(ORDER), st_text, len(ORDER), st_img)
+work = '''<section id="work">%s%s<div class="pjs">%s</div>
   <div class="also"><p class="sn small">Also</p><ul>%s</ul></div>
-</section>''' % (head("02", "Work", "Recent projects."), pj, also)
+</section>''' % (head("02", "Work", "Recent projects."), story, pj, also)
 
 # 03 design and video
 FILMS = [("whatido", "Typography in motion", "Title film for the studio."),
@@ -189,6 +201,29 @@ figcaption span{display:inline-block;margin-right:12px;font-size:10.5px;font-wei
 .cgrid small{font-size:13px;color:rgba(236,234,227,.6)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:22px var(--g);background:var(--ink);color:rgba(236,234,227,.6);font-size:12px;border-top:1px solid rgba(236,234,227,.18)}
 footer a{color:inherit}
+
+/* scroll story (wide screens only) */
+.story{display:none}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+  html.js .story{display:block;height:calc(var(--n) * 115vh);margin-top:-40px}
+  html.js .pjs{display:none}
+  .stage{position:sticky;top:57px;height:calc(100vh - 57px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:center}
+  .st-text{grid-column:1 / span 4;position:relative;align-self:stretch}
+  .st-t{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);opacity:0;transition:opacity .7s var(--ease),transform .9s var(--ease);pointer-events:none}
+  .st-t.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+  .st-t h3{margin-top:18px;font-size:clamp(2rem,3.4vw,3.6rem);line-height:.98;letter-spacing:-.04em}
+  .st-t .pdid{margin-top:22px;font-size:15.5px;max-width:42ch}
+  .st-t .pnow{margin-top:16px;font-size:13px;color:var(--soft)}
+  .st-t .pnow .tl{color:var(--ink);margin-left:8px}
+  .st-count{position:absolute;left:0;bottom:clamp(24px,5vh,48px);font-size:11px;font-weight:500;letter-spacing:.16em;color:var(--soft)}
+  .st-count b{color:var(--ink);font-weight:500}
+  .st-view{grid-column:5 / span 8;position:relative;height:min(74vh,640px);overflow:hidden;background:var(--paper-2);border:1px solid var(--rule)}
+  .st-i{position:absolute;inset:0;margin:0;overflow:hidden;background:var(--paper-2);transform:translate3d(0,100%,0);will-change:transform;box-shadow:0 -1px 0 var(--rule)}
+  .st-i[data-k="0"]{transform:none}
+  .st-i img{width:100%;height:100%;object-fit:cover;object-position:0 0;transform-origin:0 0;will-change:transform}
+  .st-i.phone img{width:auto;height:118%;margin:6% auto 0;object-fit:contain;border:1px solid var(--rule)}
+}
+
 /* motion: one slow fade, once */
 html.js .rv{opacity:0;transition:opacity 1.2s var(--ease)}html.js .rv.in{opacity:1}
 @media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transition:none}}
@@ -214,7 +249,21 @@ function play(f){var v=f.querySelector('video');try{v.currentTime=0}catch(x){}va
 fs.forEach(function(f){var v=f.querySelector('video');f.querySelector('.fplay').addEventListener('click',function(){play(f)});
   v.addEventListener('click',function(){if(v.paused)play(f);else{v.pause();f.classList.remove('playing')}});v.addEventListener('ended',function(){f.classList.remove('playing')});});
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var fo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>.6){fo.unobserve(en.target);play(en.target)}})},{threshold:[.6]});fs.forEach(function(f){fo.observe(f)});}
-})();</script>'''
+})();
+(function(){var st=document.querySelector('.story');if(!st)return;
+  var imgs=[].slice.call(st.querySelectorAll('.st-i')),txt=[].slice.call(st.querySelectorAll('.st-t')),cnt=st.querySelector('.st-count b'),N=imgs.length,on=-1,ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+  function f(){var r=st.getBoundingClientRect(),vh=innerHeight;
+    if(getComputedStyle(st).display==='none'||r.bottom<-vh||r.top>vh*2){requestAnimationFrame(f);return;}
+    var p=Math.min(1,Math.max(0,-r.top/(r.height-vh))),seg=p*N,i=Math.min(N-1,Math.floor(seg)),l=seg-i;
+    imgs.forEach(function(im,k){var g=im.firstChild,c;
+      if(k<=i)c=0;else if(k===i+1)c=1-ease(Math.min(1,Math.max(0,(l-.55)/.45)));else c=1;
+      if(k===0)c=0;im.style.transform='translate3d(0,'+(c*100).toFixed(2)+'%,0)';
+      var z=k===i?l:(k<i?1:0);g.style.transform='scale('+(1.1-z*.04).toFixed(4)+') translate3d(0,'+(-z*4).toFixed(2)+'%,0)';});
+    var a=l>.78&&i<N-1?i+1:i;
+    if(a!==on){on=a;txt.forEach(function(t,k){t.classList.toggle('on',k===a)});cnt.textContent=('0'+(a+1)).slice(-2);}
+    requestAnimationFrame(f);}
+  requestAnimationFrame(f);})();
+</script>'''
 
 doc = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loose Ends | Version 2</title><meta name="robots" content="noindex,nofollow">
