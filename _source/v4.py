@@ -302,18 +302,15 @@ function tick(){var vh=innerHeight;
   requestAnimationFrame(tick);}
 requestAnimationFrame(tick);})();</script>'''
 
-ROPE = "<script>" + open("rope_engine.js").read() + open("rope_v4.js").read() + "</script>"
 doc = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loose Ends | Version 4</title><meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>%s</style></head><body>
 <div class="top"><b>Loose Ends</b><nav><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#prices">Prices</a></nav><a class="fr" href="/#contact">Free review</a></div>
-<canvas id="rope" aria-hidden="true"></canvas>
 <main>%s%s%s%s%s%s%s%s</main>
 <footer><span>Loose Ends. Websites, automation and AI.</span><a href="/">Current version of the site</a></footer>
 %s
-%s
-</body></html>''' % (CSS, hero, c1, c2, c3, c4, c5, c6, faq, JS, ROPE)
+</body></html>''' % (CSS, hero, c1, c2, c3, c4, c5, c6, faq, JS)
 
 os.makedirs("../v4", exist_ok=True)
 open("../v4/index.html", "w").write(doc)
