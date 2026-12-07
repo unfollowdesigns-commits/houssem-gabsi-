@@ -1983,36 +1983,6 @@ html.js .case.in .cviz.shot .dev{opacity:1}
 .btn,.btn.big,.btn.big2,.btn.inv{color:var(--on-acc)}
 .btn:hover{opacity:.86}
 
-/* ══ try it: one automation, run in front of the visitor ══ */
-#try{padding-top:clamp(64px,10vh,120px)}
-.trygrid{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:var(--h2gap,48px);align-items:start}
-.trytabs{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
-.tt{display:flex;gap:18px;align-items:baseline;padding:20px 0;border:0;border-bottom:1px solid var(--sand);background:none;text-align:left;cursor:pointer;
-  font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.02em;color:rgba(27,32,28,.38);transition:color .4s var(--ease)}
-.tt span{font-family:Archivo,sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;color:inherit}
-.tt:hover,.tt.on{color:var(--ink)}
-.trybox{border:1px solid var(--ink);background:#F4F2EC;padding:clamp(20px,3vw,40px);min-height:540px}
-.tb-head{display:flex;justify-content:space-between;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:14px;border-bottom:1px solid var(--sand)}
-.tb-msg{padding:22px 0}
-.tb-from{display:block;font-size:13px;color:var(--ink-soft)}
-.tb-text{margin-top:8px;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(1.3rem,2.1vw,1.85rem);line-height:1.22;letter-spacing:-.015em;max-width:30ch}
-.tb-steps,.tb-done{list-style:none;margin:0;padding:0}
-.tb-steps li,.tb-done li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--sand);font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.tb-steps li.in,.tb-done li.in{opacity:1;transform:none}
-.tb-steps li::before{content:attr(data-n);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--ink-soft);min-width:2.4em}
-.tb-done li::before{content:"Done";font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;min-width:4.4em}
-.tb-draft{margin-top:22px;padding:20px;background:var(--wall);border:1px solid var(--sand);opacity:0;transform:translateY(8px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
-.tb-draft.in{opacity:1;transform:none;pointer-events:auto}
-.tb-draft small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-.tb-draft p{margin-top:10px;font-size:16.5px;line-height:1.55;max-width:56ch}
-.tb-act{display:flex;gap:18px;align-items:center;margin-top:18px}
-.tb-no{border:0;background:none;padding:0;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
-.tb-draft.sent .tb-act{display:none}
-.tb-done{margin-top:18px}
-@media(max-width:860px){.trygrid{grid-template-columns:1fr}.trytabs{flex-direction:row;overflow-x:auto;gap:18px;scrollbar-width:none}
-  .tt{flex:none;font-size:1.15rem;padding:14px 0;border-bottom:2px solid transparent}.tt.on{border-bottom-color:var(--ink)}.trybox{min-height:620px}}
-@media (prefers-reduced-motion:reduce){.tb-steps li,.tb-done li,.tb-draft{transition:none}}
-
 /* ══ services: each card carries a real piece ══ */
 .c-img{position:absolute;left:clamp(18px,2vw,28px);right:clamp(18px,2vw,28px);top:clamp(96px,11vw,150px);bottom:clamp(18px,2vw,28px);margin:0;transition:opacity .35s var(--ease)}
 .c-img img{display:block;width:100%;height:calc(100% - 26px);object-fit:cover;object-position:50% 20%;border:1px solid rgba(233,231,222,.18)}
@@ -2090,22 +2060,6 @@ addEventListener('scroll',function(){if(cur&&!fine)return;if(cur&&fine&&scrollY>
 </div>
 </div>
 </div>
-
-<section id="try"><div class="wrap">
-  <p class="lab">Try it</p>
-  <h2>See an automation work.</h2>
-  <p class="intro-l">Pick a message and watch what happens. Nothing is sent until you approve it.</p>
-  <div class="trygrid">
-    <div class="trytabs" role="group" aria-label="Choose a message"><button type="button" class="tt on" data-i="0" aria-pressed="true"><span>01</span>An enquiry</button><button type="button" class="tt" data-i="1" aria-pressed="false"><span>02</span>A late invoice</button><button type="button" class="tt" data-i="2" aria-pressed="false"><span>03</span>A new booking</button></div>
-    <div class="trybox" aria-live="polite">
-      <div class="tb-head"><span>Incoming</span><span>Sample data</span></div>
-      <div class="tb-msg"><small class="tb-from"></small><p class="tb-text"></p></div>
-      <ol class="tb-steps"></ol>
-      <div class="tb-draft"><small>Draft, waiting for your OK</small><p></p><div class="tb-act"><button type="button" class="btn tb-ok">Approve and send</button><button type="button" class="tb-no">Change it</button></div></div>
-      <ol class="tb-done"></ol>
-    </div>
-  </div>
-</div></section>
 
 <section class="stmt" id="statement"><div class="wrap"><p class="stp"><span style="--i:0">Most</span> <span style="--i:1">weeks</span> <span style="--i:2">are</span> <span style="--i:3">split</span> <span style="--i:4">between</span> <span style="--i:5">two</span> <span style="--i:6">kinds</span> <span style="--i:7">of</span> <span style="--i:8">work.</span> <span style="--i:9">The</span> <span style="--i:10">work</span> <span style="--i:11">only</span> <span style="--i:12">you</span> <span style="--i:13">can</span> <span style="--i:14">do,</span> <span style="--i:15">and</span> <span style="--i:16">the</span> <span style="--i:17">work</span> <span style="--i:18">that</span> <span style="--i:19">just</span> <span style="--i:20">has</span> <span style="--i:21">to</span> <span style="--i:22">get</span> <span style="--i:23">done:</span> <span style="--i:24">replying,</span> <span style="--i:25">confirming,</span> <span style="--i:26">chasing,</span> <span style="--i:27">copying</span> <span style="--i:28">things</span> <span style="--i:29">from</span> <span style="--i:30">one</span> <span style="--i:31">place</span> <span style="--i:32">to</span> <span style="--i:33">another.</span> <span style="--i:34">I</span> <span style="--i:35">build</span> <span style="--i:36">the</span> <span style="--i:37">systems</span> <span style="--i:38">that</span> <span style="--i:39">take</span> <span style="--i:40">care</span> <span style="--i:41">of</span> <span style="--i:42">the</span> <span style="--i:43">second</span> <span style="--i:44">kind,</span> <span style="--i:45">so</span> <span style="--i:46">you</span> <span style="--i:47">get</span> <span style="--i:48">more</span> <span style="--i:49">time</span> <span style="--i:50">for</span> <span style="--i:51">the</span> <span style="--i:52">first.</span></p><p class="stl"><a class="pill" href="#process">How working together works</a></p></div></section>
 
@@ -2602,28 +2556,6 @@ addEventListener('scroll',function(){if(cur&&!fine)return;if(cur&&fine&&scrollY>
         m.textContent=r.ok?'Thank you. I will reply personally.':'Something went wrong. Please try again.';if(r.ok)f.reset();}).catch(function(){m.textContent='Something went wrong. Please try again.';});}
     else if(TO.indexOf('@')>0){location.href='mailto:'+TO+'?subject='+encodeURIComponent('Free review request')+'&body='+encodeURIComponent(body);m.textContent='Your email app opens with the message ready to send.';}
     else{m.textContent='The enquiry address is being set up. Please check back shortly.';}});
-})();</script>
-<script>(function(){
-  var D=[{"k": "An enquiry", "from": "Sara M., by email", "msg": "Hello, do you have a room for two from 14 to 16 March? Is breakfast included?", "steps": ["Message read", "Calendar checked: a double room is free from 14 to 16 March", "Reply drafted in your tone"], "draft": "Hello Sara, yes, a double room is free from 14 to 16 March, and breakfast is included. Shall I hold it for you until tomorrow evening?", "done": ["Reply sent", "Room held in your calendar until tomorrow, 20:00"]}, {"k": "A late invoice", "from": "Accounting tool", "msg": "Invoice 0412 is 14 days overdue. The first reminder had no answer.", "steps": ["Unpaid invoice found", "History checked: one reminder sent, no reply", "Second reminder drafted, polite and short"], "draft": "Hello, a quick reminder that invoice 0412 is now two weeks overdue. You can pay it in one click with the link below. Thank you.", "done": ["Reminder sent with the payment link", "Next check set for Friday"]}, {"k": "A new booking", "from": "Booking page", "msg": "New booking: Tuesday at 18:30, one place in the evening class.", "steps": ["Booking received", "Place confirmed in the schedule", "Confirmation drafted"], "draft": "Your place is booked for Tuesday at 18:30. You will get a reminder the day before. See you there.", "done": ["Confirmation sent", "Reminder set for Monday at 18:30"]}], box=document.querySelector('.trybox'); if(!box)return;
-  var tabs=[].slice.call(document.querySelectorAll('.tt')), T=[], cur=0, started=false;
-  function q(c){return box.querySelector(c)}
-  function clear(){T.forEach(clearTimeout);T=[];}
-  function later(f,ms){T.push(setTimeout(f,ms));}
-  function li(txt,n){var l=document.createElement('li');l.textContent=txt;if(n)l.setAttribute('data-n',n);return l;}
-  function run(i){clear();cur=i;var d=D[i];
-    tabs.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-pressed',k===i?'true':'false');});
-    q('.tb-from').textContent=d.from;q('.tb-text').textContent=d.msg;
-    var st=q('.tb-steps'),dn=q('.tb-done'),dr=q('.tb-draft');st.innerHTML='';dn.innerHTML='';dr.classList.remove('in','sent');dr.querySelector('small').textContent='Draft, waiting for your OK';
-    q('.tb-draft p').textContent=d.draft;
-    d.steps.forEach(function(x,k){var l=li(x,'0'+(k+1));st.appendChild(l);later(function(){l.classList.add('in')},700+k*900);});
-    later(function(){dr.classList.add('in');},700+d.steps.length*900+200);}
-  tabs.forEach(function(t,k){t.addEventListener('click',function(){run(k)});});
-  q('.tb-ok').addEventListener('click',function(){var d=D[cur],dr=q('.tb-draft'),dn=q('.tb-done');dr.classList.add('sent');dr.querySelector('small').textContent='Approved by you';dn.innerHTML='';
-    d.done.forEach(function(x,k){var l=li(x);dn.appendChild(l);later(function(){l.classList.add('in')},150+k*500);});});
-  q('.tb-no').addEventListener('click',function(){var p=q('.tb-draft p');p.setAttribute('contenteditable','true');p.focus();});
-  q('.tb-from').textContent=D[0].from;q('.tb-text').textContent=D[0].msg;
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;io.disconnect();run(0);}},{threshold:.35});io.observe(box);}
-  else run(0);
 })();</script>
 <script>(function(){
   var fs=[].slice.call(document.querySelectorAll('.film'));
