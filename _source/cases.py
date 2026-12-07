@@ -5,12 +5,11 @@
 # ── hero ──
 HEAD_TEXT = "Let your tools do the busywork."
 
-INTRO = "I'm Houssem. Through my studio, Loose Ends, I build websites and set up the automations and AI tools that answer emails, confirm bookings and chase invoices for you. Nothing goes out without your OK. I take on a few clients at a time and stay with you after launch."
+INTRO = "I'm Houssem. Through my studio, Loose Ends, I build websites and set up the automations and AI tools that answer emails, confirm bookings and chase invoices for you. I take on a few clients at a time and stay with you after launch."
 
 HERO_EYEBROW = 'Websites, automation and AI, by Loose Ends'
 
-HERO_PROOF = 'Recent projects: a website for an executive search firm in Washington D.C., a website in three languages for a lawyer in Tunis, the brand of a guesthouse in La Marsa, a booking app for a yoga studio and an AI setup for a video journalist.'
-
+HERO_PROOF = ["Fixed price, agreed in writing", "You own everything I build", "Nothing goes out without your OK"]
 HERO_BTN = "Request a free review"
 HERO_LINK = "See the work"
 # tool names shown under the hero buttons

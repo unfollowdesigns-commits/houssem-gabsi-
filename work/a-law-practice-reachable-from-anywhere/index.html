@@ -1502,6 +1502,13 @@ html.js .stp span{color:var(--ink)!important;animation:none!important;transition
 html.js .rv,html.js .team li.rv{transform:translateY(12px);transition:opacity .5s var(--ease),transform .6s var(--ease)!important;transition-delay:calc(var(--i,0) * 40ms)!important}
 html.js .rv.in,html.js .team li.rv.in{transform:none}
 .hf-i{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+/* hero reassurance: three promises and a link to the work */
+.hproof{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin:clamp(26px,3.2vw,38px) 0 0;padding:18px 0 0;border-top:1px solid rgba(233,231,222,.14);max-width:none}
+.hproof li{display:flex;align-items:center;gap:9px;font-size:14px;color:rgba(233,231,222,.85)}
+.hproof li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:rgba(111,191,139,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='%238FD3A6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.hwork{display:inline-block;margin-top:16px;font-size:14px;color:var(--wall);text-decoration:none;border-bottom:1px solid rgba(233,231,222,.35);padding-bottom:2px}
+.hwork:hover{border-color:var(--wall)}
+@media(max-width:860px) and (max-height:760px){.hproof,.hwork{display:none}}
 
 .lphero{padding:clamp(48px,9vh,110px) 0 clamp(28px,5vh,56px)}
 .crumb{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:clamp(20px,3.4vh,36px)}

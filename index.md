@@ -1,6 +1,6 @@
 # Let your tools do the busywork.
 
-I'm Houssem. Through my studio, Loose Ends, I build websites and set up the automations and AI tools that answer emails, confirm bookings and chase invoices for you. Nothing goes out without your OK. I take on a few clients at a time and stay with you after launch.
+I'm Houssem. Through my studio, Loose Ends, I build websites and set up the automations and AI tools that answer emails, confirm bookings and chase invoices for you. I take on a few clients at a time and stay with you after launch.
 
 Most weeks are split between two kinds of work. The work only you can do, and the work that just has to get done: replying, confirming, chasing, copying things from one place to another. I build the systems that take care of the second kind, so you get more time for the first.
 

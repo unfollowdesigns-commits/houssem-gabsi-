@@ -1665,6 +1665,13 @@ html.js .stp span{color:var(--ink)!important;animation:none!important;transition
 html.js .rv,html.js .team li.rv{transform:translateY(12px);transition:opacity .5s var(--ease),transform .6s var(--ease)!important;transition-delay:calc(var(--i,0) * 40ms)!important}
 html.js .rv.in,html.js .team li.rv.in{transform:none}
 .hf-i{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+/* hero reassurance: three promises and a link to the work */
+.hproof{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin:clamp(26px,3.2vw,38px) 0 0;padding:18px 0 0;border-top:1px solid rgba(233,231,222,.14);max-width:none}
+.hproof li{display:flex;align-items:center;gap:9px;font-size:14px;color:rgba(233,231,222,.85)}
+.hproof li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:rgba(111,191,139,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='%238FD3A6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.hwork{display:inline-block;margin-top:16px;font-size:14px;color:var(--wall);text-decoration:none;border-bottom:1px solid rgba(233,231,222,.35);padding-bottom:2px}
+.hwork:hover{border-color:var(--wall)}
+@media(max-width:860px) and (max-height:760px){.hproof,.hwork{display:none}}
 </style></head><body>
 NAVBARHERE
 
@@ -1688,7 +1695,7 @@ NAVBARHERE
     <h1>HEADLINE</h1>
     <p class="sub">INTROHERE</p>
     <div class="hbtns"><a class="btn" href="MAILTOHERE">HEROBTN</a><a class="tl" href="#pricing">See pricing</a></div>
-    <p class="hproof">HEROPROOF <a href="#work">See the work</a></p>
+    <ul class="hproof">HEROPROOF</ul><a class="hwork" href="#work">See recent projects <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="hfeed" id="hfeed" aria-hidden="true">
       <div class="htoast" id="htoast"><span class="ht-k">Needs approval</span><b id="htt">Reply to a new enquiry</b><span class="ht-b" id="htb">Approve</span></div>
@@ -2328,7 +2335,7 @@ faq = "\n".join(
 
 _hw = HEAD.split()
 HEAD_HTML = " ".join('<span%s style="--w:%d">%s</span>' % (' class="hl"' if i >= len(_hw)-HEAD_ACCENT else "", i, e(w)) for i,w in enumerate(_hw))
-HTML = (HTML.replace("HEADLINE", HEAD_HTML).replace("INTROHERE", e(INTRO)).replace("HEROEYEBROW", e(HERO_EYEBROW)).replace("HEROPROOF", e(HERO_PROOF)).replace("FOOTLINKS", "".join('<a href="/%s/">%s</a>' % (pg["slug"], e(pg["nav"])) for pg in PAGES)).replace("WEEKHERE", WEEK)
+HTML = (HTML.replace("HEADLINE", HEAD_HTML).replace("INTROHERE", e(INTRO)).replace("HEROEYEBROW", e(HERO_EYEBROW)).replace("HEROPROOF", "".join("<li>%s</li>" % e(x) for x in HERO_PROOF)).replace("FOOTLINKS", "".join('<a href="/%s/">%s</a>' % (pg["slug"], e(pg["nav"])) for pg in PAGES)).replace("WEEKHERE", WEEK)
             .replace("COUNTERTXT", e(COUNTER_TEXT)).replace("HEROBTN", e(HERO_BTN)).replace("HEROLINK", e(HERO_LINK)).replace("HEROTOOLS", '<span class="htrack">%s</span>' % ("".join("<i>%s</i>" % e(t) for t in HERO_TOOLS) * 2)).replace("PRILABEL", e(PRICING_LABEL)).replace("PRIHEAD", e(PRICING_HEAD)).replace("PRIINTRO", e(PRICING_INTRO)).replace("PRICESHERE", "".join('<div class="price%s"><h3>%s</h3><p class="pr">%s<b>%s</b>%s</p><p>%s</p></div>' % (" free" if v == "Free" else "", e(n), ('<small>%s</small>' % e(u)) if u == "from" else "", e(v), ('<small>%s</small>' % e(u)) if u and u != "from" else "", e(d)) for n, v, u, d in PRICING)).replace("P2HEAD", e(PANEL2_HEAD)).replace("P2TEXT", e(PANEL2_TEXT))
             .replace("WEEKNOTE", e(WEEK_NOTE)).replace("STMTLINK", e(STATEMENT_LINK)).replace("WORKLABEL", e(WORK_LABEL)).replace("WORKHEAD", e(WORK_HEAD))
             .replace("SERVLABEL", e(SERVICES_LABEL)).replace("SERVHEAD", e(SERVICES_HEAD)).replace("SYSLABEL", e(SYSTEMS_LABEL)).replace("SYSHEAD", e(SYSTEMS_HEAD))
