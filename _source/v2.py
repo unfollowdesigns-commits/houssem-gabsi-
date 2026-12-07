@@ -66,7 +66,7 @@ story = '''<div class="story" style="--n:%d"><div class="stage">
 # work as a typographic index: no screenshots, the words carry it
 idx = "".join('<li class="rv"><a href="/work/%s/"><span class="wn">%02d</span><small>%s</small><b>%s</b><p>%s<em>%s</em></p></a></li>'
               % (WORKPAGES[k]["slug"], n + 1, e(WORK[k]["kind"]), e(WORK[k]["who"]), e(WORK[k]["did"]), e(WORK[k]["now"]))
-              for n, k in enumerate([6, 5, 2, 0, 1, 3, 4]))
+              for n, k in enumerate([6, 5, 7, 2, 0, 1, 3, 4]))
 work = '<section id="work">%s<ol class="widx">%s</ol></section>' % (head("02", "Work", "Recent projects."), idx)
 
 # 03 design and video
