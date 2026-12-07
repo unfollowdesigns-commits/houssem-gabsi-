@@ -27,7 +27,6 @@ h1 = " ".join('<span class="hw">%s</span>' % e(w) for w in hw[:-1]) + ' <span cl
 hero = '''<section class="ch c0" style="--len:330"><div class="sc">
   <p class="run"><span>Loose Ends</span><span>Ch. 00</span><span>Websites, automation and AI</span></p>
   <h1 class="hl" data-r="0,.42">%s</h1>
-  <svg class="thread0" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" data-r=".38,.95" d="M50 0 C 50 180, 20 260, 46 420 S 80 700, 50 1000"/></svg>
   <div class="hbody">
     <p class="intro">%s</p>
     <ul class="proof">%s</ul>
@@ -78,7 +77,6 @@ knots = "".join('<li style="--k:%d" data-r="%.3f,%.3f"><i></i><span>%02d</span><
 c4 = '''<section class="ch c4" id="process" style="--len:380"><div class="sc">
   <p class="run"><span>Ch. 04</span><span>How working together works</span></p>
   <p class="pin">%s</p>
-  <svg class="line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" data-r=".04,.92" d="M0 20 C 120 4, 220 36, 330 20 S 560 6, 660 20 S 880 34, 1000 20"/></svg>
   <ol class="knots">%s</ol>
 </div></section>''' % (e(PROCESS_INTRO), knots)
 
@@ -98,7 +96,6 @@ c5 = '''<section class="ch c5" id="prices" style="--len:340"><div class="sc">
 # 06 the end: the thread ties itself into a knot
 c6 = '''<section class="ch c6" id="contact" style="--len:260"><div class="sc">
   <p class="run"><span>Ch. 06</span><span>Contact</span></p>
-  <svg class="knot" viewBox="0 0 400 300" aria-hidden="true"><path pathLength="1" data-r="0,.6" d="M-40 230 C 60 230, 120 220, 170 170 C 230 110, 300 80, 300 140 C 300 200, 200 210, 170 150 C 140 90, 200 40, 250 80 C 300 120, 330 230, 440 230"/></svg>
   <h2 class="end" data-r=".35,.7">%s</h2>
   <div class="cta" data-r=".6,.85"><p>%s</p><a class="btn" href="/#contact">Request a free review</a><small>%s</small></div>
 </div></section>''' % (words(CLOSE_HEAD, .35, .65), e(CLOSE_TEXT), e(CLOSE_NOTE))
@@ -118,6 +115,8 @@ p,ul,ol{margin:0;padding:0;list-style:none}
 .top a{text-decoration:none;font-weight:500}.top nav{display:flex;gap:24px}
 .run{position:absolute;left:var(--g);right:var(--g);top:64px;display:flex;gap:28px;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;z-index:3}
 .run .cnt{margin-left:auto}
+#rope{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.sc > *{z-index:2}.sc > .wipe,.sc > .ink{z-index:0}
 /* the engine */
 .ch{position:relative;height:calc(var(--len) * 1vh)}
 .sc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -132,8 +131,6 @@ p,ul,ol{margin:0;padding:0;list-style:none}
 @keyframes rise{from{opacity:0;transform:translate3d(0,.35em,0)}to{opacity:1;transform:none}}
 .c0 .hw{display:inline-block}
 .c0 .dot{font-style:normal;display:inline-block}
-.thread0{position:absolute;left:0;top:0;width:10vw;height:110vh;overflow:visible;transform:translate3d(var(--tx,60vw),var(--ty,50vh),0)}
-.thread0 path,.line path,.knot path{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--q))}
 .hbody{position:absolute;right:var(--g);bottom:9vh;width:min(520px,42vw)}
 .intro{font-size:clamp(17px,1.5vw,21px);line-height:1.45}
 .proof{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px}
@@ -201,8 +198,6 @@ p,ul,ol{margin:0;padding:0;list-style:none}
 .pnote{position:absolute;left:var(--g);bottom:5vh;font-size:13px;color:rgba(236,234,227,.66);opacity:var(--q)}
 
 /* 06: the knot */
-.knot{position:absolute;left:0;right:0;top:9vh;margin:auto;width:min(520px,80vw);height:auto;overflow:visible}
-.knot path{stroke-width:2.4}
 .end{position:absolute;left:var(--g);right:var(--g);top:54vh;text-align:center;font-size:clamp(2.6rem,7vw,8rem);line-height:.92;letter-spacing:-.05em}
 .cta{position:absolute;left:0;right:0;bottom:7vh;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;opacity:var(--q)}
 .cta p{max-width:46ch;font-size:16px}.cta small{font-size:12px;color:var(--soft)}
@@ -218,45 +213,41 @@ footer{display:flex;justify-content:space-between;padding:28px var(--g);border-t
 /* phones */
 @media(max-width:820px){
   .top nav{display:none}
-  .c0 .hl{top:16vh;font-size:17vw}.run span:nth-child(3){display:none}.giant{font-size:21vw}.thread0{left:70%;width:20vw}.hbody{width:auto;right:var(--g)}
+  .c0 .hl{top:16vh;font-size:17vw}.run span:nth-child(3){display:none}.giant{font-size:21vw}.hbody{width:auto;right:var(--g)}
   .c1 .big{top:13vh}.tangle{left:var(--g);right:var(--g);top:auto;bottom:12vh;width:auto}.tangle li{white-space:normal;font-size:18px;padding:9px 0}.c1note{display:none}
   .giant{top:20vh}.pbody{left:var(--g);right:var(--g);width:auto;bottom:8vh}.pbody ul{display:none}
-  .knots{grid-template-columns:1fr;top:30vh;gap:14px}.knots li{padding:0 0 0 30px}.knots i{top:4px}.knots p{display:none}.line{display:none}
+  .knots{grid-template-columns:1fr;top:30vh;gap:14px}.knots li{padding:0 0 0 30px}.knots i{top:4px}.knots p{display:none}
   .pr li{grid-template-columns:1fr auto}.pr span{display:none}
 }
-/* no motion asked: plain stacked page */
-@media(prefers-reduced-motion:reduce){
-  .ch{height:auto}.sc{position:relative;height:auto;min-height:100vh;padding:120px 0 60px}
-  [data-r],.ch{--q:1!important;--p:1!important}.track{position:relative;flex-direction:column;width:auto;transform:none}.pan{height:100vh}
-  .fl{position:relative;left:auto;top:auto;transform:none;opacity:1;margin:60px auto;pointer-events:auto}.tunnel{position:relative}
-}
+@media(prefers-reduced-motion:reduce){.c0 .hw{animation:none}}
 '''
 
 JS = r'''<script>(function(){
 var chs=[].slice.call(document.querySelectorAll('.ch')),rs=[].slice.call(document.querySelectorAll('[data-r]')).map(function(el){var r=el.getAttribute('data-r').split(',');return{el:el,a:+r[0],b:+r[1],ch:el.closest('.ch'),v:-1}});
-var dot=document.querySelector('.c0 .dot'),th=document.querySelector('.thread0'),c0=document.querySelector('.c0 .sc'),fl=[].slice.call(document.querySelectorAll('.fl')),cnt=document.querySelector('.c3 .cnt b'),lastF=-1;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var fl=[].slice.call(document.querySelectorAll('.fl')),cnt=document.querySelector('.c3 .cnt b'),lastF=-1;
 function tick(){var vh=innerHeight;
   chs.forEach(function(c){var r=c.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));c._p=p;
     if(r.bottom<-vh||r.top>vh*2)return;
     if(Math.abs((c._v||-1)-p)>.0005){c.style.setProperty('--p',p.toFixed(4));c._v=p;}});
   rs.forEach(function(o){var p=o.ch?o.ch._p:0,q=Math.min(1,Math.max(0,(p-o.a)/(o.b-o.a)));q=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
     if(Math.abs(o.v-q)>.0005){o.el.style.setProperty('--q',q.toFixed(4));o.v=q;}});
-  if(dot&&th){var d=dot.getBoundingClientRect(),h=c0.getBoundingClientRect();th.style.setProperty('--tx',(d.left+d.width*.35-h.left-innerWidth*.05)+'px');th.style.setProperty('--ty',(d.bottom-h.top-d.height*.18)+'px');}
   var c3=document.querySelector('.c3');if(c3){var f=Math.min(fl.length-1,Math.max(0,Math.floor(c3._p*fl.length*.999)));
     if(f!==lastF){lastF=f;fl.forEach(function(a,i){a.classList.toggle('on',i===f)});cnt.textContent=('0'+(f+1)).slice(-2);}}
   requestAnimationFrame(tick);}
 requestAnimationFrame(tick);})();</script>'''
 
+ROPE = "<script>" + open("rope.js").read() + "</script>"
 doc = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loose Ends | Version 3</title><meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>%s</style></head><body>
 <div class="top"><b>Loose Ends</b><nav><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#prices">Prices</a></nav><a href="/#contact">Free review</a></div>
+<canvas id="rope" aria-hidden="true"></canvas>
 <main>%s%s%s%s%s%s%s%s</main>
 <footer><span>Loose Ends. Websites, automation and AI.</span><a href="/">Current version of the site</a></footer>
 %s
-</body></html>''' % (CSS, hero, c1, c2, c3, c4, c5, c6, faq, JS)
+%s
+</body></html>''' % (CSS, hero, c1, c2, c3, c4, c5, c6, faq, JS, ROPE)
 
 os.makedirs("../v3", exist_ok=True)
 open("../v3/index.html", "w").write(doc)
