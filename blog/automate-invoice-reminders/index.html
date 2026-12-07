@@ -1594,6 +1594,36 @@ html.js .case.in .cviz.shot .dev{opacity:1}
 .btn,.btn.big,.btn.big2,.btn.inv{color:var(--on-acc)}
 .btn:hover{opacity:.86}
 
+/* ══ try it: one automation, run in front of the visitor ══ */
+#try{padding-top:clamp(64px,10vh,120px)}
+.trygrid{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:var(--h2gap,48px);align-items:start}
+.trytabs{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.tt{display:flex;gap:18px;align-items:baseline;padding:20px 0;border:0;border-bottom:1px solid var(--sand);background:none;text-align:left;cursor:pointer;
+  font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.02em;color:rgba(27,32,28,.38);transition:color .4s var(--ease)}
+.tt span{font-family:Archivo,sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;color:inherit}
+.tt:hover,.tt.on{color:var(--ink)}
+.trybox{border:1px solid var(--ink);background:#F4F2EC;padding:clamp(20px,3vw,40px);min-height:540px}
+.tb-head{display:flex;justify-content:space-between;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:14px;border-bottom:1px solid var(--sand)}
+.tb-msg{padding:22px 0}
+.tb-from{display:block;font-size:13px;color:var(--ink-soft)}
+.tb-text{margin-top:8px;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(1.3rem,2.1vw,1.85rem);line-height:1.22;letter-spacing:-.015em;max-width:30ch}
+.tb-steps,.tb-done{list-style:none;margin:0;padding:0}
+.tb-steps li,.tb-done li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--sand);font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.tb-steps li.in,.tb-done li.in{opacity:1;transform:none}
+.tb-steps li::before{content:attr(data-n);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--ink-soft);min-width:2.4em}
+.tb-done li::before{content:"Done";font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;min-width:4.4em}
+.tb-draft{margin-top:22px;padding:20px;background:var(--wall);border:1px solid var(--sand);opacity:0;transform:translateY(8px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
+.tb-draft.in{opacity:1;transform:none;pointer-events:auto}
+.tb-draft small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.tb-draft p{margin-top:10px;font-size:16.5px;line-height:1.55;max-width:56ch}
+.tb-act{display:flex;gap:18px;align-items:center;margin-top:18px}
+.tb-no{border:0;background:none;padding:0;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+.tb-draft.sent .tb-act{display:none}
+.tb-done{margin-top:18px}
+@media(max-width:860px){.trygrid{grid-template-columns:1fr}.trytabs{flex-direction:row;overflow-x:auto;gap:18px;scrollbar-width:none}
+  .tt{flex:none;font-size:1.15rem;padding:14px 0;border-bottom:2px solid transparent}.tt.on{border-bottom-color:var(--ink)}.trybox{min-height:620px}}
+@media (prefers-reduced-motion:reduce){.tb-steps li,.tb-done li,.tb-draft{transition:none}}
+
 
 .lphero{padding:clamp(48px,9vh,110px) 0 clamp(28px,5vh,56px)}
 .crumb{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:clamp(20px,3.4vh,36px)}

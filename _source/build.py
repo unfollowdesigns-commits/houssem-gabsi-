@@ -1714,6 +1714,36 @@ html.js .case.in .cviz.shot .dev{opacity:1}
 .btn,.btn.big,.btn.big2,.btn.inv{color:var(--on-acc)}
 .btn:hover{opacity:.86}
 
+/* ══ try it: one automation, run in front of the visitor ══ */
+#try{padding-top:clamp(64px,10vh,120px)}
+.trygrid{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:var(--h2gap,48px);align-items:start}
+.trytabs{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.tt{display:flex;gap:18px;align-items:baseline;padding:20px 0;border:0;border-bottom:1px solid var(--sand);background:none;text-align:left;cursor:pointer;
+  font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.02em;color:rgba(27,32,28,.38);transition:color .4s var(--ease)}
+.tt span{font-family:Archivo,sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;color:inherit}
+.tt:hover,.tt.on{color:var(--ink)}
+.trybox{border:1px solid var(--ink);background:#F4F2EC;padding:clamp(20px,3vw,40px);min-height:540px}
+.tb-head{display:flex;justify-content:space-between;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:14px;border-bottom:1px solid var(--sand)}
+.tb-msg{padding:22px 0}
+.tb-from{display:block;font-size:13px;color:var(--ink-soft)}
+.tb-text{margin-top:8px;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(1.3rem,2.1vw,1.85rem);line-height:1.22;letter-spacing:-.015em;max-width:30ch}
+.tb-steps,.tb-done{list-style:none;margin:0;padding:0}
+.tb-steps li,.tb-done li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid var(--sand);font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.tb-steps li.in,.tb-done li.in{opacity:1;transform:none}
+.tb-steps li::before{content:attr(data-n);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--ink-soft);min-width:2.4em}
+.tb-done li::before{content:"Done";font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;min-width:4.4em}
+.tb-draft{margin-top:22px;padding:20px;background:var(--wall);border:1px solid var(--sand);opacity:0;transform:translateY(8px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
+.tb-draft.in{opacity:1;transform:none;pointer-events:auto}
+.tb-draft small{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.tb-draft p{margin-top:10px;font-size:16.5px;line-height:1.55;max-width:56ch}
+.tb-act{display:flex;gap:18px;align-items:center;margin-top:18px}
+.tb-no{border:0;background:none;padding:0;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+.tb-draft.sent .tb-act{display:none}
+.tb-done{margin-top:18px}
+@media(max-width:860px){.trygrid{grid-template-columns:1fr}.trytabs{flex-direction:row;overflow-x:auto;gap:18px;scrollbar-width:none}
+  .tt{flex:none;font-size:1.15rem;padding:14px 0;border-bottom:2px solid transparent}.tt.on{border-bottom-color:var(--ink)}.trybox{min-height:620px}}
+@media (prefers-reduced-motion:reduce){.tb-steps li,.tb-done li,.tb-draft{transition:none}}
+
 </style></head><body>
 NAVBARHERE
 
@@ -1759,6 +1789,22 @@ NAVBARHERE
 </div>
 </div>
 </div>
+
+<section id="try"><div class="wrap">
+  <p class="lab">Try it</p>
+  <h2>See an automation work.</h2>
+  <p class="intro-l">Pick a message and watch what happens. Nothing is sent until you approve it.</p>
+  <div class="trygrid">
+    <div class="trytabs" role="group" aria-label="Choose a message"><button type="button" class="tt on" data-i="0" aria-pressed="true"><span>01</span>An enquiry</button><button type="button" class="tt" data-i="1" aria-pressed="false"><span>02</span>A late invoice</button><button type="button" class="tt" data-i="2" aria-pressed="false"><span>03</span>A new booking</button></div>
+    <div class="trybox" aria-live="polite">
+      <div class="tb-head"><span>Incoming</span><span>Sample data</span></div>
+      <div class="tb-msg"><small class="tb-from"></small><p class="tb-text"></p></div>
+      <ol class="tb-steps"></ol>
+      <div class="tb-draft"><small>Draft, waiting for your OK</small><p></p><div class="tb-act"><button type="button" class="btn tb-ok">Approve and send</button><button type="button" class="tb-no">Change it</button></div></div>
+      <ol class="tb-done"></ol>
+    </div>
+  </div>
+</div></section>
 
 <section class="stmt" id="statement"><div class="wrap"><p class="stp">STMTHERE</p><p class="stl"><a class="pill" href="#process">STMTLINK</a></p></div></section>
 
@@ -2409,8 +2455,9 @@ HTML = (HTML.replace("HEADLINE", HEAD_HTML).replace("INTROHERE", e(INTRO)).repla
             .replace("STUDIOSTEPS", "".join('<li><b>%s</b><p>%s</p></li>' % (e(a), e(b)) for a, b in STUDIO_STEPS)).replace("TOOLSLABEL", e(TOOLS_LABEL)).replace("TOOLSHEAD", e(TOOLS_HEAD)).replace("TOOLSINTRO", e(TOOLS_INTRO))
             .replace("TOOLSHERE", "".join('<article class="tcard"><p class="tst"><i></i>%s</p><h3>%s</h3><p class="ttx">%s</p><a class="tl" href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true"> &#8599;</span></a></article>' % (e(TOOLS_STATUS), e(n), e(t), e(u), e(TOOLS_LINK_TEXT)) for n, t, u in TOOLS)).replace("FAQHERE", faq).replace("ENSOHERE", HEROMARK).replace("LDHERE", LD).replace("OGTITLEHERE", e(OG_TITLE)).replace("OGDESCHERE", e(OG_DESC)).replace("OGALTHERE", e(OG_ALT)).replace("TITLEHERE", e(TITLE)).replace("DESCHERE", e(DESC)).replace("SITEHERE", SITE).replace("HOURSVAL", str(HOURS)))
 HTML = HTML.replace("DIVHERE", "").replace("FORMEMAIL", EMAIL).replace("FORMACTION", FORM_ACTION)   # the animated cell dividers are removed in the v2 structure
+TRY_JS = '<script>(function(){\n  var D=[{"k": "An enquiry", "from": "Sara M., by email", "msg": "Hello, do you have a room for two from 14 to 16 March? Is breakfast included?", "steps": ["Message read", "Calendar checked: a double room is free from 14 to 16 March", "Reply drafted in your tone"], "draft": "Hello Sara, yes, a double room is free from 14 to 16 March, and breakfast is included. Shall I hold it for you until tomorrow evening?", "done": ["Reply sent", "Room held in your calendar until tomorrow, 20:00"]}, {"k": "A late invoice", "from": "Accounting tool", "msg": "Invoice 0412 is 14 days overdue. The first reminder had no answer.", "steps": ["Unpaid invoice found", "History checked: one reminder sent, no reply", "Second reminder drafted, polite and short"], "draft": "Hello, a quick reminder that invoice 0412 is now two weeks overdue. You can pay it in one click with the link below. Thank you.", "done": ["Reminder sent with the payment link", "Next check set for Friday"]}, {"k": "A new booking", "from": "Booking page", "msg": "New booking: Tuesday at 18:30, one place in the evening class.", "steps": ["Booking received", "Place confirmed in the schedule", "Confirmation drafted"], "draft": "Your place is booked for Tuesday at 18:30. You will get a reminder the day before. See you there.", "done": ["Confirmation sent", "Reminder set for Monday at 18:30"]}], box=document.querySelector(\'.trybox\'); if(!box)return;\n  var tabs=[].slice.call(document.querySelectorAll(\'.tt\')), T=[], cur=0, started=false;\n  function q(c){return box.querySelector(c)}\n  function clear(){T.forEach(clearTimeout);T=[];}\n  function later(f,ms){T.push(setTimeout(f,ms));}\n  function li(txt,n){var l=document.createElement(\'li\');l.textContent=txt;if(n)l.setAttribute(\'data-n\',n);return l;}\n  function run(i){clear();cur=i;var d=D[i];\n    tabs.forEach(function(t,k){t.classList.toggle(\'on\',k===i);t.setAttribute(\'aria-pressed\',k===i?\'true\':\'false\');});\n    q(\'.tb-from\').textContent=d.from;q(\'.tb-text\').textContent=d.msg;\n    var st=q(\'.tb-steps\'),dn=q(\'.tb-done\'),dr=q(\'.tb-draft\');st.innerHTML=\'\';dn.innerHTML=\'\';dr.classList.remove(\'in\',\'sent\');dr.querySelector(\'small\').textContent=\'Draft, waiting for your OK\';\n    q(\'.tb-draft p\').textContent=d.draft;\n    d.steps.forEach(function(x,k){var l=li(x,\'0\'+(k+1));st.appendChild(l);later(function(){l.classList.add(\'in\')},700+k*900);});\n    later(function(){dr.classList.add(\'in\');},700+d.steps.length*900+200);}\n  tabs.forEach(function(t,k){t.addEventListener(\'click\',function(){run(k)});});\n  q(\'.tb-ok\').addEventListener(\'click\',function(){var d=D[cur],dr=q(\'.tb-draft\'),dn=q(\'.tb-done\');dr.classList.add(\'sent\');dr.querySelector(\'small\').textContent=\'Approved by you\';dn.innerHTML=\'\';\n    d.done.forEach(function(x,k){var l=li(x);dn.appendChild(l);later(function(){l.classList.add(\'in\')},150+k*500);});});\n  q(\'.tb-no\').addEventListener(\'click\',function(){var p=q(\'.tb-draft p\');p.setAttribute(\'contenteditable\',\'true\');p.focus();});\n  q(\'.tb-from\').textContent=D[0].from;q(\'.tb-text\').textContent=D[0].msg;\n  if(\'IntersectionObserver\' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;io.disconnect();run(0);}},{threshold:.35});io.observe(box);}\n  else run(0);\n})();</script>\n'
 FILMS_JS = "\n<script>(function(){\n  var fs=[].slice.call(document.querySelectorAll('.film'));\n  function play(f){var v=f.querySelector('video');try{v.currentTime=0}catch(e){}var p=v.play();f.classList.add('playing');\n    if(p&&p.catch)p.catch(function(){f.classList.remove('playing')});}\n  fs.forEach(function(f){var v=f.querySelector('video');\n    f.querySelector('.fplay').addEventListener('click',function(){play(f)});\n    v.addEventListener('click',function(){if(v.paused)play(f);else{v.pause();f.classList.remove('playing')}});\n    v.addEventListener('ended',function(){f.classList.remove('playing')});});\n  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;\n  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>.6){io.unobserve(en.target);play(en.target)}})},{threshold:[.6]});\n  fs.forEach(function(f){io.observe(f)});\n})();</script>\n</body></html>"
-HTML = HTML[:HTML.rindex("</body></html>")] + FILMS_JS.strip() + "\n"
+HTML = HTML[:HTML.rindex("</body></html>")] + TRY_JS + FILMS_JS.strip() + "\n"
 open("../index.html","w").write(HTML)
 open("../llms.txt","w").write(LLMS)
 open("../index.md","w").write(PAGE_MD)
