@@ -10,8 +10,8 @@ const page = (kicker, title, svg, foot) => `<!doctype html><meta charset="utf-8"
 @font-face{font-family:Archivo;src:url(${BASE}/fonts/archivo-latin.woff2) format("woff2");font-weight:400 600}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;background:#1B201C;color:#E9E7DE;font-family:Archivo,sans-serif;position:relative;
-  --door:#2B4C6F;--ochre:#B4743A;--sand:#CFC9B8;--ink:#1B201C;--wall:#E9E7DE}
-body::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 0%,rgba(43,76,111,.55),transparent 65%),radial-gradient(50% 60% at 0% 110%,rgba(180,116,58,.18),transparent 60%)}
+  --door:#2B4C6F;--ochre:#1B201C;--sand:#CFC9B8;--ink:#1B201C;--wall:#E9E7DE}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 0%,rgba(43,76,111,.55),transparent 65%),radial-gradient(50% 60% at 0% 110%,rgba(233,231,222,.07),transparent 60%)}
 .l{position:absolute;left:72px;top:64px;bottom:60px;width:${svg ? 560 : 1000}px;display:flex;flex-direction:column}
 .b{font-family:Fraunces,serif;font-size:28px;letter-spacing:-.01em}
 .k{margin-top:auto;font-size:15px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#C88A4E}

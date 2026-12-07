@@ -62,7 +62,7 @@ def flow_svg(i):
     for k, pth in enumerate(paths):
         for j in range(2):
             o.append('<circle r="3.6" fill="%s"><animateMotion dur="2.4s" begin="%.2fs" repeatCount="indefinite" path="%s" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>'
-                     % ("#B4743A" if k == 0 else "#2B4C6F", k * .35 + j * 1.2, pth))
+                     % ("#1B201C" if k == 0 else "#2B4C6F", k * .35 + j * 1.2, pth))
     # nodes
     o.append('<rect x="10" y="84" width="82" height="32" rx="8" fill="#F7F5EF" stroke="rgba(27,32,28,.18)" stroke-width="1.2"/>' + _t(51, 103.5, src, "#1B201C", 8.6))
     o.append('<rect x="120" y="80" width="80" height="40" rx="20" fill="#2B4C6F"/>' + _t(160, 103.5, hub, "#F7F5EF", 9.5))
@@ -71,7 +71,7 @@ def flow_svg(i):
         o.append('<rect x="236" y="%g" width="74" height="28" rx="8" fill="#F7F5EF" stroke="rgba(27,32,28,.18)" stroke-width="1.2"/>' % (y - 14) + _t(273, y + 3.5, d, "#1B201C", 8.6))
     # result
     w = max(70, len(result) * 5.6 + 30)
-    o.append('<g><rect x="%g" y="166" width="%g" height="22" rx="11" fill="#B4743A"/>%s'
+    o.append('<g><rect x="%g" y="166" width="%g" height="22" rx="11" fill="#1B201C"/>%s'
              '<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.45;.6;1" dur="2.4s" repeatCount="indefinite"/></g>'
              % (160 - w / 2, w, _t(160, 180.5, "✓ " + result, "#F7F5EF", 9)))
     return '<div class="sviz"><svg viewBox="0 0 320 200">%s</svg></div>' % "".join(o)
