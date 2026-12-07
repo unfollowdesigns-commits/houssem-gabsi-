@@ -1744,6 +1744,18 @@ html.js .case.in .cviz.shot .dev{opacity:1}
   .tt{flex:none;font-size:1.15rem;padding:14px 0;border-bottom:2px solid transparent}.tt.on{border-bottom-color:var(--ink)}.trybox{min-height:620px}}
 @media (prefers-reduced-motion:reduce){.tb-steps li,.tb-done li,.tb-draft{transition:none}}
 
+/* ══ services: each card carries a real piece ══ */
+.c-img{position:absolute;left:clamp(18px,2vw,28px);right:clamp(18px,2vw,28px);top:clamp(96px,11vw,150px);bottom:clamp(18px,2vw,28px);margin:0;transition:opacity .35s var(--ease)}
+.c-img img{display:block;width:100%;height:calc(100% - 26px);object-fit:cover;object-position:50% 20%;border:1px solid rgba(233,231,222,.18)}
+.c-img small{display:block;margin-top:9px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(233,231,222,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc.act .c-img{left:auto;top:clamp(22px,2.6vw,36px);bottom:clamp(22px,2.6vw,36px);right:clamp(22px,2.6vw,36px);width:36%}
+.c-max{width:calc((min(var(--wrap),100vw - 2 * var(--gut) - 2 * var(--inset)) - 24px) * .567 * .62)}
+html.js .offer > .svc .card .c-max .ex,.offer .svc .c-max .ex{grid-template-columns:1fr}
+@media(min-width:861px){.offer{height:clamp(560px,46vw,640px)}}
+.offer > .svc:first-child .c-img img{object-position:14% 40%}
+@media(max-width:860px){.c-img,.svc.act .c-img{position:static;width:auto;margin:20px 20px 0}.c-img img{height:auto;aspect-ratio:16 / 10}
+  .c-max{width:auto}}
+
 </style></head><body>
 NAVBARHERE
 
@@ -2212,12 +2224,14 @@ FOOTERHERE
 # services: each card has a closed face (index and title) and an open face (mark, title, text, points, page links)
 SVC_LINKS = {"build": ["websites-and-online-shops"], "automate": ["ai-automation", "claude-consulting", "mcp-integrations"], "create": ["seo-geo"]}
 _pg = {pg["slug"]: pg for pg in PAGES}
+SVC_IMG = {"build": ("work-search.jpg", "Website"), "automate": ("shortlist.jpg", "AI tool, sample data"), "create": ("whatido.jpg", "Type and motion")}
 what = "\n".join(
  '<div class="svc%s"><div class="card" tabindex="0" role="button" aria-expanded="%s">'
+ '<div class="c-img"><img src="/media/%s" alt="" loading="lazy" decoding="async"><small>%s</small></div>'
  '<div class="c-min" aria-hidden="true"><span class="idx">%02d</span><span class="c-t">%s</span></div>'
  '<div class="c-max">%s<span class="pl">%s</span><h3>%s</h3><p>%s</p><ul class="ex">%s</ul><p class="c-links">%s</p></div>'
  '</div></div>'
- % (" act" if i == 0 else "", "true" if i == 0 else "false", i + 1, e(a), mark(m), e(k), e(a), e(b),
+ % (" act" if i == 0 else "", "true" if i == 0 else "false", SVC_IMG[m][0], e(SVC_IMG[m][1]), i + 1, e(a), mark(m), e(k), e(a), e(b),
     "".join("<li>%s</li>" % e(x) for x in EXAMPLES[m]),
     "".join('<a href="/%s/">%s</a>' % (s, e(_pg[s]["nav"])) for s in SVC_LINKS[m]))
  for i, (m, k, a, b) in enumerate(WHAT))
