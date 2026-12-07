@@ -17,6 +17,7 @@ Vercel serves the site from the top level of this repo. The Root Directory setti
 - `_source/scenes.py`: the small moving scenes in the Systems section and on the blog cards.
 - `_source/flows.py`: the moving diagram and three steps shown when a Connections card is opened.
 - `_source/v2.py`: version 2 of the home page (paper and ink, very big type, one project per screen), written to `/v2/` for comparison. Not indexed. Run `python3 v2.py` after `build.py`.
+- `_source/v3.py`: version 3 of the home page, a film in chapters driven by scroll (a thread that ties itself into a knot), written to `/v3/` for comparison. Not indexed. Run `python3 v3.py` after `build.py`. Its motion is bolder than the main page on purpose (Houssem, 7 Dec 2026).
 - `_source/make_og.js`: renders the share pictures (`og.png` and `blog/<slug>/og.png`). Run it after the build, with the site served on port 8765, whenever a post or the headline changes.
 - The build also writes `blog/feed.xml` (RSS) and the IndexNow key file at the top level. Do not delete the key file.
 
