@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loose Ends | Version 2</title><meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Archivo;font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/fraunces-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--paper:#ECEAE3;--paper-2:#E1DED5;--ink:#141714;--soft:#5A5F59;--rule:rgba(20,23,20,.18);--g:clamp(16px,3.2vw,48px);--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;margin:0;letter-spacing:-.03em;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
+p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+.tl{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 28px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:15px;border-radius:0;transition:opacity .3s}
+.btn:hover{opacity:.85}.btn.inv{background:var(--paper);color:var(--ink)}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--g);background:var(--paper);border-bottom:1px solid var(--rule);font-size:13px}
+.top b{font-family:Fraunces,serif;font-weight:400;font-size:18px;letter-spacing:-.01em}
+.top nav{display:flex;gap:26px}.top nav a{text-decoration:none}.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .r{justify-self:end;font-weight:500}
+section{padding:clamp(80px,14vh,180px) var(--g) 0}
+/* section heads: tiny number and label on a rule, then a big title */
+.sh{margin-bottom:clamp(48px,9vh,120px)}
+.sn{display:flex;gap:18px;padding-top:12px;border-top:1px solid var(--ink);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.sn span{min-width:3em}.sn.small{border-top-color:var(--rule);color:var(--soft)}
+.sh h2,.ch{margin-top:clamp(20px,4vh,40px);font-size:clamp(2.8rem,8.4vw,9rem);line-height:.92;letter-spacing:-.045em;max-width:12ch}
+.sin{margin-top:28px;max-width:44ch;font-size:18px;color:var(--soft)}
+/* hero */
+.hero{padding-top:clamp(40px,8vh,96px)}
+.hero h1{font-size:clamp(3.4rem,12.6vw,14.5rem);line-height:.86;letter-spacing:-.055em}
+.hgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin-top:clamp(36px,7vh,80px);align-items:end}
+.hin{grid-column:1 / span 5;font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.hcta{grid-column:8 / span 5;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.hp{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.strip{display:flex;gap:clamp(12px,1.6vw,24px);align-items:flex-end;margin:clamp(56px,10vh,120px) calc(-1 * var(--g)) 0 0;overflow-x:auto;scrollbar-width:none;padding-right:var(--g)}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none}.strip img{height:clamp(200px,26vw,380px);width:auto;max-width:none;border:1px solid var(--rule)}
+figcaption{margin-top:10px;font-size:12px;color:var(--soft)}
+figcaption span{display:inline-block;margin-right:12px;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+/* work: one project per screen */
+.pj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding:clamp(24px,5vh,56px) 0 clamp(80px,16vh,200px)}
+.pj .pimg{grid-column:1 / -1;border:1px solid var(--rule);overflow:hidden;background:var(--paper-2)}
+.pj.web .pimg img{width:100%}
+.pj.phone .pimg{grid-column:5 / span 4;border:0;background:none}
+.pj.phone .pimg img{border:1px solid var(--rule)}
+.pj.phone .pmeta{grid-column:9 / span 4;align-self:end}
+.pmeta{grid-column:1 / span 12;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px var(--g)}
+.pj.phone .pmeta{display:block}
+.plab{grid-column:1 / span 3;font-size:12px;color:var(--soft)}
+.plab span{display:block;margin-bottom:6px;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.pmeta h3{grid-column:4 / span 5;font-size:clamp(1.8rem,3.4vw,3.4rem);line-height:1;letter-spacing:-.035em}
+.pdid{grid-column:9 / span 4;font-size:15.5px}
+.pnow{grid-column:9 / span 4;font-size:13px;color:var(--soft)}
+.pnow .tl{color:var(--ink);margin-left:8px}
+.pj.phone h3,.pj.phone .pdid,.pj.phone .pnow,.pj.phone .plab{margin-top:18px}
+.also ul{border-bottom:1px solid var(--rule)}
+.also li a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding:28px 0;border-top:1px solid var(--rule);text-decoration:none;align-items:baseline}
+.also small{grid-column:1 / span 3;font-size:12px;color:var(--soft)}
+.also b{grid-column:4 / span 5;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1.05;letter-spacing:-.03em}
+.also span{grid-column:9 / span 4;font-size:13px;color:var(--soft)}
+.also a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+/* design and video */
+.films{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:start}
+.film.f1{grid-column:1 / span 7;grid-row:1 / span 2}.film.f2{grid-column:9 / span 4;margin-top:clamp(40px,10vw,160px)}.film.f3{grid-column:9 / span 4}
+.fbox{aspect-ratio:4 / 5;overflow:hidden;border:1px solid var(--rule);background:var(--paper-2)}
+.fbox video{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.film figcaption b{font-weight:500;color:var(--ink)}
+.fplay{margin-left:6px;padding:0;border:0;background:none;font:inherit;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+.film.playing .fplay{visibility:hidden}
+/* services and prices */
+.svc{border-bottom:1px solid var(--rule)}
+.svc li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--rule);align-items:baseline}
+.svc .big{grid-column:1 / span 5;font-family:Fraunces,serif;font-weight:300;font-size:clamp(3rem,8vw,8.4rem);line-height:.88;letter-spacing:-.05em}
+.svc div{grid-column:6 / span 3}.svc h3{font-size:22px;letter-spacing:-.02em}.svc div p{margin-top:8px;color:var(--soft);font-size:15px}
+.svc .ex{grid-column:9 / span 4;font-size:13px;line-height:1.7;color:var(--soft)}
+.prices{margin-top:clamp(80px,14vh,160px)}
+.prices ul{margin-top:24px;border-bottom:1px solid var(--rule)}
+.prices li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding:18px 0;border-top:1px solid var(--rule);align-items:baseline}
+.prices b{grid-column:1 / span 4;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.02em}
+.prices span{grid-column:5 / span 5;font-size:14px;color:var(--soft)}
+.prices em{grid-column:10 / span 3;justify-self:end;font-style:normal;text-align:right}
+.prices em small{font-size:12px;color:var(--soft);margin-right:8px}
+.prices strong{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.6rem,2.6vw,2.4rem);letter-spacing:-.03em}
+.pnote{margin-top:16px;font-size:13px;color:var(--soft);max-width:60ch}
+/* process */
+.steps{border-bottom:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding:26px 0;border-top:1px solid var(--rule);align-items:baseline}
+.steps span{grid-column:1 / span 2;font-family:Fraunces,serif;font-weight:300;font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:.9}
+.steps h3{grid-column:3 / span 4;font-size:clamp(1.4rem,2.2vw,2rem);letter-spacing:-.025em}
+.steps p{grid-column:7 / span 4;font-size:15px;color:var(--soft)}
+.steps small{grid-column:11 / span 2;justify-self:end;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+/* questions */
+.qa{border-bottom:1px solid var(--rule);max-width:980px;margin-left:auto}
+.qa details{border-top:1px solid var(--rule)}
+.qa summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.25rem,1.9vw,1.7rem);letter-spacing:-.02em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:0;top:20px;font-family:Archivo,sans-serif;font-size:22px;font-weight:300}
+.qa details[open] summary::after{content:"\2212"}
+.qa details p{padding:0 0 24px;max-width:62ch;color:var(--soft)}
+/* contact */
+#contact{margin-top:clamp(100px,18vh,220px);padding-bottom:clamp(80px,14vh,160px);background:var(--ink);color:var(--paper)}
+#contact .sn{border-top-color:var(--paper)}
+.ch{max-width:13ch}
+.cgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin-top:clamp(40px,8vh,80px);align-items:end}
+.cgrid p{grid-column:1 / span 5;font-size:18px;color:rgba(236,234,227,.75)}
+.cgrid div{grid-column:8 / span 5;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cgrid small{font-size:13px;color:rgba(236,234,227,.6)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:22px var(--g);background:var(--ink);color:rgba(236,234,227,.6);font-size:12px;border-top:1px solid rgba(236,234,227,.18)}
+footer a{color:inherit}
+/* motion: one slow fade, once */
+html.js .rv{opacity:0;transition:opacity 1.2s var(--ease)}html.js .rv.in{opacity:1}
+@media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transition:none}}
+/* phones */
+@media(max-width:820px){
+  .top{grid-template-columns:1fr auto}.top nav{display:none}
+  .hgrid,.pmeta,.pj,.svc li,.prices li,.steps li,.also li a,.cgrid,.films{display:block}
+  .hcta{margin-top:28px}.strip{display:none}
+  .pj .pimg,.pj.phone .pimg{width:100%}.pj.phone .pimg img{width:64%}
+  .pmeta > *,.pj.phone .pmeta > *{margin-top:14px}
+  .svc .big{display:block;margin-bottom:12px}.svc .ex,.steps p,.steps small,.prices span,.prices em,.also span{display:block;margin-top:8px;text-align:left}
+  .prices em{justify-self:start}.film + .film{margin-top:36px}.film.f2,.film.f3{width:72%;margin-left:auto}
+  .also b{display:block;margin-top:6px}.cgrid div{margin-top:28px}.qa{margin-left:0}}
+</style></head><body>
+<div class="top"><b>Loose Ends</b><nav><a href="#work">Work</a><a href="#craft">Design and video</a><a href="#services">Services</a><a href="#process">Process</a><a href="#questions">Questions</a></nav><a class="r tl" href="/#contact">Free review</a></div>
+<main>
+<section class="hero" id="top">
+  <h1 class="rv">Let your tools do<br>the busywork.</h1>
+  <div class="hgrid rv">
+    <p class="hin">I&#x27;m Houssem. Through my studio, Loose Ends, I build websites and set up the automations and AI tools that answer emails, confirm bookings and chase invoices for you. I take on a few clients at a time and stay with you after launch.</p>
+    <div class="hcta"><a class="btn" href="/#contact">Request a free review</a><a class="tl" href="#prices">See prices</a>
+      <ul class="hp"><li>Fixed price, agreed in writing</li><li>You own everything I build</li><li>Nothing goes out without your OK</li></ul></div>
+  </div>
+  <div class="strip"><figure><img src="/media/work-search.jpg" alt="" width="751" height="340" decoding="async"><figcaption><span>Fig. 01</span>Website</figcaption></figure><figure><img src="/media/work-yoga.jpg" alt="" width="600" height="1186" decoding="async"><figcaption><span>Fig. 02</span>Booking app</figcaption></figure><figure><img src="/media/work-vero.jpg" alt="" width="1200" height="750" decoding="async"><figcaption><span>Fig. 03</span>Vero</figcaption></figure><figure><img src="/media/work-zonedinout.jpg" alt="" width="1200" height="750" decoding="async"><figcaption><span>Fig. 04</span>ZonedInOut</figcaption></figure><figure><img src="/media/whatido.jpg" alt="" width="1080" height="1350" decoding="async"><figcaption><span>Fig. 05</span>Type and motion</figcaption></figure><figure><img src="/media/leak.jpg" alt="" width="540" height="676" decoding="async"><figcaption><span>Fig. 06</span>Motion graphic</figcaption></figure></div>
+</section>
+<section id="work"><header class="sh rv"><p class="sn"><span>02</span>Work</p><h2>Recent projects.</h2></header><article class="pj web rv">
+  <div class="pimg"><img src="/media/work-search.jpg" alt="A website that updates itself from the recruiting system." width="751" height="340" loading="lazy" decoding="async"></div>
+  <div class="pmeta"><p class="plab"><span>Fig. 01</span>Executive search firm, Washington D.C.</p><h3>A website that updates itself from the recruiting system.</h3><p class="pdid">When the firm adds a role to its recruiting system, it appears on the website automatically, and nobody retypes it. CVs are reformatted into the firm&#x27;s own template in one step, and the team can ask its AI assistant questions about its own candidates.</p>
+    <p class="pnow">The website is live. Candidate scoring is in progress. <a class="tl" href="/work/open-roles-entered-once/">Read the case</a></p></div>
+</article><article class="pj phone rv">
+  <div class="pimg"><img src="/media/work-yoga.jpg" alt="Booking a class on one screen, not by direct message." width="600" height="1186" loading="lazy" decoding="async"></div>
+  <div class="pmeta"><p class="plab"><span>Fig. 02</span>Yoga studio</p><h3>Booking a class on one screen, not by direct message.</h3><p class="pdid">Clients used to book through Instagram messages. Now they see the schedule, choose a place and pay on one screen, in French or English.</p>
+    <p class="pnow">Live. <a class="tl" href="/work/a-class-booked-on-one-screen/">Read the case</a></p></div>
+</article><article class="pj web rv">
+  <div class="pimg"><img src="/media/work-vero.jpg" alt="Vero: candidate ranking that shows its reasoning." width="1200" height="750" loading="lazy" decoding="async"></div>
+  <div class="pmeta"><p class="plab"><span>Fig. 03</span>Recruiting software</p><h3>Vero: candidate ranking that shows its reasoning.</h3><p class="pdid">Vero reads a pile of CVs against a job, ranks the candidates and shows exactly why, next to the lines from each CV that earned the score. It drafts the outreach too. The recruiter always makes the decision.</p>
+    <p class="pnow">In use. <a class="tl" href="/work/vero-recruiting-software/">Read the case</a></p></div>
+</article><article class="pj web rv">
+  <div class="pimg"><img src="/media/work-zonedinout.jpg" alt="ZonedInOut: a daily risk score for stocks, funds and crypto." width="1200" height="750" loading="lazy" decoding="async"></div>
+  <div class="pmeta"><p class="plab"><span>Fig. 04</span>Market analytics</p><h3>ZonedInOut: a daily risk score for stocks, funds and crypto.</h3><p class="pdid">Every trading day it scores how far a price has drifted from its average and gives an entry zone and a stop level. Past calls are published and graded. It&#x27;s a scoring tool, not financial advice.</p>
+    <p class="pnow">In use. <a class="tl" href="/work/zonedinout-market-analytics/">Read the case</a></p></div>
+</article>
+  <div class="also"><p class="sn small">Also</p><ul><li class="rv"><a href="/work/a-house-that-looks-like-itself-online/"><small>Guesthouse, La Marsa</small><b>A brand drawn from the house itself.</b><span>Brand and print delivered. Website in progress.</span></a></li><li class="rv"><a href="/work/a-law-practice-reachable-from-anywhere/"><small>Lawyer, Tunis</small><b>A law practice clients can reach from anywhere.</b><span>Built. The lawyer is reviewing the content before launch.</span></a></li><li class="rv"><a href="/work/an-ai-assistant-that-works-his-way/"><small>Video journalist</small><b>An AI assistant set up around his week.</b><span>Delivered in 2026.</span></a></li></ul></div>
+</section>
+<section id="craft"><header class="sh rv"><p class="sn"><span>03</span>Design and video</p><h2>Brand, illustration, motion and editing.</h2></header><div class="films"><figure class="film f1 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/whatido.jpg" width="540" height="676"><source src="/media/whatido.webm" type="video/webm"><source src="/media/whatido-s.mp4" type="video/mp4"></video></div><figcaption><span>Fig. 07</span><b>Typography in motion.</b> Title film for the studio. <button class="fplay" type="button">Play</button></figcaption></figure><figure class="film f2 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/leak.jpg" width="540" height="676"><source src="/media/leak.webm" type="video/webm"><source src="/media/leak-s.mp4" type="video/mp4"></video></div><figcaption><span>Fig. 08</span><b>Motion graphic.</b> Where money slips away in a week. Sample data. <button class="fplay" type="button">Play</button></figcaption></figure><figure class="film f3 rv"><div class="fbox"><video muted playsinline preload="none" poster="/media/shortlist.jpg" width="540" height="676"><source src="/media/shortlist.webm" type="video/webm"><source src="/media/shortlist-s.mp4" type="video/mp4"></video></div><figcaption><span>Fig. 09</span><b>Product film.</b> Interview notes turned into a shortlist. Sample data. <button class="fplay" type="button">Play</button></figcaption></figure></div></section>
+<section id="services"><header class="sh rv"><p class="sn"><span>04</span>Services</p><h2>What I can do for you.</h2></header><ul class="svc"><li class="rv"><span class="big">Build</span><div><h3>Websites and apps.</h3><p>Websites, online shops, booking apps and dashboards, designed and built from scratch.</p></div><p class="ex">Company and marketing websites / Online shops on Shopify and Etsy / Booking applications / Dashboards and reporting / Internal tools and client portals / Web applications built to order</p></li><li class="rv"><span class="big">Automate</span><div><h3>Automations and AI.</h3><p>Follow-ups, confirmations, reports and an AI assistant that knows your business. You approve anything before it&#x27;s sent.</p></div><p class="ex">Enquiry and invoice follow-up / Booking confirmations / Screening of applications and enquiries / Weekly reports and newsletters / Social media scheduling / Claude and other AI assistants set up for the team / Custom Claude skills for the tasks the team repeats / Connectors (MCP) and custom API integrations</p></li><li class="rv"><span class="big">Create</span><div><h3>Brand and content.</h3><p>A visual identity, and a simple way to write and post regularly in your own voice.</p></div><p class="ex">Brand identity and illustration / Video editing and motion graphics / Articles, blog posts and Substack newsletters / LinkedIn and Instagram content / Visibility in search and AI answers (SEO and GEO)</p></li></ul>
+  <div id="prices" class="prices"><p class="sn small">Prices</p><ul><li class="rv"><b>Free review</b><span>A one-page look at where your time goes. No call needed.</span><em><strong>Free</strong></em></li><li class="rv"><b>Systems audit</b><span>Your first fixes, ranked by how much they&#x27;ll save. The fee counts toward the build.</span><em><strong>$1,500</strong></em></li><li class="rv"><b>Automation</b><span>Follow-ups, bookings, reports or screening, built into the tools you already use.</span><em><small>from</small><strong>$3,000</strong></em></li><li class="rv"><b>AI assistant setup</b><span>Claude connected to your data, with skills for your repeated tasks and a session to show your team.</span><em><small>from</small><strong>$4,500</strong></em></li><li class="rv"><b>Websites and online shops</b><span>Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers.</span><em><small>from</small><strong>$5,000</strong></em></li><li class="rv"><b>Applications and integrations</b><span>Booking apps, dashboards, client portals and custom API or MCP connections.</span><em><small>from</small><strong>$9,000</strong></em></li><li class="rv"><b>Brand and content</b><span>Identity, illustration, video and a simple system for writing and posting.</span><em><small>from</small><strong>$3,500</strong></em></li><li class="rv"><b>Ongoing support</b><span>Small changes, a watchful eye and new automations as you grow. Cancel anytime.</span><em><strong>$600 a month</strong></em></li></ul><p class="pnote">Starting prices in US dollars. After the audit you get one fixed price, confirmed in writing. No hourly billing.</p></div>
+</section>
+<section id="process"><header class="sh rv"><p class="sn"><span>05</span>Process</p><h2>How working together works.</h2><p class="sin">The first step is free, and the audit is yours to keep, whether we build anything or not.</p></header><ol class="steps"><li class="rv"><span>1</span><h3>Find the loose end.</h3><p>A free one-page review of where your time goes. No call needed.</p><small>Free</small></li><li class="rv"><span>2</span><h3>Measure it.</h3><p>A paid audit ranks the first fixes by how much time they&#x27;ll save. The fee counts toward the build.</p><small>Credited</small></li><li class="rv"><span>3</span><h3>Build one thing.</h3><p>We start with the fix that saves the most time, at a price agreed in writing.</p><small>Fixed price</small></li><li class="rv"><span>4</span><h3>Hand it over.</h3><p>I train your team and every routine gets a named owner. Code, domain and accounts are yours.</p><small>Handover</small></li><li class="rv"><span>5</span><h3>Stay in touch.</h3><p>Monthly support, if you want it.</p><small>Optional</small></li></ol></section>
+<section id="questions"><header class="sh rv"><p class="sn"><span>06</span>Questions</p><h2>Questions people ask first.</h2></header><div class="qa"><details class="rv"><summary>What can Loose Ends build for me?</summary><p>Usually three things: the follow-up nobody has time for, the booking or intake process your clients go through, and the reports someone puts together by hand every week. Most of the work is connecting the tools you already have, not replacing them.</p></details><details class="rv"><summary>What if a system gets something wrong?</summary><p>Nothing reaches a client without someone approving it, so a wrong draft is caught and fixed before it goes out. That step can&#x27;t be switched off.</p></details><details class="rv"><summary>Who owns what you build?</summary><p>You do. The code, the domain and the accounts are handed over whenever you ask, at no extra cost.</p></details><details class="rv"><summary>Will it work with the tools I already use?</summary><p>Yes. Everything is built around your existing email, calendar, spreadsheets and software. Replacing tools that already work is the most expensive way to automate.</p></details><details class="rv"><summary>How much does it cost?</summary><p>It starts with a paid audit at a fixed price, which counts toward the build. After that, every build has one fixed price agreed in writing. No hourly billing.</p></details><details class="rv"><summary>How is this different from hiring an automation freelancer?</summary><p>An automation is one piece. I also build the website or app it runs in, write the content that feeds it, and can make the short video that explains it to your clients.</p></details><details class="rv"><summary>Where do you work?</summary><p>Remotely, with clients in different countries, in English, French or Arabic. Calls are scheduled in your time zone.</p></details></div></section>
+<section id="contact"><p class="sn"><span>07</span>Contact</p>
+  <h2 class="ch rv">Let&#x27;s find the loose ends in your week.</h2>
+  <div class="cgrid rv"><p>Tell me a little about your business. I&#x27;ll send back a free one-page review with the first three things I&#x27;d fix.</p><div><a class="btn inv" href="/#contact">Request a free review</a><small>You&#x27;ll hear back from me personally.</small></div></div>
+</section>
+</main>
+<footer><span>Loose Ends. Websites, automation and AI.</span><a href="/">Current version of the site</a></footer>
+<script>(function(){
+document.documentElement.classList.add('js');
+var rv=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12});rv.forEach(function(r){io.observe(r)});}
+else rv.forEach(function(r){r.classList.add('in')});
+var fs=[].slice.call(document.querySelectorAll('.film'));
+function play(f){var v=f.querySelector('video');try{v.currentTime=0}catch(x){}var p=v.play();f.classList.add('playing');if(p&&p.catch)p.catch(function(){f.classList.remove('playing')});}
+fs.forEach(function(f){var v=f.querySelector('video');f.querySelector('.fplay').addEventListener('click',function(){play(f)});
+  v.addEventListener('click',function(){if(v.paused)play(f);else{v.pause();f.classList.remove('playing')}});v.addEventListener('ended',function(){f.classList.remove('playing')});});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var fo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.intersectionRatio>.6){fo.unobserve(en.target);play(en.target)}})},{threshold:[.6]});fs.forEach(function(f){fo.observe(f)});}
+})();</script>
+</body></html>
