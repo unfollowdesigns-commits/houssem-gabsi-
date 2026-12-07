@@ -60,6 +60,9 @@ PRODUCTS = [
  dict(kind="Market analytics", who="ZonedInOut: a daily risk score for stocks, funds and crypto.",
   did="Every trading day it scores how far a price has drifted from its average and gives an entry zone and a stop level. Past calls are published and graded. It's a scoring tool, not financial advice.",
   now="In use."),
+ dict(kind="Decision dashboard", who="A desk that turns a plan into the next step.",
+  did="I built my own decision desk. It pulls live data from several sources, checks it against rules written in advance, and shows one next step. Every decision, alert and result goes into a log, and a weekly scorecard compares what was planned with what was actually done. The same structure works for sales, stock or bookings.",
+  now="In daily use. Shown without any figures."),
 ]
 
 # ── services: (mark, label, title, text) ──

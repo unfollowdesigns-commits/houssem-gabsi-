@@ -64,6 +64,14 @@ Every trading day it scores how far a price has drifted from its average and giv
 
 In use.
 
+### A desk that turns a plan into the next step.
+
+Decision dashboard
+
+I built my own decision desk. It pulls live data from several sources, checks it against rules written in advance, and shows one next step. Every decision, alert and result goes into a log, and a weekly scorecard compares what was planned with what was actually done. The same structure works for sales, stock or bookings.
+
+In daily use. Shown without any figures.
+
 ## What I can do for you.
 
 ### Build: Websites and apps.

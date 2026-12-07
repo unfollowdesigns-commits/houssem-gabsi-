@@ -2293,7 +2293,24 @@ def viz_law():        # one site in three languages, a page per area of law, one
     o.append(_r(10, 395, 176, 86, 86, "ochre", 10))
     o.append(_r(11, 395, 352, 86, 30, "door", 15))
     return "".join(o)
-VIZ = [viz_roles, viz_tiles, viz_booking, viz_law, viz_week, viz_rank, viz_zone]
+def viz_desk():       # several sources, written rules, one next step, a log (no figures)
+    o = []
+    for k, y in enumerate([96, 176, 256]):
+        o.append(_r(k, 70, y, 120, 52, "none", 8, _OUT))
+        o.append(_r(k, 86, y + 21, 64 - k * 10, 8, "sand", 4))
+        o.append('<line class="d" style="--j:%d" x1="190" y1="%d" x2="250" y2="200" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/>' % (k + 3, y + 26))
+    o.append(_r(6, 250, 150, 110, 100, "wall", 10, _OUT))
+    for k in range(3):
+        o.append(_r(7 + k, 266, 170 + k * 22, 78 - k * 14, 7, "door", 3))
+    o.append('<line class="d" style="--j:10" x1="360" y1="200" x2="410" y2="200" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/>')
+    o.append(_r(11, 410, 168, 115, 64, "ochre", 32))
+    o.append('<line class="d" style="--j:12" x1="467" y1="232" x2="467" y2="320" stroke="rgba(27,32,28,.25)" stroke-width="1.2"/>')
+    for k in range(4):
+        o.append(_r(13 + k, 70 + k * 118, 320, 102, 56, "none", 6, _OUT))
+        o.append('<circle class="d" style="--j:%d" cx="%d" cy="348" r="7" fill="%s"%s/>' % (17 + k, 92 + k * 118, "var(--door)" if k != 1 else "none", "" if k != 1 else _OUT))
+        o.append(_r(21 + k, 108 + k * 118, 344, 50, 7, "sand", 3))
+    return "".join(o)
+VIZ = [viz_roles, viz_tiles, viz_booking, viz_law, viz_week, viz_rank, viz_zone, viz_desk]
 SHOTS = {0: ("work-search.jpg", "web", 751, 340, "Website. Executive search firm, Washington D.C."),
          2: ("work-yoga.jpg", "phone", 600, 1186, "Booking app in French and English. Yoga studio."),
          5: ("work-vero.jpg", "web", 1200, 750, "Vero. Recruiting software, own product."),
