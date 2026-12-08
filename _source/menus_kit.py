@@ -101,6 +101,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.02e
 .t-grid div{aspect-ratio:595/476;border-radius:16px;background:var(--paper2);overflow:hidden}.t-grid svg{width:100%;height:100%;display:block}
 .t-text{max-width:60ch;color:var(--soft);font-size:1.05rem}
 .t-foot{padding:40px 0;font-size:14px;color:var(--soft)}
+html.embed{scrollbar-width:none;scrollbar-gutter:auto}html.embed::-webkit-scrollbar{display:none}
 @media(max-width:700px){.t-grid{grid-template-columns:1fr}}
 '''
 
@@ -129,6 +130,9 @@ menu.addEventListener('click',function(ev){if(ev.target.closest('[data-close]'))
 app.addEventListener('click',function(ev){if(open){ev.preventDefault();ev.stopPropagation();doClose();}},true);
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&open)doClose();});
 addEventListener('resize',function(){if(!open)vars();});vars();
+/* the preview page plays the menu through a message, so it also works from a folder on your computer */
+if(/[?&]embed/.test(location.search))H.classList.add('embed');
+addEventListener('message',function(ev){if(ev.data==='menu:toggle'){open?doClose():doOpen(false);}});
 })();</script>'''
 
 burger = '<span class="bg" aria-hidden="true"><i></i><i></i></span>'
@@ -178,7 +182,7 @@ def page(n):
 %s
 <div class="site" id="site"><main>
 <section class="t-hero" id="top"><div class="wrap"><small>Menu style %02d of 10</small><h1>%s.</h1><p>%s</p><button class="btn" type="button" data-open>Open the menu</button></div></section>
-%s</main><footer class="t-foot"><div class="wrap"><a href="../">All ten menu styles</a></div></footer></div>
+%s</main><footer class="t-foot"><div class="wrap"><a href="../index.html">All ten menu styles</a></div></footer></div>
 </div>
 %s
 %s
@@ -187,8 +191,8 @@ def page(n):
                      JS.replace("CLOSEMS", str(CLOSE_MS[n - 1])))
 
 # ── the preview page: all ten, each running live in a small window ──
-cards_ix = "".join('''<article class="ix"><div class="fr"><iframe src="%s/" title="%s" loading="lazy" tabindex="-1"></iframe><button type="button" class="play" data-i="%d">Play</button></div>
-<div class="ixm"><small>%02d</small><h2>%s</h2><p>%s</p><a href="%s/">Open full page</a></div></article>''' % (s, e(n), i, i + 1, e(n), e(HOW[i]), s)
+cards_ix = "".join('''<article class="ix"><div class="fr"><iframe src="%s/index.html?embed" title="%s" loading="lazy" tabindex="-1"></iframe><button type="button" class="play" data-i="%d">Play</button></div>
+<div class="ixm"><small>%02d</small><h2>%s</h2><p>%s</p><a href="%s/index.html">Open full page</a></div></article>''' % (s, e(n), i, i + 1, e(n), e(HOW[i]), s)
                    for i, (s, n) in enumerate(zip(SLUGS, STYLES)))
 index = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Menu styles | Ten templates</title><meta name="robots" content="noindex,nofollow">
@@ -217,10 +221,8 @@ index = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 var frs=[].slice.call(document.querySelectorAll('.fr'));
 function fit(){frs.forEach(function(f){var i=f.querySelector('iframe');i.style.transform='scale('+(f.clientWidth/1440)+')';});}
 addEventListener('resize',fit);fit();
-frs.forEach(function(f){var i=f.querySelector('iframe');i.addEventListener('load',function(){try{var st=i.contentDocument.createElement('style');st.textContent='html{scrollbar-width:none;scrollbar-gutter:auto!important}::-webkit-scrollbar{display:none}';i.contentDocument.head.appendChild(st);}catch(e){}});});
 [].forEach.call(document.querySelectorAll('.play'),function(b){b.addEventListener('click',function(){
-  var d=b.previousElementSibling.contentWindow.document;
-  var t=d.querySelector('#bbar .mbtn')||d.querySelector('.nav .mbtn');function hit(){t.dispatchEvent(new d.defaultView.MouseEvent('click',{bubbles:true,detail:1}));}b.disabled=true;hit();
+  var w=b.previousElementSibling.contentWindow;function hit(){w.postMessage('menu:toggle','*');}b.disabled=true;hit();
   setTimeout(hit,2600);setTimeout(function(){b.disabled=false;},3800);});});
 })();</script>
 </body></html>''' % (FONTS.replace("../fonts/", "fonts/"), BASE, cards_ix)
