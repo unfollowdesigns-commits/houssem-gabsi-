@@ -24,11 +24,11 @@ for part in MAIN.split('<article class="case" id="case-')[1:]:
     if m:
         VZ[int(part.split('"')[0])] = m.group(1)
 
-def card(k, cls=""):
+def card(k, n, cls=""):
     w = WORK[k]
-    return ('<a class="pc rv %s" href="/work/%s/"><div class="pv">%s</div><div class="pm"><small>%s</small><h3>%s</h3>'
-            '<p class="ps">%s</p><span class="go">Read the case</span></div></a>'
-            % (cls, WORKPAGES[k]["slug"], VZ.get(k, ""), e(w["kind"]), e(w["who"]), e(w["now"])))
+    return ('<a class="pl rv %s" href="/work/%s/"><figure><div class="pv">%s</div><figcaption><span class="fg-n">Fig. %02d</span>'
+            '<span class="fg-c"><small>%s</small><b>%s</b><span>%s</span></span></figcaption></figure></a>'
+            % (cls, WORKPAGES[k]["slug"], VZ.get(k, ""), n, e(w["kind"]), e(w["who"]), e(w["now"])))
 
 # ── menu ──
 nav = '''<header class="nav"><a class="brand" href="#top">Loose Ends</a>
@@ -36,14 +36,14 @@ nav = '''<header class="nav"><a class="brand" href="#top">Loose Ends</a>
 <a class="btn sm" href="#contact">%s</a></header>''' % e(HERO_BTN)
 
 # ── hero: text on the left, a sample of handled work on the right ──
-FEED = [("Enquiry answered", "Reply drafted, approved and sent", "Inbox", 1),
-        ("Booking confirmed", "Reminder set for the day before", "Calendar", 1),
-        ("Invoice followed up", "Reminder approved and sent", "Accounting", 1),
-        ("Weekly figures sent", "Dashboard shared with the team", "Slack", 1),
-        ("Proposal drafted", "In your format, ready for your OK", "Claude", 0)]
-feed = ''.join('<li class="fi%s" style="--d:%d"><i></i><span><b>%s</b><small>%s</small></span><em>%s</em><s>%s</s></li>'
-               % ("" if ok else " wait", 5 + n, e(a), e(b), e(c), "Done" if ok else "Needs your OK")
-               for n, (a, b, c, ok) in enumerate(FEED))
+FEED = [("08:12", "Enquiry answered", "Reply drafted, approved and sent", "Inbox", 1),
+        ("09:30", "Booking confirmed", "Reminder set for the day before", "Calendar", 1),
+        ("10:05", "Invoice followed up", "Reminder approved and sent", "Accounting", 1),
+        ("11:40", "Weekly figures sent", "Dashboard shared with the team", "Slack", 1),
+        ("12:15", "Proposal drafted", "In your format, ready for your OK", "Claude", 0)]
+feed = ''.join('<li class="fi%s" style="--d:%d"><time>%s</time><span><b>%s</b><small>%s &middot; %s</small></span><em>%s</em></li>'
+               % ("" if ok else " wait", 5 + n, t, e(a), e(b), e(c), "Done" if ok else "Needs your OK")
+               for n, (t, a, b, c, ok) in enumerate(FEED))
 hero = '''<section class="hero" id="top"><div class="wrap hg">
   <div class="ht">
   <p class="eyebrow ld" style="--d:0">%s</p>
@@ -52,24 +52,25 @@ hero = '''<section class="hero" id="top"><div class="wrap hg">
   <div class="ctas ld" style="--d:3"><a class="btn" href="#contact">%s</a><a class="btn ghost" href="#work">%s</a></div>
   <ul class="proof ld" style="--d:4">%s</ul>
   </div>
-  <div class="feed ld" style="--d:3" aria-hidden="true"><div class="fh"><span><i></i>Handled today</span><span>Sample</span></div><ol>%s</ol></div>
+  <figure class="feed ld" style="--d:3" aria-hidden="true"><div class="fh"><span>Handled today</span><span>Sample</span></div><ol>%s</ol>
+    <figcaption>Fig. 00 &middot; One morning, followed up. Sample data.</figcaption></figure>
 </div></section>''' % (e(HERO_EYEBROW), e(HEAD_TEXT), e(INTRO), e(HERO_BTN), e(HERO_LINK),
-                      "".join('<li><i aria-hidden="true"></i>%s</li>' % e(x) for x in HERO_PROOF), feed)
+                      "".join('<li>%s</li>' % e(x) for x in HERO_PROOF), feed)
 
 # ── selected work ──
 work = '''<section id="work"><div class="wrap">
   <div class="sh rv"><p class="lab">Selected work</p><h2>Each project started with one loose end.</h2></div>
-  <div class="grid-lead">%s</div>
-  <div class="grid-2">%s</div>
+  <div class="plates">%s</div>
   <div class="sh sh-sm rv"><p class="lab">My own products</p></div>
-  <div class="grid-3">%s</div>
-</div></section>''' % (card(0, "big"), "".join(card(k) for k in (2, 3, 1, 4)), "".join(card(k, "small") for k in (5, 6, 7)))
+  <div class="plates three">%s</div>
+</div></section>''' % ("".join(card(k, i + 1, "p%d" % (i + 1)) for i, k in enumerate((0, 2, 3, 1, 4))),
+                      "".join(card(k, i + 6) for i, k in enumerate((5, 6, 7))))
 
 # ── services, each with its starting price ──
 P = {name: (price, frm) for name, price, frm, _ in PRICING}
 def price(name):
     p, f = P[name]
-    return '<p class="from">%s<b>%s</b>%s</p>' % ("From " if f == "from" else "", e(p), " a month" if f == "a month" else "")
+    return '<p class="cp"><small>%s</small><b>%s</b></p>' % ("from" if f == "from" else "a month" if f == "a month" else "", e(p))
 SERV = [
     ("01", "Websites and apps.", "Websites, online shops, booking apps and dashboards, designed and built from scratch.",
      EXAMPLES["build"] + ["Visibility in search and AI answers (SEO and GEO)"], "Websites and online shops"),
@@ -82,10 +83,10 @@ SERV = [
 ]
 services = '''<section id="services" class="tint"><div class="wrap">
   <div class="sh rv"><p class="lab">Services</p><h2>What I can do for you.</h2></div>
-  <div class="svc">%s</div>
+  <ol class="cat">%s</ol>
   <div class="conn rv"><div><h3>%s</h3><p>%s</p></div><ul>%s</ul></div>
-</div></section>''' % ("".join('<article class="sv rv" style="--i:%d"><span class="n">%s</span><h3>%s</h3><p>%s</p><ul>%s</ul>%s</article>'
-                              % (i, n, e(t), e(d), "".join("<li>%s</li>" % e(x) for x in xs), price(pn))
+</div></section>''' % ("".join('<li class="ci rv"><span class="cn">%s</span><h3>%s</h3><div class="cd"><p>%s</p><ul>%s</ul></div>%s</li>'
+                              % (n, e(t), e(d), "".join("<li>%s</li>" % e(x) for x in xs), price(pn))
                               for i, (n, t, d, xs, pn) in enumerate(SERV)),
                       e(CONNECT_HEAD), e(CONNECT_INTRO + " " + CONNECT_NOTE),
                       "".join("<li><b>%s</b><span>%s</span></li>" % (e(t), e(d)) for _, t, d in CONNECTS))
@@ -130,7 +131,7 @@ contact = '''<section id="contact" class="dark"><div class="wrap ct">
     <label>What takes up most of your week?<textarea name="brief" rows="4"></textarea></label>
     <div class="ft-row"><button class="btn" type="submit">Send</button><p class="msg" id="cfm" role="status">%s</p></div>
   </form>
-</div></section>''' % (e(CLOSE_HEAD), e(CLOSE_TEXT), "".join('<li><i aria-hidden="true"></i>%s</li>' % e(x) for x in HERO_PROOF),
+</div></section>''' % (e(CLOSE_HEAD), e(CLOSE_TEXT), "".join('<li>%s</li>' % e(x) for x in HERO_PROOF),
                       ('<p class="mail">Or write to <a href="mailto:%s">%s</a></p>' % (e(EMAIL), e(EMAIL))) if EMAIL else "",
                       "".join('<label><input type="checkbox" name="topic" value="%s"><span>%s</span></label>' % (e(t), e(t)) for t in TOPICS),
                       e(CLOSE_NOTE))
@@ -175,62 +176,64 @@ section{padding:var(--sec) 0}
 .hero{margin:10px;border-radius:22px;background:var(--navy);color:var(--paper);padding:clamp(120px,15vh,160px) 0 clamp(56px,8vh,90px);min-height:min(94vh,880px);display:flex;align-items:center}
 .eyebrow{font-size:14px;color:rgba(233,231,222,.7)}
 .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(40px,6vw,96px);align-items:center}
-.feed{border-radius:18px;background:rgba(20,26,24,.55);border:1px solid rgba(233,231,222,.12);box-shadow:0 40px 80px -50px rgba(0,0,0,.8),inset 0 1px 0 rgba(233,231,222,.08);padding:16px}
-.fh{display:flex;justify-content:space-between;font-size:12px;color:rgba(233,231,222,.55);padding:2px 4px 12px}
-.fh span:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--paper);font-weight:500}
-.fh span:last-child{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.fh i{width:7px;height:7px;border-radius:50%;background:#6FBF8B;box-shadow:0 0 0 4px rgba(111,191,139,.16)}
-.feed ol{display:grid;gap:8px}
-.fi{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(233,231,222,.07);border:1px solid rgba(233,231,222,.08);
-  opacity:0;transform:translateY(10px);animation:ld .7s var(--ease) forwards;animation-delay:calc(var(--d) * .12s + .1s)}
-.fi > i{width:8px;height:8px;border-radius:50%;background:#6FBF8B}
-.fi span{min-width:0;display:grid;gap:2px}.fi b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fi small{font-size:12.5px;color:rgba(233,231,222,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fi em{font-style:normal;font-size:11px;color:rgba(233,231,222,.55);border:1px solid rgba(233,231,222,.16);border-radius:999px;padding:3px 9px}
-.fi s{text-decoration:none;font-size:11px;font-weight:500;color:#8FD3A6;white-space:nowrap}
-.fi.wait{background:rgba(233,231,222,.12);border-color:rgba(233,231,222,.22)}.fi.wait > i{background:#E2C27A}.fi.wait s{color:var(--ink);background:var(--paper);border-radius:999px;padding:4px 10px}
+.feed{margin:0;background:var(--paper);color:var(--ink);border-radius:4px;padding:22px 24px 16px;box-shadow:0 40px 70px -40px rgba(0,0,0,.75)}
+.fh{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--ink);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.fh span:last-child{color:var(--soft)}
+.fi{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);
+  opacity:0;transform:translateY(8px);animation:ld .7s var(--ease) forwards;animation-delay:calc(var(--d) * .12s + .1s)}
+.fi time{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.fi span{min-width:0;display:grid;gap:2px}.fi b{font-weight:500;font-size:14.5px}
+.fi small{font-size:12.5px;color:var(--soft)}
+.fi em{font-style:normal;font-size:12px;color:var(--soft)}
+.fi.wait em{color:var(--ink);font-weight:500;border:1px solid var(--ink);border-radius:3px;padding:3px 8px}
+.feed figcaption{padding-top:12px;font-size:11.5px;letter-spacing:.02em;color:var(--soft)}
 .hero h1{font-size:clamp(2.5rem,5vw,4.6rem);max-width:13ch;margin-top:18px;text-wrap:balance}
 .sub{margin-top:24px;max-width:58ch;font-size:var(--lede);color:rgba(233,231,222,.8)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(233,231,222,.16);font-size:14px;color:rgba(233,231,222,.78)}
-.proof li,.ct-p li{display:flex;align-items:center;gap:9px}
-.proof i,.ct-p i{width:16px;height:16px;border-radius:50%;background:rgba(122,196,140,.22);position:relative;flex:none}
-.proof i::after,.ct-p i::after{content:"";position:absolute;left:5px;top:3px;width:4px;height:7px;border:solid #8fd0a0;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.proof{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:36px;padding-top:24px;border-top:1px solid rgba(233,231,222,.16);font-size:14px;color:rgba(233,231,222,.78)}
+.proof li{padding-right:20px}.proof li + li{padding-left:20px;border-left:1px solid rgba(233,231,222,.25)}
 .ld{opacity:0;transform:translateY(14px);animation:ld .8s var(--ease) forwards;animation-delay:calc(var(--d) * .08s + .1s)}
 @keyframes ld{to{opacity:1;transform:none}}
 
 /* work */
 
-.pc{display:block;text-decoration:none;border-radius:var(--r)}
-.pv{background:var(--paper2);border-radius:var(--r);aspect-ratio:595/476;overflow:hidden;transition:transform .6s var(--ease)}
+.pl{display:block;text-decoration:none;color:inherit}
+.pl figure{margin:0}
+.pv{background:var(--paper2);border:1px solid var(--rule);border-radius:2px;aspect-ratio:595/476;overflow:hidden}
 .pv svg{width:100%;height:100%;display:block}
-.pc:hover .pv{transform:scale(.985)}
-.pm{padding-top:18px}.pm small{font-size:13px;color:var(--soft)}
-.pm h3{font-size:var(--h3);margin-top:6px;max-width:28ch}
-.ps{margin-top:8px;font-size:14px;color:var(--soft)}
-.go{display:inline-block;margin-top:12px;font-size:14px;font-weight:500;border-bottom:1px solid currentColor}
-.big{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,4vw,56px);align-items:center}
-.big .pm h3{font-size:clamp(1.6rem,2.6vw,2.4rem)}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,64px) clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px)}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,32px)}
-.small .pm h3{font-size:1.15rem}
+.pl figcaption{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-top:14px;margin-top:14px;border-top:1px solid var(--ink)}
+.fg-n{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.fg-c{display:grid;gap:4px}.fg-c small{font-size:12.5px;color:var(--soft)}
+.fg-c b{font-family:Fraunces,serif;font-weight:300;font-size:var(--h3);line-height:1.15;letter-spacing:-.01em;max-width:30ch}
+.fg-c span{font-size:13.5px;color:var(--soft)}
+.pl b{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.pl:hover b,.pl:focus-visible b{background-size:100% 1px}
+.plates{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);row-gap:clamp(48px,6vw,96px);align-items:start}
+.p1{grid-column:1 / 9}.p1 .fg-c b{font-size:clamp(1.5rem,2.4vw,2.2rem)}
+.p2{grid-column:9 / 13;align-self:end}
+.p3{grid-column:1 / 6}
+.p4{grid-column:7 / 13;margin-top:clamp(40px,8vw,120px)}
+.p5{grid-column:4 / 11}
+.three .pl{grid-column:span 4}.three .fg-c b{font-size:1.15rem}
 .pv .d{opacity:0;transform:translateY(6px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--j,0) * 70ms + 150ms)}
 .in .pv .d{opacity:1;transform:none}
 
 /* services */
 .tint{background:var(--paper2)}
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.sv{background:var(--paper);border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column}
-.sv .n{font-size:12px;letter-spacing:.14em;color:var(--soft)}
-.sv h3{font-size:var(--h3);margin-top:14px}
-.sv > p{margin-top:12px;font-size:14.5px;color:var(--soft)}
-.sv ul{margin:20px 0 24px;border-top:1px solid var(--rule)}
-.sv li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
-.from{margin-top:auto;font-size:13px;color:var(--soft)}.from b{font-family:Fraunces,serif;font-weight:300;font-size:26px;color:var(--ink);margin-left:6px}
-.conn{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px);margin-top:16px;background:var(--paper);border-radius:var(--r);padding:clamp(28px,3vw,44px)}
+.cat{border-top:1px solid var(--ink)}
+.ci{display:grid;grid-template-columns:56px minmax(0,4fr) minmax(0,6fr) minmax(0,2.2fr);gap:clamp(16px,2.4vw,32px);align-items:baseline;padding:clamp(28px,3vw,40px) 0;border-bottom:1px solid var(--rule)}
+.cn{font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--soft)}
+.ci h3{font-size:clamp(1.5rem,2.4vw,2.2rem)}
+.cd p{font-size:15px;color:var(--ink);max-width:52ch}
+.cd ul{margin-top:12px;font-size:13.5px;color:var(--soft);line-height:1.7}
+.cd li{display:inline}.cd li + li::before{content:"  \00B7  ";white-space:pre}
+.cp{text-align:right;display:grid;gap:2px}.cp small{font-size:12px;color:var(--soft)}
+.cp b{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.5rem,2.2vw,2rem);font-variant-numeric:tabular-nums}
+.conn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,96px);padding-top:28px;border-top:1px solid var(--ink)}
 .conn h3{font-size:var(--h3)}.conn p{margin-top:12px;font-size:14.5px;color:var(--soft)}
-.conn ul{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--rule)}
-.conn li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}.conn li b{display:block;font-weight:500}.conn li span{display:block;margin-top:2px;font-size:13.5px;color:var(--soft)}
+.conn ul{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.conn li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}.conn li:nth-child(-n+2){padding-top:0}
+.conn li b{display:block;font-weight:500}.conn li span{display:block;margin-top:2px;font-size:13.5px;color:var(--soft)}
 
 /* why */
 .dark{background:var(--navy);color:var(--paper);margin:10px;border-radius:22px}
@@ -273,7 +276,7 @@ section{padding:var(--sec) 0}
 .ct{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:start}
 .ct h2{font-size:var(--h2);margin-top:14px}
 .lead{margin-top:20px;font-size:var(--lede);color:rgba(233,231,222,.8);max-width:46ch}
-.ct-p{margin-top:28px;display:grid;gap:10px;font-size:14px;color:rgba(233,231,222,.8)}
+.ct-p{margin-top:28px;font-size:14px;color:rgba(233,231,222,.8);border-top:1px solid rgba(233,231,222,.2)}.ct-p li{padding:10px 0;border-bottom:1px solid rgba(233,231,222,.2)}
 .mail{margin-top:28px;font-size:14px;color:rgba(233,231,222,.8)}
 .ct-f{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,36px);display:grid;gap:16px}
 .ct-f label{display:grid;gap:6px;font-size:13px;font-weight:500}
@@ -301,16 +304,19 @@ fieldset{border:0}legend{font-size:13px;font-weight:500;margin-bottom:8px}
 .rv.in{opacity:1;transform:none}
 .steps.rv{opacity:1;transform:none}
 
-@media(max-width:1020px){.svc{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(max-width:1020px){.links{display:none}.ci{grid-template-columns:44px minmax(0,1fr) auto}.cd{grid-column:2 / -1;grid-row:2}}
 @media(max-width:820px){
-  .big,.conn ul,.grid-2,.grid-3,.conn,.rules,.qa-w,.ct,.fg{grid-template-columns:1fr}
+  .conn ul,.conn,.rules,.qa-w,.ct,.fg{grid-template-columns:1fr}
+  .plates .pl{grid-column:1 / -1!important;margin-top:0!important}.three{row-gap:48px}
+  .proof{display:grid}.proof li,.proof li + li{padding:8px 0;border-left:0;border-bottom:1px solid rgba(233,231,222,.16)}
+  .conn li:nth-child(2){padding-top:12px}
   .steps{grid-template-columns:1fr;gap:22px}.steps li{padding:0 0 0 26px}.steps li::before{left:4px;right:auto;top:6px;bottom:-22px;width:1px;height:auto;transform:scaleY(0)}
   .steps.in li::before{transform:scaleY(1)}.steps li::after{top:2px;left:0}.steps li:last-child::before{display:none}
   .pr li{grid-template-columns:1fr auto}.pr p{grid-column:1 / -1;grid-row:2}
   .row{grid-template-columns:1fr}.fg > div:last-child{justify-self:start}
-  .hero{min-height:0}.hg{grid-template-columns:1fr}.fi{grid-template-columns:8px minmax(0,1fr) auto}.fi em{display:none}.fi:nth-child(n+4){display:none}.nav{padding-left:18px}.nav .btn.sm{padding:0 14px}
+  .hero{min-height:0}.hg{grid-template-columns:1fr}.fi:nth-child(n+4){display:none}.feed{padding:18px 18px 12px}.fi{grid-template-columns:42px minmax(0,1fr) auto}.nav{padding-left:18px}.nav .btn.sm{padding:0 14px}
 }
-@media(max-width:560px){.svc{grid-template-columns:1fr}}
+@media(max-width:560px){.ci{grid-template-columns:1fr auto}.cn{display:none}.cd{grid-column:1 / -1}}
 @media(prefers-reduced-motion:reduce){.rv,.ld,.fi,.pv .d{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 '''
 
@@ -339,6 +345,5 @@ doc = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 %s
 </body></html>''' % (CSS, nav, hero, work, services, why, process, pricing, faq, contact, foot, JS)
 
-os.makedirs("../v5", exist_ok=True)
-open("../v5/index.html", "w").write(doc)
-print("v5 ok", len(doc), "drawings", len(VZ))
+if __name__ == "__main__":
+    import v5menus  # writes /v5/ with the chosen menu, and /v5/menus/ with all ten

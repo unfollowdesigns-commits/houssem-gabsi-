@@ -22,53 +22,7 @@ HOW = ["The menu bar grows into a large panel. Each link shows its own picture."
        "The page drops down, and the other pages sit above it as cards.",
        "The whole page moves down and shows the links underneath."]
 
-# ── keep only the rules one style needs ──
-def rules(css):
-    out, i = [], 0
-    while True:
-        j = css.find("{", i)
-        if j < 0:
-            return out
-        sel = css[i:j].strip()
-        if sel.startswith("@"):
-            depth, k = 1, j + 1
-            while depth:
-                depth += {"{": 1, "}": -1}.get(css[k], 0)
-                k += 1
-            out.append((sel, rules(css[j + 1:k - 1])))
-            i = k
-        else:
-            k = css.find("}", j)
-            out.append((sel, css[j + 1:k].strip()))
-            i = k + 1
-
-def keep(css, n):
-    def walk(rs):
-        res = []
-        for sel, body in rs:
-            if isinstance(body, list):
-                inner = walk(body)
-                if inner:
-                    res.append("%s{%s}" % (sel, "".join(inner)))
-                continue
-            kept = []
-            for s in sel.split(","):
-                s = s.strip()
-                if ".pick" in s or ".nt" in s:
-                    continue
-                ms = re.findall(r'\[data-m="(\d+)"\]', s)
-                if ms and ms[0] != str(n):
-                    continue
-                s = re.sub(r'\[data-m="\d+"\]', "", s).strip()
-                kept.append(s or ":root")
-            if kept:
-                res.append("%s{%s}" % (",".join(dict.fromkeys(kept)), body))
-        return res
-    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-    for junk in ('.mp{padding-bottom:76px!important}', '[data-m="2"] .mp{padding-bottom:76px!important}',
-                 '[data-m="4"] .mp,[data-m="6"] .mp{padding-bottom:84px}', '[data-m="5"] .bbar{bottom:84px}', '[data-m="5"] .bbar{bottom:76px}'):
-        css = css.replace(junk, "")
-    return "\n".join(walk(rules(css)))
+from menu_core import rules, keep, MENU_JS as JS
 
 FONTS = '''@font-face{font-family:Fraunces;font-weight:300 700;font-display:swap;src:url(../fonts/fraunces-latin.woff2) format("woff2")}
 @font-face{font-family:Archivo;font-weight:400 600;font-display:swap;src:url(../fonts/archivo-latin.woff2) format("woff2")}'''
@@ -105,43 +59,12 @@ html.embed{scrollbar-width:none;scrollbar-gutter:auto}html.embed::-webkit-scroll
 @media(max-width:700px){.t-grid{grid-template-columns:1fr}}
 '''
 
-JS = r'''<script>(function(){
-/* Menu: open, close, and go to a section. The page is held still while the menu is open, so it can move as one piece. */
-var H=document.documentElement,site=document.getElementById('site'),app=document.getElementById('app'),menu=document.getElementById('menu'),
-  nav=document.querySelector('.nav'),bbar=document.getElementById('bbar'),btns=[].slice.call(document.querySelectorAll('.mbtn')),OUT=CLOSEMS,open=false,sy=0,tm=0,last=null;
-function px(v){return Math.round(v)+'px'}
-function vars(){var r=nav.getBoundingClientRect(),W=innerWidth,Hh=innerHeight,s=menu.style;
-  s.setProperty('--nt',px(r.top));s.setProperty('--nl',px(r.left));s.setProperty('--nr',px(W-r.right));s.setProperty('--nb',px(Hh-r.bottom));
-  if(bbar){var b=bbar.getBoundingClientRect();s.setProperty('--bt',px(b.top));s.setProperty('--bl',px(b.left));s.setProperty('--br',px(W-b.right));s.setProperty('--bb',px(Hh-b.bottom));}
-  var mb=(nav.querySelector('.mbtn')||btns[0]).getBoundingClientRect(),dw=Math.min(620,W);s.setProperty('--cx',px(mb.left+mb.width/2-(W-dw)));s.setProperty('--cy',px(mb.top+mb.height/2));}
-function show(k){[].forEach.call(menu.querySelectorAll('.mf'),function(f){f.classList.toggle('on',+f.dataset.k===k)});}
-function doOpen(kb){if(open)return;open=true;clearTimeout(tm);last=document.activeElement;sy=scrollY;vars();
-  H.classList.add('mfix');site.style.marginTop=-sy+'px';btns.forEach(function(b){b.setAttribute('aria-expanded','true')});show(0);
-  requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add('mo');if(kb)setTimeout(function(){var a=menu.querySelector('.pg,.ml a');if(a&&a.offsetParent)a.focus({preventScroll:true});},450);});});}
-function doClose(toY){if(!open)return;open=false;var y=toY==null?sy:toY;if(toY!=null)site.style.marginTop=-y+'px';
-  H.classList.remove('mo');btns.forEach(function(b){b.setAttribute('aria-expanded','false')});
-  tm=setTimeout(function(){H.classList.remove('mfix');site.style.marginTop='';scrollTo({top:y,behavior:'instant'});if(last&&toY==null)last.focus({preventScroll:true});},OUT);}
-function target(h){var el=document.querySelector(h);if(!el)return 0;var y=0;while(el&&el!==site){y+=el.offsetTop;el=el.offsetParent;}return Math.max(0,y-90);}
-btns.forEach(function(b){b.addEventListener('click',function(ev){open?doClose():doOpen(ev.detail===0);});});
-[].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(ev){doOpen(ev.detail===0);});});
-menu.addEventListener('click',function(ev){if(ev.target.closest('[data-close]')){doClose();return;}
-  var a=ev.target.closest('a[href^="#"]');if(a){ev.preventDefault();doClose(target(a.getAttribute('href')));}});
-[].forEach.call(menu.querySelectorAll('.ml a,.pg'),function(a){var k=+a.dataset.k;a.addEventListener('mouseenter',function(){show(k)});a.addEventListener('focus',function(){show(k)});});
-app.addEventListener('click',function(ev){if(open){ev.preventDefault();ev.stopPropagation();doClose();}},true);
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&open)doClose();});
-addEventListener('resize',function(){if(!open)vars();});vars();
-/* the preview page plays the menu through a message, so it also works from a folder on your computer */
-if(/[?&]embed/.test(location.search))H.classList.add('embed');
-addEventListener('message',function(ev){if(ev.data==='menu:toggle'){open?doClose():doOpen(false);}});
-})();</script>'''
-
 burger = '<span class="bg" aria-hidden="true"><i></i><i></i></span>'
 figs = "".join('<figure class="mf%s" data-k="%d"><div class="mfv">%s</div><figcaption>Fig. %02d &middot; %s</figcaption></figure>'
                % (" on" if i == 0 else "", i, VZ.get(k, ""), i + 1, e(t)) for i, (t, _, k) in enumerate(LINKS))
 links = "".join('<a href="%s" data-k="%d" style="--i:%d"><small>%02d</small><span>%s</span></a>' % (h, i, i, i + 1, e(t))
                 for i, (t, h, _) in enumerate(LINKS))
-cards = "".join('<a class="pg" href="%s" data-k="%d" style="--i:%d"><div class="pgv">%s</div><p><small>%02d</small>%s</p></a>'
-                % (h, i, i, VZ.get(k, ""), i + 1, e(t)) for i, (t, h, k) in enumerate(LINKS))
+cards = v5menus.sheets("[Your studio]", LINKS)
 SAMPLE = "Sample text. Replace it with your own."
 
 def page(n):

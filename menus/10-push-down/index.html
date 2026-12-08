@@ -92,12 +92,14 @@ html{scrollbar-gutter:stable;background:var(--paper)}
 .mo .app::after{opacity:1;pointer-events:auto;cursor:pointer}
 .bbar{display:none}
 .pg{display:block;text-decoration:none;color:var(--paper)}
-.pgv{aspect-ratio:3/4;border-radius:14px;background:var(--paper);overflow:hidden;display:flex;align-items:center;transition:transform .5s var(--ease)}
+.sheet{display:flex;flex-direction:column;aspect-ratio:3/4;background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 12px 14px;
+  box-shadow:0 24px 40px -28px rgba(0,0,0,.7);transition:transform .5s var(--ease)}
+.sh-h{display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--ink);font:500 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.pgv{flex:1;min-height:0;display:flex;align-items:center}
 .pgv svg{width:100%;height:auto;display:block}
 .pgv .d{opacity:1;transform:none}
-.pg:hover .pgv{transform:translateY(-8px)}
-.pg p{margin-top:10px;display:flex;gap:10px;align-items:baseline;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.1rem,1.5vw,1.4rem)}
-.pg p small{font:500 11px Archivo,sans-serif;letter-spacing:.14em;opacity:.55}
+.sh-t{padding-top:10px;border-top:1px solid var(--rule);font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.05rem,1.5vw,1.4rem);line-height:1.1;letter-spacing:-.01em}
+.pg:hover .sheet,.pg:focus-visible .sheet{transform:translateY(-6px)}
 .menu{z-index:40}
 .mp{bottom:auto;height:var(--ph);background:var(--ink)}
 .mbody{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
