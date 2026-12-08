@@ -80,3 +80,27 @@ if(/[?&]embed/.test(location.search))H.classList.add('embed');
 addEventListener('message',function(ev){if(ev.data==='menu:toggle'){open?doClose():doOpen(false);}});
 })();</script>'''
 
+
+
+# Menu style 9: fill each sheet with a live miniature of the section it opens, and drop the page just under the sheets.
+THUMB_JS = r'''<script>(function(){
+var H=document.documentElement,pgs=[].slice.call(document.querySelectorAll('.pg')),row=document.querySelector('.mpages'),built=false;
+if(!pgs.length||!row)return;
+function build(){if(built)return;built=true;
+  pgs.forEach(function(a){var t=document.querySelector(a.getAttribute('href')),v=a.querySelector('.pgv');if(!t||!v)return;
+    var c=t.cloneNode(true);c.removeAttribute('id');
+    [].forEach.call(c.querySelectorAll('[id]'),function(x){if(!x.closest('svg'))x.removeAttribute('id')});
+    [].forEach.call(c.querySelectorAll('[name],[for]'),function(x){x.removeAttribute('name');x.removeAttribute('for')});
+    [].forEach.call(c.querySelectorAll('.rv,.steps'),function(x){x.classList.add('in')});
+    var w=document.createElement('div');w.className='thw';w.setAttribute('inert','');w.appendChild(c);
+    v.textContent='';v.classList.add('th');v.appendChild(w);a._t=t;a._w=w;a._v=v;});}
+function fit(){build();
+  pgs.forEach(function(a){if(!a._w)return;var t=a._t,W=t.offsetWidth||innerWidth,tr=t.getBoundingClientRect(),h=t.querySelector('h1,h2'),x=0,y=0;
+    if(h){var hr=h.getBoundingClientRect();x=Math.max(0,hr.left-tr.left-40);y=Math.max(0,hr.top-tr.top-56);}
+    var V=Math.min(W-x,Math.max(760,W*.6)),k=a._v.clientWidth/V;
+    a._w.style.width=W+'px';a._w.style.transform='scale('+k+') translate('+(-x)+'px,'+(-y)+'px)';});
+  var r=row.getBoundingClientRect();if(r.height)H.style.setProperty('--drop',Math.round(r.bottom+36)+'px');}
+document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.mbtn,[data-open],.po'))requestAnimationFrame(fit)},true);
+addEventListener('message',function(ev){if(ev.data==='menu:toggle')requestAnimationFrame(fit)});
+addEventListener('resize',function(){if(built)fit()});
+})();</script>'''

@@ -22,7 +22,7 @@ HOW = ["The menu bar grows into a large panel. Each link shows its own picture."
        "The page drops down, and the other pages sit above it as cards.",
        "The whole page moves down and shows the links underneath."]
 
-from menu_core import rules, keep, MENU_JS as JS
+from menu_core import rules, keep, MENU_JS as JS, THUMB_JS
 
 FONTS = '''@font-face{font-family:Fraunces;font-weight:300 700;font-display:swap;src:url(../fonts/fraunces-latin.woff2) format("woff2")}
 @font-face{font-family:Archivo;font-weight:400 600;font-display:swap;src:url(../fonts/archivo-latin.woff2) format("woff2")}'''
@@ -111,7 +111,7 @@ def page(n):
 %s
 %s
 </body></html>''' % (n, name, HOW[n - 1], n, e(name), FONTS, BASE, css, nav, n, e(name), e(HOW[n - 1]), secs, bbar, menu,
-                     JS.replace("CLOSEMS", str(CLOSE_MS[n - 1])))
+                     JS.replace("CLOSEMS", str(CLOSE_MS[n - 1])) + (THUMB_JS if n == 9 else ""))
 
 # ── the preview page: all ten, each running live in a small window ──
 cards_ix = "".join('''<article class="ix"><div class="fr"><iframe src="%s/index.html?embed" title="%s" loading="lazy" tabindex="-1"></iframe><button type="button" class="play" data-i="%d">Play</button></div>

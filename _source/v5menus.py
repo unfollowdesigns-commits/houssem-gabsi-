@@ -3,6 +3,7 @@
 # Writes ../v5/menus/index.html (not indexed). Run after v5.py.
 import os
 import v5
+from menu_core import THUMB_JS
 from v5 import e, VZ, WORK, CSS, JS, hero, work, services, why, process, pricing, faq, contact, foot
 from cases import HERO_BTN, CTA_NOTE
 
@@ -27,10 +28,11 @@ figs = "".join('<figure class="mf%s" data-k="%d"><div class="mfv">%s</div><figca
 links = "".join('<a href="%s" data-k="%d" style="--i:%d"><small>%02d</small><span>%s</span></a>' % (h, i, i, i + 1, e(t))
                 for i, (t, h, _) in enumerate(LINKS))
 def sheets(brand, links=LINKS):
-    """Menu style 9: each section as a printed sheet with a running head, a figure and its title."""
-    return "".join('<a class="pg" href="%s" data-k="%d" style="--i:%d"><span class="sheet"><span class="sh-h"><span>%s</span><span>%02d</span></span>'
-                   '<span class="pgv">%s</span><span class="sh-t">%s</span></span></a>'
-                   % (h, i, i, e(brand), i + 1, VZ.get(k, ""), e(t)) for i, (t, h, k) in enumerate(links))
+    """Menu style 9: each section as a small page. The script fills each sheet with a live miniature of its section;
+    the drawing is the fallback without script. Number and name sit under the sheet, like a label."""
+    return "".join('<a class="pg" href="%s" data-k="%d" style="--i:%d"><span class="sheet"><span class="pgv" aria-hidden="true">%s</span></span>'
+                   '<span class="sh-t"><small>%02d</small>%s</span></a>'
+                   % (h, i, i, VZ.get(k, ""), i + 1, e(t)) for i, (t, h, k) in enumerate(links))
 cards = sheets("Loose Ends")
 
 menu = '''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
@@ -180,14 +182,20 @@ html{scrollbar-gutter:stable}
 .pg{display:block;text-decoration:none;color:var(--paper)}
 [data-m="9"] .pg{transform:translateY(-70vh)}
 .mo[data-m="9"] .pg{transform:none;transition:opacity .4s,transform 1s var(--bounce);transition-delay:calc(.25s + var(--i) * 60ms)}
-.sheet{display:flex;flex-direction:column;aspect-ratio:3/4;background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 12px 14px;
-  box-shadow:0 24px 40px -28px rgba(0,0,0,.7);transition:transform .5s var(--ease)}
-.sh-h{display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--ink);font:500 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.pgv{flex:1;min-height:0;display:flex;align-items:center}
+.sheet{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--paper);border-radius:2px;
+  box-shadow:0 1px 0 rgba(0,0,0,.25),0 22px 40px -22px rgba(0,0,0,.7);transition:transform .5s var(--ease)}
+.pgv{position:absolute;inset:0;display:flex;align-items:center;padding:14px}
 .pgv svg{width:100%;height:auto;display:block}.pgv .d{opacity:1;transform:none}
-.sh-t{padding-top:10px;border-top:1px solid var(--rule);font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.05rem,1.5vw,1.4rem);line-height:1.1;letter-spacing:-.01em}
+.pgv.th{display:block;padding:0}
+.thw{position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none;color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;letter-spacing:0;text-align:left}
+.thw *{transition:none!important;animation:none!important}
+.thw .rv,.thw .ld,.thw .fi,.thw .pv .d{opacity:1!important;transform:none!important}
+.sh-t{display:flex;align-items:baseline;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(233,231,222,.22);
+  font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.05rem,1.4vw,1.35rem);line-height:1.1;color:var(--paper)}
+.sh-t small{font:500 11px/1 Archivo,sans-serif;letter-spacing:.06em;color:rgba(233,231,222,.55);font-variant-numeric:tabular-nums}
 .pg:hover .sheet,.pg:focus-visible .sheet{transform:translateY(-6px)}
-.mo[data-m="9"] .app{transform:translateY(64vh) scale(.84);border-radius:22px;box-shadow:0 -30px 80px -20px rgba(0,0,0,.6)}
+.pg:focus-visible{outline:none}.pg:focus-visible .sheet{outline:2px solid var(--paper);outline-offset:4px}
+.mo[data-m="9"] .app{transform:translateY(var(--drop,64vh)) scale(.84);border-radius:22px;box-shadow:0 -30px 80px -20px rgba(0,0,0,.6)}
 
 /* 10. the whole page moves down and shows the links underneath */
 [data-m="10"] .menu{z-index:40}
@@ -218,7 +226,7 @@ html{background:var(--paper)}.mfix[data-m="3"],.mfix[data-m="7"],.mfix[data-m="9
   [data-m="10"]{--ph:min(66vh,480px)}
   [data-m="9"] .mpages{grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
   [data-m="9"] .pg{scroll-snap-align:start}
-  .mo[data-m="9"] .app{transform:translateY(58vh) scale(.86)}
+  .mo[data-m="9"] .app{transform:translateY(var(--drop,58vh)) scale(.86)}
   .mo[data-m="7"] .app{transform:translate(12vw,74vh) rotate(6deg)}
   [data-m="7"] .mp{padding-bottom:28vh!important}.mo[data-m="7"] .app{transform:translate(12vw,80vh) rotate(6deg)}
 }
@@ -275,7 +283,7 @@ doc = '''<!doctype html><html lang="en" data-m="1"><head><meta charset="utf-8"><
 %s
 %s
 %s
-</body></html>''' % (CSS, MCSS, nav, hero, work, services, why, process, pricing, faq, contact, foot, bbar, menu, picker, JS, MJS)
+</body></html>''' % (CSS, MCSS, nav, hero, work, services, why, process, pricing, faq, contact, foot, bbar, menu, picker, JS, MJS + THUMB_JS)
 
 os.makedirs("../v5/menus", exist_ok=True)
 open("../v5/menus/index.html", "w").write(doc)
@@ -305,6 +313,6 @@ one = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 %s
 %s
 </body></html>''' % (CSS, keep(MCSS, CHOSEN), nav, hero, work, services, why, process, pricing, faq, contact, foot, menu_one, JS,
-                     MENU_JS.replace("CLOSEMS", str(CLOSE_MS[CHOSEN - 1])))
+                     MENU_JS.replace("CLOSEMS", str(CLOSE_MS[CHOSEN - 1])) + THUMB_JS)
 open("../v5/index.html", "w").write(one)
 print("v5 ok (menu %d)" % CHOSEN, len(one))
