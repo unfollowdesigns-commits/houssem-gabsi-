@@ -55,7 +55,7 @@ html{scrollbar-gutter:stable}
 :root{--io:cubic-bezier(.76,0,.24,1);--bounce:cubic-bezier(.34,1.42,.5,1);--dw:min(460px,88vw);--ph:min(72vh,620px)}
 .nav{z-index:50}
 .nr{display:flex;align-items:center;gap:8px}
-.mbtn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px 0 14px;border-radius:999px;border:1px solid rgba(27,32,28,.18);background:transparent;color:var(--ink);font:500 14px Archivo,sans-serif;cursor:pointer;transition:background .3s}
+.mbtn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px 0 14px;border-radius:3px;border:1px solid rgba(27,32,28,.18);background:transparent;color:var(--ink);font:500 14px Archivo,sans-serif;cursor:pointer;transition:background .3s}
 .mbtn:hover{background:rgba(27,32,28,.06)}
 .bg{display:grid;gap:4px;width:16px}.bg i{display:block;height:1.5px;background:currentColor;border-radius:2px;transition:transform .5s var(--io)}
 .mo .bg i:first-child{transform:translateY(2.75px) rotate(45deg)}.mo .bg i:last-child{transform:translateY(-2.75px) rotate(-45deg)}
@@ -77,7 +77,7 @@ html{scrollbar-gutter:stable}
 .mp{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px clamp(20px,4vw,56px) clamp(20px,3vw,36px);background:var(--navy);color:var(--paper);overflow:hidden}
 .mtop{display:flex;justify-content:space-between;align-items:center;min-height:42px}
 .mtop .brand{font-size:18px}
-.mclose{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:500 14px Archivo,sans-serif;cursor:pointer;opacity:.9}
+.mclose{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:3px;border:1px solid currentColor;background:transparent;color:inherit;font:500 14px Archivo,sans-serif;cursor:pointer;opacity:.9}
 .mclose i{position:relative;width:12px;height:12px}.mclose i::before,.mclose i::after{content:"";position:absolute;left:0;right:0;top:5px;height:1.5px;background:currentColor;transform:rotate(45deg)}.mclose i::after{transform:rotate(-45deg)}
 .mbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .ml{display:grid}
@@ -191,7 +191,7 @@ html{scrollbar-gutter:stable}
 .thw *{transition:none!important;animation:none!important}
 .thw .rv,.thw .ld,.thw .fi,.thw .pv .d{opacity:1!important;transform:none!important}
 .sh-t{display:flex;align-items:baseline;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(233,231,222,.22);
-  font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.05rem,1.4vw,1.35rem);line-height:1.1;color:var(--paper)}
+  font-family:"Familjen Grotesk",Fraunces,serif;font-weight:500;letter-spacing:-.02em;font-size:clamp(1.05rem,1.4vw,1.35rem);line-height:1.1;color:var(--paper)}
 .sh-t small{font:500 11px/1 Archivo,sans-serif;letter-spacing:.06em;color:rgba(233,231,222,.55);font-variant-numeric:tabular-nums}
 .pg:hover .sheet,.pg:focus-visible .sheet{transform:translateY(-6px)}
 .pg:focus-visible{outline:none}.pg:focus-visible .sheet{outline:2px solid var(--paper);outline-offset:4px}
@@ -292,6 +292,11 @@ print("menus ok", len(doc))
 # ── /v5/ with the chosen menu (Houssem chose style 9, page drop, on 8 Dec 2026) ──
 from menu_core import keep, MENU_JS
 CHOSEN = 9
+# The chosen page gets a flat menu bar across the top, with a rule under it, in place of the floating pill.
+NAV_FLAT = '''
+.nav{top:0;left:0;right:0;transform:none;width:auto;height:64px;border-radius:0;padding:0 max(var(--gut),calc((100% - var(--wrap)) / 2));
+  background:rgba(233,231,222,.96);box-shadow:inset 0 -1px 0 var(--rule)}
+'''
 CLOSE_MS = [950, 700, 1000, 900, 950, 950, 1000, 950, 1000, 900]
 menu_one = '''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mp">
@@ -312,7 +317,7 @@ one = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 %s
 %s
 %s
-</body></html>''' % (CSS, keep(MCSS, CHOSEN), nav, hero, work, services, why, process, pricing, faq, contact, foot, menu_one, JS,
+</body></html>''' % (CSS + NAV_FLAT, keep(MCSS, CHOSEN), nav, hero, work, services, why, process, pricing, faq, contact, foot, menu_one, JS,
                      MENU_JS.replace("CLOSEMS", str(CLOSE_MS[CHOSEN - 1])) + THUMB_JS)
 open("../v5/index.html", "w").write(one)
 print("v5 ok (menu %d)" % CHOSEN, len(one))
