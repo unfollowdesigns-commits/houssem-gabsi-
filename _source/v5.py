@@ -41,26 +41,21 @@ FEED = [("08:12", "Enquiry answered", "Reply drafted, approved and sent", "Inbox
         ("10:05", "Invoice followed up", "Reminder approved and sent", "Accounting", 1),
         ("11:40", "Weekly figures sent", "Dashboard shared with the team", "Slack", 1),
         ("12:15", "Proposal drafted", "In your format, ready for your OK", "Claude", 0)]
-tline = ''.join('<li class="%s" style="--d:%d"><time>%s</time><i aria-hidden="true"></i><b>%s</b><small>%s</small></li>'
-                % ("" if ok else "wait", 5 + n, t, e(a), e(c) if ok else "Waiting for your OK")
-                for n, (t, a, b, c, ok) in enumerate(FEED))
-SECTIONS = 8  # hero, work, services, how I work, process, prices, questions, contact
-# The hero follows Houssem's own films (media/whatido, media/leak-film): heavy condensed capitals, a red full stop,
-# and the "What I do" film beside the headline as proof of the work.
+feed = ''.join('<li class="fi%s" style="--d:%d"><time>%s</time><span><b>%s</b><small>%s &middot; %s</small></span><em>%s</em></li>'
+               % ("" if ok else " wait", 5 + n, t, e(a), e(b), e(c), "Done" if ok else "Needs your OK")
+               for n, (t, a, b, c, ok) in enumerate(FEED))
 hero = '''<section class="hero" id="top"><div class="wrap hg">
-  <div class="rh ld" style="--d:0"><span>%s</span><span>01 / %02d</span></div>
   <div class="ht">
-    <h1 class="ld" style="--d:1">%s<span class="dot">.</span></h1>
-    <p class="sub ld" style="--d:2">%s</p>
-    <div class="ctas ld" style="--d:3"><a class="btn" href="#contact">%s</a><a class="tl" href="#work">%s</a></div>
-    <ul class="proof ld" style="--d:4">%s</ul>
+  <p class="eyebrow ld" style="--d:0">%s</p>
+  <h1 class="ld" style="--d:1">%s</h1>
+  <p class="sub ld" style="--d:2">%s</p>
+  <div class="ctas ld" style="--d:3"><a class="btn" href="#contact">%s</a><a class="btn ghost" href="#work">%s</a></div>
+  <ul class="proof ld" style="--d:4">%s</ul>
   </div>
-  <figure class="film ld" style="--d:2"><div class="fv"><video id="film" muted playsinline loop preload="metadata" poster="/media/whatido.jpg" width="1080" height="1350">
-      <source src="/media/whatido.webm" type="video/webm"><source src="/media/whatido-s.mp4" type="video/mp4"></video>
-      <button class="fp" type="button" aria-label="Pause the film" aria-pressed="false"><i aria-hidden="true"></i></button></div>
-    <figcaption><span>Fig. 01</span><span>What I do. A short film, made by Loose Ends.</span></figcaption></figure>
-</div></section>''' % (e(HERO_EYEBROW), SECTIONS, e(HEAD_TEXT.rstrip(".")), e(INTRO), e(HERO_BTN), e(HERO_LINK),
-                      "".join('<li>%s</li>' % e(x) for x in HERO_PROOF))
+  <figure class="feed ld" style="--d:3" aria-hidden="true"><div class="fh"><span>Handled today</span><span>Sample</span></div><ol>%s</ol>
+    <figcaption>Fig. 00 &middot; One morning, followed up. Sample data.</figcaption></figure>
+</div></section>''' % (e(HERO_EYEBROW), e(HEAD_TEXT), e(INTRO), e(HERO_BTN), e(HERO_LINK),
+                      "".join('<li>%s</li>' % e(x) for x in HERO_PROOF), feed)
 
 # ── selected work ──
 work = '''<section id="work"><div class="wrap">
@@ -147,8 +142,8 @@ foot = '''<footer class="foot"><div class="wrap"><div class="fg">
   <div><a class="btn sm light" href="#contact">%s</a></div>
 </div></div></footer>''' % (e(FOOT_DESC), e(HERO_BTN))
 
-CSS = FONTS + '\n@font-face{font-family:"Archivo Wide";src:url(/fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}\n@font-face{font-family:"Familjen Grotesk";src:url(/fonts/Familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}' + r'''
-:root{--paper:#E9E7DE;--paper2:#DFDCD1;--ink:#1B201C;--soft:#4E554E;--rule:rgba(27,32,28,.14);--door:#2B4C6F;--red:#C4221A;--ochre:#1B201C;--sand:#CFC9B8;
+CSS = FONTS + r'''
+:root{--paper:#E9E7DE;--paper2:#DFDCD1;--ink:#1B201C;--soft:#4E554E;--rule:rgba(27,32,28,.14);--door:#2B4C6F;--ochre:#1B201C;--sand:#CFC9B8;
   --navy:radial-gradient(70% 90% at 80% 10%,#2B4C6F 0%,rgba(43,76,111,0) 70%),radial-gradient(60% 80% at 8% 100%,#22374f 0%,rgba(34,55,79,0) 70%),#1B201C;
   --wrap:1200px;--gut:clamp(16px,4vw,40px);--sec:clamp(80px,10vw,140px);--r:16px;--ease:cubic-bezier(.16,1,.3,1);
   --h1:clamp(2.5rem,5.6vw,5.1rem);--h2:clamp(2rem,3.8vw,3.3rem);--h3:clamp(1.2rem,1.6vw,1.5rem);--lede:clamp(1.02rem,1.2vw,1.14rem)}
@@ -157,46 +152,46 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.45;background:url(/grain.png);background-size:96px 96px}
 a{color:inherit}ul,ol{list-style:none}
-h1,h2,h3{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1}
-h2{font-family:"Archivo Wide",Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1.06}
 .wrap{width:min(var(--wrap),100% - 2 * var(--gut));margin:0 auto}
 section{padding:var(--sec) 0}
 .lab{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .sh{margin-bottom:clamp(36px,5vw,64px);max-width:760px}.sh h2{font-size:var(--h2);margin-top:14px}
 .sh .intro{margin-top:18px;font-size:var(--lede);color:var(--soft);max-width:56ch}
 .sh-sm{margin:clamp(56px,7vw,96px) 0 24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:3px;background:var(--ink);color:var(--paper);
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--paper);
   text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:transform .3s var(--ease),background .3s,color .3s;cursor:pointer;font-family:inherit}
-.btn:hover{background:#000}
+.btn:hover{transform:translateY(-2px)}
 .btn.sm{height:42px;padding:0 18px;font-size:14px}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
-.btn.light,.dark .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.light,.hero .btn:not(.ghost),.dark .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 
 /* menu: stays on screen, the button is always one tap away */
 .nav{position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(var(--wrap),100% - 24px);height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;
   padding:0 8px 0 22px;border-radius:999px;background:rgba(233,231,222,.94);box-shadow:0 1px 0 rgba(27,32,28,.06),0 10px 30px rgba(0,0,0,.08)}
-.brand{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:19px;text-decoration:none}
+.brand{font-family:Fraunces,serif;font-size:18px;text-decoration:none}
 .links{display:flex;gap:26px}.links a{font-size:14px;color:var(--soft);text-decoration:none}.links a:hover{color:var(--ink)}
 
-/* hero: like Houssem's films. Heavy condensed capitals, red full stop, the film as the figure */
-.hero{padding:clamp(92px,12vh,112px) 0 clamp(48px,7vh,72px)}
-.hg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
-.rh{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);font:500 12px/1.2 "Familjen Grotesk",Archivo,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-bottom:clamp(28px,5vh,52px)}
-.ht{grid-column:1/8;align-self:stretch;display:flex;flex-direction:column}
-.hero h1{font-family:"Archivo Wide",Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(3.4rem,8.2vw,8.6rem);line-height:.86;letter-spacing:-.01em;margin:0}
-.dot{color:var(--red)}
-.sub{margin-top:auto;padding-top:clamp(28px,4vh,40px);font-size:var(--lede);line-height:1.5;max-width:50ch}
-.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:28px}
-.tl{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}.tl:hover{border-bottom-width:2px}
-.proof{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:clamp(28px,4vh,40px);padding-top:12px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--soft)}
-.proof li{padding-right:18px}.proof li + li{padding-left:18px;border-left:1px solid var(--rule)}
-.film{grid-column:8/13;margin:0}
-.fv{position:relative;aspect-ratio:4/5;background:var(--paper2);overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
-.fv video{display:block;width:100%;height:100%;object-fit:cover}
-.fp{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border:0;border-radius:3px;background:rgba(27,32,28,.82);cursor:pointer;display:grid;place-items:center}
-.fp i{width:10px;height:12px;border-left:3px solid var(--paper);border-right:3px solid var(--paper)}
-.fp[aria-pressed="true"] i{width:0;height:0;border:0;border-left:11px solid var(--paper);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
-.film figcaption{display:flex;gap:14px;padding-top:10px;font-size:12.5px;color:var(--soft)}.film figcaption span:first-child{color:var(--ink);font-weight:500}
+/* hero */
+.hero{margin:10px;border-radius:22px;background:var(--navy);color:var(--paper);padding:clamp(120px,15vh,160px) 0 clamp(56px,8vh,90px);min-height:min(94vh,880px);display:flex;align-items:center}
+.eyebrow{font-size:14px;color:rgba(233,231,222,.7)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(40px,6vw,96px);align-items:center}
+.feed{margin:0;background:var(--paper);color:var(--ink);border-radius:4px;padding:22px 24px 16px;box-shadow:0 40px 70px -40px rgba(0,0,0,.75)}
+.fh{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--ink);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.fh span:last-child{color:var(--soft)}
+.fi{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);
+  opacity:0;transform:translateY(8px);animation:ld .7s var(--ease) forwards;animation-delay:calc(var(--d) * .12s + .1s)}
+.fi time{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.fi span{min-width:0;display:grid;gap:2px}.fi b{font-weight:500;font-size:14.5px}
+.fi small{font-size:12.5px;color:var(--soft)}
+.fi em{font-style:normal;font-size:12px;color:var(--soft)}
+.fi.wait em{color:var(--ink);font-weight:500;border:1px solid var(--ink);border-radius:3px;padding:3px 8px}
+.feed figcaption{padding-top:12px;font-size:11.5px;letter-spacing:.02em;color:var(--soft)}
+.hero h1{font-size:clamp(2.5rem,5vw,4.6rem);max-width:13ch;margin-top:18px;text-wrap:balance}
+.sub{margin-top:24px;max-width:58ch;font-size:var(--lede);color:rgba(233,231,222,.8)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.proof{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:36px;padding-top:24px;border-top:1px solid rgba(233,231,222,.16);font-size:14px;color:rgba(233,231,222,.78)}
+.proof li{padding-right:20px}.proof li + li{padding-left:20px;border-left:1px solid rgba(233,231,222,.25)}
 .ld{opacity:0;transform:translateY(14px);animation:ld .8s var(--ease) forwards;animation-delay:calc(var(--d) * .08s + .1s)}
 @keyframes ld{to{opacity:1;transform:none}}
 
@@ -209,7 +204,7 @@ section{padding:var(--sec) 0}
 .pl figcaption{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-top:14px;margin-top:14px;border-top:1px solid var(--ink)}
 .fg-n{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}
 .fg-c{display:grid;gap:4px}.fg-c small{font-size:12.5px;color:var(--soft)}
-.fg-c b{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:600;font-size:var(--h3);line-height:1.12;letter-spacing:-.025em;max-width:30ch}
+.fg-c b{font-family:Fraunces,serif;font-weight:300;font-size:var(--h3);line-height:1.15;letter-spacing:-.01em;max-width:30ch}
 .fg-c span{font-size:13.5px;color:var(--soft)}
 .pl b{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
 .pl:hover b,.pl:focus-visible b{background-size:100% 1px}
@@ -233,7 +228,7 @@ section{padding:var(--sec) 0}
 .cd ul{margin-top:12px;font-size:13.5px;color:var(--soft);line-height:1.7}
 .cd li{display:inline}.cd li + li::before{content:"  \00B7  ";white-space:pre}
 .cp{text-align:right;display:grid;gap:2px}.cp small{font-size:12px;color:var(--soft)}
-.cp b{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:600;letter-spacing:-.03em;font-size:clamp(1.5rem,2.2vw,2rem);font-variant-numeric:tabular-nums}
+.cp b{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.5rem,2.2vw,2rem);font-variant-numeric:tabular-nums}
 .conn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,96px);padding-top:28px;border-top:1px solid var(--ink)}
 .conn h3{font-size:var(--h3)}.conn p{margin-top:12px;font-size:14.5px;color:var(--soft)}
 .conn ul{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
@@ -262,7 +257,7 @@ section{padding:var(--sec) 0}
 .pr{border-top:1px solid var(--rule)}
 .pr li{display:grid;grid-template-columns:4fr 6fr 3fr;gap:clamp(16px,3vw,40px);align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
 .pr h3{font-size:clamp(1.1rem,1.4vw,1.3rem)}.pr p{font-size:14.5px;color:var(--soft)}
-.pr b{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(1.4rem,2vw,1.9rem);text-align:right}
+.pr b{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.4rem,2vw,1.9rem);text-align:right}
 .pr b small{font-family:Archivo,sans-serif;font-size:13px;color:var(--soft)}
 .pr-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px}.pr-cta span{font-size:14px;color:var(--soft)}
 
@@ -270,7 +265,7 @@ section{padding:var(--sec) 0}
 .qa-w{display:grid;grid-template-columns:4fr 7fr;gap:clamp(32px,5vw,80px)}
 .qa{border-top:1px solid var(--rule)}
 .qa details{border-bottom:1px solid var(--rule)}
-.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:500;letter-spacing:-.015em;font-size:clamp(1.1rem,1.4vw,1.3rem)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.1rem,1.4vw,1.3rem)}
 .qa summary::-webkit-details-marker{display:none}
 .qa summary i{position:relative;width:14px;height:14px;flex:none;margin-top:6px}
 .qa summary i::before,.qa summary i::after{content:"";position:absolute;left:0;right:0;top:6px;height:1.5px;background:currentColor;transition:transform .3s var(--ease)}
@@ -319,20 +314,13 @@ fieldset{border:0}legend{font-size:13px;font-weight:500;margin-bottom:8px}
   .steps.in li::before{transform:scaleY(1)}.steps li::after{top:2px;left:0}.steps li:last-child::before{display:none}
   .pr li{grid-template-columns:1fr auto}.pr p{grid-column:1 / -1;grid-row:2}
   .row{grid-template-columns:1fr}.fg > div:last-child{justify-self:start}
-  .hero{padding-top:96px}.ht,.film{grid-column:1/-1}.film{margin-top:40px}.rh{margin-bottom:28px}.sub{padding-top:24px}.nav{padding-left:18px}.nav .btn.sm{padding:0 14px}
+  .hero{min-height:0}.hg{grid-template-columns:1fr}.fi:nth-child(n+4){display:none}.feed{padding:18px 18px 12px}.fi{grid-template-columns:42px minmax(0,1fr) auto}.nav{padding-left:18px}.nav .btn.sm{padding:0 14px}
 }
 @media(max-width:560px){.ci{grid-template-columns:1fr auto}.cn{display:none}.cd{grid-column:1 / -1}}
 @media(prefers-reduced-motion:reduce){.rv,.ld,.fi,.pv .d{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 '''
 
 JS = r'''<script>(function(){
-/* the hero film: plays muted while it is on screen, never when the reader asks for less motion; the button pauses it */
-var fv=document.getElementById('film'),fb=document.querySelector('.fp'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,held=still;
-if(fv&&fb){function sync(){fb.setAttribute('aria-pressed',held?'true':'false');fb.setAttribute('aria-label',held?'Play the film':'Pause the film')}
-  fb.addEventListener('click',function(){held=!held;if(held)fv.pause();else fv.play().catch(function(){});sync()});sync();
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!held)fv.play().catch(function(){});else fv.pause()})},{threshold:.25}).observe(fv);
-  else if(!held)fv.play().catch(function(){});}
-
 var els=[].slice.call(document.querySelectorAll('.rv'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
   els.forEach(function(el){io.observe(el)});}else{els.forEach(function(el){el.classList.add('in')});}
