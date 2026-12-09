@@ -294,17 +294,8 @@ from menu_core import keep, MENU_JS
 CHOSEN = 9
 # The chosen page gets a flat menu bar across the top, with a rule under it, in place of the floating pill.
 NAV_FLAT = '''
-/* the menu as a typed line, like a studio archive (direction A, 9 Dec 2026) */
-.nav{top:0;left:0;right:0;transform:none;width:auto;height:36px;border-radius:0;padding:0 14px;gap:24px;background:var(--paper);box-shadow:none;
-  font:400 13px/1 "Courier New",Courier,monospace}
-.nav .brand{font:inherit;font-weight:700;letter-spacing:0}
-.nav .links{gap:0;margin-right:auto;margin-left:clamp(24px,12vw,220px)}
-.nav .links a{font:inherit;color:var(--ink)}.nav .links a + a::before{content:", ";color:var(--ink)}
-.nav .links a:hover{text-decoration:underline;text-underline-offset:3px}
-.nav .nr{gap:20px}
-.nav .mbtn{height:28px;padding:0;border:0;border-radius:0;background:none;font:inherit;gap:8px}.nav .mbtn:hover{background:none;text-decoration:underline;text-underline-offset:3px}
-.nav .btn.sm.cta{height:28px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px}
-.nav .btn.sm.cta .l{display:none}.nav .btn.sm.cta .s{display:inline}
+.nav{top:0;left:0;right:0;transform:none;width:auto;height:64px;border-radius:0;padding:0 max(var(--gut),calc((100% - var(--wrap)) / 2));
+  background:rgba(233,231,222,.96);box-shadow:inset 0 -1px 0 var(--rule)}
 '''
 CLOSE_MS = [950, 700, 1000, 900, 950, 950, 1000, 950, 1000, 900]
 menu_one = '''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
@@ -326,7 +317,7 @@ one = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 %s
 %s
 %s
-</body></html>''' % (CSS, keep(MCSS, CHOSEN) + NAV_FLAT, nav, hero, work, services, why, process, pricing, faq, contact, foot, menu_one, JS,
+</body></html>''' % (CSS + NAV_FLAT, keep(MCSS, CHOSEN), nav, hero, work, services, why, process, pricing, faq, contact, foot, menu_one, JS,
                      MENU_JS.replace("CLOSEMS", str(CLOSE_MS[CHOSEN - 1])) + THUMB_JS)
 open("../v5/index.html", "w").write(one)
 print("v5 ok (menu %d)" % CHOSEN, len(one))
