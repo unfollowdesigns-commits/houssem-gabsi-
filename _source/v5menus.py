@@ -289,16 +289,17 @@ os.makedirs("../v5/menus", exist_ok=True)
 open("../v5/menus/index.html", "w").write(doc)
 print("menus ok", len(doc))
 
-# ── /v5/ with the chosen menu (Houssem chose style 9, page drop, on 8 Dec 2026) ──
+# ── /v5/ with the chosen menu (style 9, page drop, on 8 Dec 2026; style 8, the pill that stretches, on 9 Dec 2026) ──
 from menu_core import keep, MENU_JS
-CHOSEN = 9
+CHOSEN = 8
 CLOSE_MS = [950, 700, 1000, 900, 950, 950, 1000, 950, 1000, 900]
-menu_one = '''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+menu_one = ('''<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mp">
     <div class="mtop"><span class="brand">Loose Ends</span><button class="mclose" type="button" data-close>Close <i aria-hidden="true"></i></button></div>
     <nav class="mpages" aria-label="Menu">%s</nav>
   </div>
-</div>''' % cards
+</div>''' % cards) if CHOSEN == 9 else menu.replace('<div class="mpages">%s</div>' % cards, "")
+
 one = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loose Ends | Version 5</title><meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -313,6 +314,6 @@ one = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 %s
 %s
 </body></html>''' % (CSS, keep(MCSS, CHOSEN), nav, hero, work, services, why, process, pricing, faq, contact, foot, menu_one, JS,
-                     MENU_JS.replace("CLOSEMS", str(CLOSE_MS[CHOSEN - 1])) + THUMB_JS)
+                     MENU_JS.replace("CLOSEMS", str(CLOSE_MS[CHOSEN - 1])) + (THUMB_JS if CHOSEN == 9 else ""))
 open("../v5/index.html", "w").write(one)
 print("v5 ok (menu %d)" % CHOSEN, len(one))
