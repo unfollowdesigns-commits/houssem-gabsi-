@@ -35,32 +35,41 @@ nav = '''<header class="nav"><a class="brand" href="#top">Loose Ends</a>
 <nav class="links" aria-label="Sections"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
 <a class="btn sm" href="#contact">%s</a></header>''' % e(HERO_BTN)
 
-# ── hero: text on the left, a sample of handled work on the right ──
-FEED = [("08:12", "Enquiry answered", "Reply drafted, approved and sent", "Inbox", 1),
-        ("09:30", "Booking confirmed", "Reminder set for the day before", "Calendar", 1),
-        ("10:05", "Invoice followed up", "Reminder approved and sent", "Accounting", 1),
-        ("11:40", "Weekly figures sent", "Dashboard shared with the team", "Slack", 1),
-        ("12:15", "Proposal drafted", "In your format, ready for your OK", "Claude", 0)]
-tline = ''.join('<li class="%s" style="--d:%d"><time>%s</time><i aria-hidden="true"></i><b>%s</b><small>%s</small></li>'
-                % ("" if ok else "wait", 5 + n, t, e(a), e(c) if ok else "Waiting for your OK")
-                for n, (t, a, b, c, ok) in enumerate(FEED))
+# ── hero: the work fills the screen, edge to edge, like a studio wall (direction A, Houssem 9 Dec 2026) ──
+# Every tile is a real piece: two films by Loose Ends and screenshots of built work. Each carries a small typed label.
 SECTIONS = 8  # hero, work, services, how I work, process, prices, questions, contact
-# The hero follows Houssem's own films (media/whatido, media/leak-film): heavy condensed capitals, a red full stop,
-# and the "What I do" film beside the headline as proof of the work.
-hero = '''<section class="hero" id="top"><div class="wrap hg">
-  <div class="rh ld" style="--d:0"><span>%s</span><span>01 / %02d</span></div>
-  <div class="ht">
+def film(name, n, title, note, cls=""):
+    return ('<figure class="tile tv %s"><video muted playsinline loop preload="metadata" poster="/media/%s.jpg">'
+            '<source src="/media/%s.webm" type="video/webm"><source src="/media/%s-s.mp4" type="video/mp4"></video>'
+            '<figcaption class="lbl">%s <em>%s</em></figcaption>'
+            '<button class="fp" type="button" aria-label="Pause the film" aria-pressed="false"><i aria-hidden="true"></i></button></figure>'
+            % (cls, name, name, name, e(title), e(note)))
+def shot(img, k, n, title, note, cls="", pos="left top"):
+    return ('<a class="tile ts %s" href="/work/%s/"><img src="/media/%s" alt="%s, %s" loading="%s" style="object-position:%s">'
+            '<span class="lbl">%s <em>%s</em></span></a>'
+            % (cls, WORKPAGES[k]["slug"], img, e(title.rstrip(".")), e(note), "eager" if n < 3 else "lazy", pos, e(title), e(note)))
+hero = '''<section class="hero" id="top" aria-label="Loose Ends">
+<div class="wall">
+  %s
+  %s
+  <div class="tile tt">
+    <p class="tag ld" style="--d:0">%s</p>
     <h1 class="ld" style="--d:1">%s<span class="dot">.</span></h1>
     <p class="sub ld" style="--d:2">%s</p>
     <div class="ctas ld" style="--d:3"><a class="btn" href="#contact">%s</a><a class="tl" href="#work">%s</a></div>
-    <ul class="proof ld" style="--d:4">%s</ul>
+    <p class="proof ld" style="--d:4">%s</p>
   </div>
-  <figure class="film ld" style="--d:2"><div class="fv"><video id="film" muted playsinline loop preload="metadata" poster="/media/whatido.jpg" width="1080" height="1350">
-      <source src="/media/whatido.webm" type="video/webm"><source src="/media/whatido-s.mp4" type="video/mp4"></video>
-      <button class="fp" type="button" aria-label="Pause the film" aria-pressed="false"><i aria-hidden="true"></i></button></div>
-    <figcaption><span>Fig. 01</span><span>What I do. A short film, made by Loose Ends.</span></figcaption></figure>
-</div></section>''' % (e(HERO_EYEBROW), SECTIONS, e(HEAD_TEXT.rstrip(".")), e(INTRO), e(HERO_BTN), e(HERO_LINK),
-                      "".join('<li>%s</li>' % e(x) for x in HERO_PROOF))
+</div>
+<div class="band">%s%s%s%s</div>
+</section>''' % (
+    film("whatido", 1, "What I do.", "Film", "t1"),
+    shot("work-vero.jpg", 5, 2, "Vero.", "Recruiting software", "t2"),
+    e(HERO_EYEBROW), e(HEAD_TEXT.rstrip(".")), e(INTRO), e(HERO_BTN), e(HERO_LINK),
+    ". ".join(e(x) for x in HERO_PROOF) + ".",
+    film("leak", 3, "The leak finder.", "Sample data", "b1"),
+    shot("work-yoga.jpg", 2, 4, "Yoga studio.", "Booking", "b2", "center top"),
+    shot("work-zonedinout.jpg", 6, 5, "ZonedInOut.", "Market analytics", "b3"),
+    film("shortlist", 6, "Shortlist.", "Sample data", "b4"))
 
 # ── selected work ──
 work = '''<section id="work"><div class="wrap">
@@ -158,10 +167,10 @@ body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.45;background:url(/grain.png);background-size:96px 96px}
 a{color:inherit}ul,ol{list-style:none}
 h1,h2,h3{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1}
-h2{font-family:"Archivo Wide",Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
+h2{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:500;letter-spacing:-.035em;line-height:1.02}
 .wrap{width:min(var(--wrap),100% - 2 * var(--gut));margin:0 auto}
 section{padding:var(--sec) 0}
-.lab{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.lab{font:400 13px/1.3 "Courier New",Courier,monospace;color:var(--soft)}
 .sh{margin-bottom:clamp(36px,5vw,64px);max-width:760px}.sh h2{font-size:var(--h2);margin-top:14px}
 .sh .intro{margin-top:18px;font-size:var(--lede);color:var(--soft);max-width:56ch}
 .sh-sm{margin:clamp(56px,7vw,96px) 0 24px}
@@ -178,25 +187,32 @@ section{padding:var(--sec) 0}
 .brand{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:19px;text-decoration:none}
 .links{display:flex;gap:26px}.links a{font-size:14px;color:var(--soft);text-decoration:none}.links a:hover{color:var(--ink)}
 
-/* hero: like Houssem's films. Heavy condensed capitals, red full stop, the film as the figure */
-.hero{padding:clamp(92px,12vh,112px) 0 clamp(48px,7vh,72px)}
-.hg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
-.rh{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);font:500 12px/1.2 "Familjen Grotesk",Archivo,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-bottom:clamp(28px,5vh,52px)}
-.ht{grid-column:1/8;align-self:stretch;display:flex;flex-direction:column}
-.hero h1{font-family:"Archivo Wide",Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(3.4rem,8.2vw,8.6rem);line-height:.86;letter-spacing:-.01em;margin:0}
+/* hero: a wall of real work, edge to edge, no gaps, no corners, no shadows. Small typed labels, like a studio archive */
+.hero{padding-top:36px}
+.wall{display:grid;grid-template-columns:calc((100svh - 36px) * .8) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:calc(100svh - 36px);max-height:1180px}
+.tile{position:relative;margin:0;overflow:hidden;background:var(--paper2);display:block;color:var(--ink);text-decoration:none}
+.tile video,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.t1{grid-row:1/3}.t1 video{object-position:left center}
+.t2{background:#0b0d12;min-height:220px}
+.ts img{transition:transform 1.2s var(--ease)}.ts:hover img{transform:scale(1.015)}
+.lbl{position:absolute;left:0;bottom:0;max-width:calc(100% - 52px);padding:7px 12px 8px;background:var(--paper);font:400 12.5px/1.35 "Courier New",Courier,monospace;letter-spacing:0;color:var(--ink)}
+.lbl span{margin-right:6px}.lbl em{font-style:normal;color:var(--soft)}
+.ts:hover .lbl,.ts:focus-visible .lbl{text-decoration:underline;text-underline-offset:3px}
+.tt{display:flex;flex-direction:column;padding:clamp(24px,2.6vw,40px);background:var(--paper);overflow:visible}
+.tag{font:400 13px/1.3 "Courier New",Courier,monospace;color:var(--soft)}
+.hero h1{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:500;font-size:clamp(2.4rem,4.3vw,4.6rem);line-height:.98;letter-spacing:-.04em;margin:clamp(16px,2.4vh,28px) 0 0;max-width:11ch}
 .dot{color:var(--red)}
-.sub{margin-top:auto;padding-top:clamp(28px,4vh,40px);font-size:var(--lede);line-height:1.5;max-width:50ch}
-.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:28px}
+.sub{margin-top:clamp(16px,2.4vh,24px);font-size:15.5px;line-height:1.55;max-width:48ch;color:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:clamp(20px,3vh,28px)}
 .tl{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}.tl:hover{border-bottom-width:2px}
-.proof{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:clamp(28px,4vh,40px);padding-top:12px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--soft)}
-.proof li{padding-right:18px}.proof li + li{padding-left:18px;border-left:1px solid var(--rule)}
-.film{grid-column:8/13;margin:0}
-.fv{position:relative;aspect-ratio:4/5;background:var(--paper2);overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
-.fv video{display:block;width:100%;height:100%;object-fit:cover}
-.fp{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border:0;border-radius:3px;background:rgba(27,32,28,.82);cursor:pointer;display:grid;place-items:center}
-.fp i{width:10px;height:12px;border-left:3px solid var(--paper);border-right:3px solid var(--paper)}
-.fp[aria-pressed="true"] i{width:0;height:0;border:0;border-left:11px solid var(--paper);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
-.film figcaption{display:flex;gap:14px;padding-top:10px;font-size:12.5px;color:var(--soft)}.film figcaption span:first-child{color:var(--ink);font-weight:500}
+.proof{margin-top:auto;padding-top:clamp(20px,3vh,32px);font:400 12.5px/1.5 "Courier New",Courier,monospace;color:var(--soft)}
+.band{display:flex}
+.band .tile{flex:var(--a) 1 0;aspect-ratio:var(--a)}
+.b1,.b4{--a:.8}.b2{--a:.506}.b3{--a:1.6}
+.fp{position:absolute;right:0;bottom:0;width:40px;height:34px;border:0;border-radius:0;background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.fp i{width:9px;height:11px;border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+.fp[aria-pressed="true"] i{width:0;height:0;border:0;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.fp:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .ld{opacity:0;transform:translateY(14px);animation:ld .8s var(--ease) forwards;animation-delay:calc(var(--d) * .08s + .1s)}
 @keyframes ld{to{opacity:1;transform:none}}
 
@@ -207,7 +223,7 @@ section{padding:var(--sec) 0}
 .pv{background:var(--paper2);border:1px solid var(--rule);border-radius:2px;aspect-ratio:595/476;overflow:hidden}
 .pv svg{width:100%;height:100%;display:block}
 .pl figcaption{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-top:14px;margin-top:14px;border-top:1px solid var(--ink)}
-.fg-n{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.fg-n{font:400 12.5px/1.3 "Courier New",Courier,monospace;color:var(--soft);padding-top:3px}
 .fg-c{display:grid;gap:4px}.fg-c small{font-size:12.5px;color:var(--soft)}
 .fg-c b{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:600;font-size:var(--h3);line-height:1.12;letter-spacing:-.025em;max-width:30ch}
 .fg-c span{font-size:13.5px;color:var(--soft)}
@@ -313,25 +329,25 @@ fieldset{border:0}legend{font-size:13px;font-weight:500;margin-bottom:8px}
 @media(max-width:820px){
   .conn ul,.conn,.rules,.qa-w,.ct,.fg{grid-template-columns:1fr}
   .plates .pl{grid-column:1 / -1!important;margin-top:0!important}.three{row-gap:48px}
-  .proof{display:grid}.proof li,.proof li + li{padding:8px 0;border-left:0;border-bottom:1px solid rgba(233,231,222,.16)}
   .conn li:nth-child(2){padding-top:12px}
   .steps{grid-template-columns:1fr;gap:22px}.steps li{padding:0 0 0 26px}.steps li::before{left:4px;right:auto;top:6px;bottom:-22px;width:1px;height:auto;transform:scaleY(0)}
   .steps.in li::before{transform:scaleY(1)}.steps li::after{top:2px;left:0}.steps li:last-child::before{display:none}
   .pr li{grid-template-columns:1fr auto}.pr p{grid-column:1 / -1;grid-row:2}
   .row{grid-template-columns:1fr}.fg > div:last-child{justify-self:start}
-  .hero{padding-top:96px}.ht,.film{grid-column:1/-1}.film{margin-top:40px}.rh{margin-bottom:28px}.sub{padding-top:24px}.nav{padding-left:18px}.nav .btn.sm{padding:0 14px}
+  .wall{display:flex;flex-direction:column;min-height:0;max-height:none}.tt{order:-1;padding:28px var(--gut) 32px}.t1{aspect-ratio:4/5}.t2{aspect-ratio:16/10;min-height:0}.band{display:grid;grid-template-columns:1fr 1fr}.band .tile{aspect-ratio:4/5}.lbl{font-size:11.5px;padding:5px 8px;max-width:100%}.lbl em{display:none}.tv .lbl em{display:block}.fp{top:0;bottom:auto;width:36px;height:32px}.nav{padding-left:18px}.nav .btn.sm{padding:0 14px}
 }
 @media(max-width:560px){.ci{grid-template-columns:1fr auto}.cn{display:none}.cd{grid-column:1 / -1}}
 @media(prefers-reduced-motion:reduce){.rv,.ld,.fi,.pv .d{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 '''
 
 JS = r'''<script>(function(){
-/* the hero film: plays muted while it is on screen, never when the reader asks for less motion; the button pauses it */
-var fv=document.getElementById('film'),fb=document.querySelector('.fp'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,held=still;
-if(fv&&fb){function sync(){fb.setAttribute('aria-pressed',held?'true':'false');fb.setAttribute('aria-label',held?'Play the film':'Pause the film')}
-  fb.addEventListener('click',function(){held=!held;if(held)fv.pause();else fv.play().catch(function(){});sync()});sync();
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!held)fv.play().catch(function(){});else fv.pause()})},{threshold:.25}).observe(fv);
-  else if(!held)fv.play().catch(function(){});}
+/* the films: each plays muted while it is on screen, never when the reader asks for less motion; its button pauses it */
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+[].forEach.call(document.querySelectorAll('.tv'),function(t){var v=t.querySelector('video'),b=t.querySelector('.fp'),held=still;
+  function sync(){b.setAttribute('aria-pressed',held?'true':'false');b.setAttribute('aria-label',held?'Play the film':'Pause the film')}
+  b.addEventListener('click',function(){held=!held;if(held)v.pause();else v.play().catch(function(){});sync()});sync();
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!held)v.play().catch(function(){});else v.pause()})},{threshold:.2}).observe(t);
+  else if(!held)v.play().catch(function(){});});
 
 var els=[].slice.call(document.querySelectorAll('.rv'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
