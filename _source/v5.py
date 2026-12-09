@@ -45,17 +45,22 @@ tline = ''.join('<li class="%s" style="--d:%d"><time>%s</time><i aria-hidden="tr
                 % ("" if ok else "wait", 5 + n, t, e(a), e(c) if ok else "Waiting for your OK")
                 for n, (t, a, b, c, ok) in enumerate(FEED))
 SECTIONS = 8  # hero, work, services, how I work, process, prices, questions, contact
-hero = '''<section class="hero" id="top"><div class="wrap">
-  <div class="rh ld" style="--d:0"><span>What I do</span><span>%s</span><span>01 / %02d</span></div>
-  <h1 class="ld" style="--d:1">%s <span class="st">%s</span></h1>
-  <div class="hb">
+# The hero follows Houssem's own films (media/whatido, media/leak-film): heavy condensed capitals, a red full stop,
+# and the "What I do" film beside the headline as proof of the work.
+hero = '''<section class="hero" id="top"><div class="wrap hg">
+  <div class="rh ld" style="--d:0"><span>%s</span><span>01 / %02d</span></div>
+  <div class="ht">
+    <h1 class="ld" style="--d:1">%s<span class="dot">.</span></h1>
     <p class="sub ld" style="--d:2">%s</p>
     <div class="ctas ld" style="--d:3"><a class="btn" href="#contact">%s</a><a class="tl" href="#work">%s</a></div>
+    <ul class="proof ld" style="--d:4">%s</ul>
   </div>
-  <figure class="tline ld" style="--d:4" aria-label="A sample morning, handled"><div class="th"><span>One morning, handled</span><span>Sample</span></div><ol>%s</ol></figure>
-  <ul class="proof ld" style="--d:5">%s</ul>
-</div></section>''' % (e(HERO_EYEBROW.replace(", by Loose Ends", "")), SECTIONS, e(HEAD_TEXT.rsplit(" ", 1)[0]), e(HEAD_TEXT.rsplit(" ", 1)[1]),
-                      e(INTRO), e(HERO_BTN), e(HERO_LINK), tline, "".join('<li>%s</li>' % e(x) for x in HERO_PROOF))
+  <figure class="film ld" style="--d:2"><div class="fv"><video id="film" muted playsinline loop preload="metadata" poster="/media/whatido.jpg" width="1080" height="1350">
+      <source src="/media/whatido.webm" type="video/webm"><source src="/media/whatido-s.mp4" type="video/mp4"></video>
+      <button class="fp" type="button" aria-label="Pause the film" aria-pressed="false"><i aria-hidden="true"></i></button></div>
+    <figcaption><span>Fig. 01</span><span>What I do. A short film, made by Loose Ends.</span></figcaption></figure>
+</div></section>''' % (e(HERO_EYEBROW), SECTIONS, e(HEAD_TEXT.rstrip(".")), e(INTRO), e(HERO_BTN), e(HERO_LINK),
+                      "".join('<li>%s</li>' % e(x) for x in HERO_PROOF))
 
 # ── selected work ──
 work = '''<section id="work"><div class="wrap">
@@ -142,7 +147,7 @@ foot = '''<footer class="foot"><div class="wrap"><div class="fg">
   <div><a class="btn sm light" href="#contact">%s</a></div>
 </div></div></footer>''' % (e(FOOT_DESC), e(HERO_BTN))
 
-CSS = FONTS + '\n@font-face{font-family:"Familjen Grotesk";src:url(/fonts/Familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}' + r'''
+CSS = FONTS + '\n@font-face{font-family:"Archivo Wide";src:url(/fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}\n@font-face{font-family:"Familjen Grotesk";src:url(/fonts/Familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}' + r'''
 :root{--paper:#E9E7DE;--paper2:#DFDCD1;--ink:#1B201C;--soft:#4E554E;--rule:rgba(27,32,28,.14);--door:#2B4C6F;--red:#C4221A;--ochre:#1B201C;--sand:#CFC9B8;
   --navy:radial-gradient(70% 90% at 80% 10%,#2B4C6F 0%,rgba(43,76,111,0) 70%),radial-gradient(60% 80% at 8% 100%,#22374f 0%,rgba(34,55,79,0) 70%),#1B201C;
   --wrap:1200px;--gut:clamp(16px,4vw,40px);--sec:clamp(80px,10vw,140px);--r:16px;--ease:cubic-bezier(.16,1,.3,1);
@@ -153,6 +158,7 @@ body{background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.45;background:url(/grain.png);background-size:96px 96px}
 a{color:inherit}ul,ol{list-style:none}
 h1,h2,h3{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1}
+h2{font-family:"Archivo Wide",Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
 .wrap{width:min(var(--wrap),100% - 2 * var(--gut));margin:0 auto}
 section{padding:var(--sec) 0}
 .lab{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
@@ -172,30 +178,25 @@ section{padding:var(--sec) 0}
 .brand{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:19px;text-decoration:none}
 .links{display:flex;gap:26px}.links a{font-size:14px;color:var(--soft);text-decoration:none}.links a:hover{color:var(--ink)}
 
-/* hero: built like his own posters. One bold grotesk, folios, a ruled timeline, one red mark */
-.hero{padding:clamp(100px,13vh,120px) 0 clamp(40px,6vh,64px);
-  background-image:repeating-linear-gradient(90deg,transparent 0 calc(100% / 12 - 1px),var(--rule) calc(100% / 12 - 1px) calc(100% / 12));background-size:min(var(--wrap),100% - 2 * var(--gut)) 100%;background-position:center top;background-repeat:no-repeat}
-.rh{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;padding-bottom:12px;border-bottom:1.5px solid var(--ink);font:500 12px/1.2 "Familjen Grotesk",Archivo,sans-serif;letter-spacing:.02em}
-.rh span:nth-child(2){text-align:center}.rh span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.hero h1{font-family:"Familjen Grotesk",Archivo,sans-serif;font-weight:700;font-size:clamp(3rem,7.6vw,7.4rem);line-height:.9;letter-spacing:-.045em;margin-top:clamp(28px,5vh,56px);max-width:11.5ch}
-.st{color:transparent;background:repeating-linear-gradient(180deg,var(--ink) 0 .032em,transparent .032em .064em);-webkit-background-clip:text;background-clip:text}
-.hb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-top:clamp(28px,4vh,44px)}
-.sub{grid-column:1/7;font-size:var(--lede);line-height:1.5;color:var(--ink);max-width:54ch}
-.ctas{grid-column:8/13;justify-self:end;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+/* hero: like Houssem's films. Heavy condensed capitals, red full stop, the film as the figure */
+.hero{padding:clamp(92px,12vh,112px) 0 clamp(48px,7vh,72px)}
+.hg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+.rh{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1.5px solid var(--ink);font:500 12px/1.2 "Familjen Grotesk",Archivo,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-bottom:clamp(28px,5vh,52px)}
+.ht{grid-column:1/8;align-self:stretch;display:flex;flex-direction:column}
+.hero h1{font-family:"Archivo Wide",Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(3.4rem,8.2vw,8.6rem);line-height:.86;letter-spacing:-.01em;margin:0}
+.dot{color:var(--red)}
+.sub{margin-top:auto;padding-top:clamp(28px,4vh,40px);font-size:var(--lede);line-height:1.5;max-width:50ch}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:28px}
 .tl{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}.tl:hover{border-bottom-width:2px}
-.tline{margin:clamp(36px,5vh,56px) 0 0}
-.th{display:flex;justify-content:space-between;font:500 12px/1 "Familjen Grotesk",Archivo,sans-serif;color:var(--soft);margin-bottom:44px}
-.tline ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
-.tline li{position:relative;padding:14px 16px 0 0}
-.tline i{position:absolute;left:0;top:-9px;width:2px;height:16px;background:var(--ink)}
-.tline time{position:absolute;top:-30px;left:0;font:500 12px/1 "Familjen Grotesk",Archivo,sans-serif;font-variant-numeric:tabular-nums}
-.tline b{display:block;font-weight:500;font-size:14.5px;line-height:1.3}
-.tline small{display:block;margin-top:3px;font-size:12.5px;color:var(--soft)}
-.tline .wait i{background:var(--red);width:10px;height:10px;border-radius:50%;top:-6px;left:-4px}
-.tline .wait small{color:var(--red);font-weight:500}
-.tline li:first-child time,.tline li:first-child{padding-left:0}
-.proof{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:clamp(32px,4vh,44px);padding-top:12px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--soft)}
+.proof{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:clamp(28px,4vh,40px);padding-top:12px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--soft)}
 .proof li{padding-right:18px}.proof li + li{padding-left:18px;border-left:1px solid var(--rule)}
+.film{grid-column:8/13;margin:0}
+.fv{position:relative;aspect-ratio:4/5;background:var(--paper2);overflow:hidden;box-shadow:0 0 0 1px var(--rule)}
+.fv video{display:block;width:100%;height:100%;object-fit:cover}
+.fp{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border:0;border-radius:3px;background:rgba(27,32,28,.82);cursor:pointer;display:grid;place-items:center}
+.fp i{width:10px;height:12px;border-left:3px solid var(--paper);border-right:3px solid var(--paper)}
+.fp[aria-pressed="true"] i{width:0;height:0;border:0;border-left:11px solid var(--paper);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.film figcaption{display:flex;gap:14px;padding-top:10px;font-size:12.5px;color:var(--soft)}.film figcaption span:first-child{color:var(--ink);font-weight:500}
 .ld{opacity:0;transform:translateY(14px);animation:ld .8s var(--ease) forwards;animation-delay:calc(var(--d) * .08s + .1s)}
 @keyframes ld{to{opacity:1;transform:none}}
 
@@ -318,13 +319,20 @@ fieldset{border:0}legend{font-size:13px;font-weight:500;margin-bottom:8px}
   .steps.in li::before{transform:scaleY(1)}.steps li::after{top:2px;left:0}.steps li:last-child::before{display:none}
   .pr li{grid-template-columns:1fr auto}.pr p{grid-column:1 / -1;grid-row:2}
   .row{grid-template-columns:1fr}.fg > div:last-child{justify-self:start}
-  .hero{min-height:0;padding-top:104px;background-size:calc(100% - 2 * var(--gut)) 100%}.rh span:nth-child(2){display:none}.rh{grid-template-columns:1fr 1fr}.sub,.ctas{grid-column:1/-1;justify-self:start}.ctas{margin-top:28px}.tline ol{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-left:6px}.tline li{padding:0 0 18px 22px}.tline li:first-child{padding-left:22px}.tline i{left:-9px;top:4px;width:16px;height:2px}.tline .wait i{left:-6px;top:0}.tline time{position:static;display:block;margin-bottom:4px;color:var(--soft)}.tline li:nth-child(4){display:none}.st{background-image:repeating-linear-gradient(180deg,var(--ink) 0 .045em,transparent .045em .075em)}.nav{padding-left:18px}.nav .btn.sm{padding:0 14px}
+  .hero{padding-top:96px}.ht,.film{grid-column:1/-1}.film{margin-top:40px}.rh{margin-bottom:28px}.sub{padding-top:24px}.nav{padding-left:18px}.nav .btn.sm{padding:0 14px}
 }
 @media(max-width:560px){.ci{grid-template-columns:1fr auto}.cn{display:none}.cd{grid-column:1 / -1}}
 @media(prefers-reduced-motion:reduce){.rv,.ld,.fi,.pv .d{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 '''
 
 JS = r'''<script>(function(){
+/* the hero film: plays muted while it is on screen, never when the reader asks for less motion; the button pauses it */
+var fv=document.getElementById('film'),fb=document.querySelector('.fp'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,held=still;
+if(fv&&fb){function sync(){fb.setAttribute('aria-pressed',held?'true':'false');fb.setAttribute('aria-label',held?'Play the film':'Pause the film')}
+  fb.addEventListener('click',function(){held=!held;if(held)fv.pause();else fv.play().catch(function(){});sync()});sync();
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!held)fv.play().catch(function(){});else fv.pause()})},{threshold:.25}).observe(fv);
+  else if(!held)fv.play().catch(function(){});}
+
 var els=[].slice.call(document.querySelectorAll('.rv'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
   els.forEach(function(el){io.observe(el)});}else{els.forEach(function(el){el.classList.add('in')});}
