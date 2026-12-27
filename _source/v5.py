@@ -1,12 +1,10 @@
 # Version 5 of the home page: built the way studio and agency websites are built, to bring in enquiries.
-# Order: menu with a button that stays visible, hero with two buttons, the tools it works with, selected work,
-# services with starting prices, why work with me, process, prices, questions, and a contact form on the page.
+# Order: hero, what I do (each service with its price and a real project), work, steps with their prices,
+# what working with me is like, questions, and the enquiry form. All the wording is in v5words.py.
 # Writes ../v5/index.html (not indexed). Run after build.py, which it reads the project drawings from.
 import html, os, re
-from cases import (HEAD_TEXT, INTRO, HERO_EYEBROW, HERO_PROOF, HERO_BTN, HERO_LINK, HERO_TOOLS, CASES, PRODUCTS,
-                   EXAMPLES, RULES, HOW, PROCESS_INTRO, PRICING, PRICING_INTRO, FAQ, CLOSE_HEAD, CLOSE_TEXT, CLOSE_NOTE,
-                   CTA_NOTE, FOOT_DESC)
-from parts import CONNECT_HEAD, CONNECT_INTRO, CONNECT_NOTE, CONNECTS
+import v5words as W
+from cases import HERO_BTN, HERO_LINK, CASES, PRODUCTS, PRICING, CLOSE_HEAD, CLOSE_TEXT, CLOSE_NOTE, FOOT_DESC
 from work import WORKPAGES
 
 e = lambda x: html.escape(x, quote=True)
@@ -37,16 +35,15 @@ def view(k):
     return ('<div class="pv shot%s"><picture>%s<img src="/media/%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></picture></div>'
             % (" tall" if h > w else "", src, f, w, h, e(alt)))
 
-def card(k, n, cls=""):
-    w = WORK[k]
-    return ('<a class="pl rv %s" href="/work/%s/"><figure>%s<figcaption><span class="fg-n">Fig. %02d</span>'
-            '<span class="fg-c"><small>%s</small><b>%s</b><span>%s</span></span></figcaption></figure></a>'
-            % (cls, WORKPAGES[k]["slug"], view(k), n, e(w["kind"]), e(w["who"]), e(w["now"])))
+def card(k, cls=""):
+    kind, who, title, text, now = W.WORK[k]
+    return ('<a class="pl rv %s" href="/work/%s/"><figure>%s<figcaption><small>%s<i>%s</i></small><b>%s</b><span>%s</span><em>%s</em></figcaption></figure></a>'
+            % (cls, WORKPAGES[k]["slug"], view(k), e(kind), e(who), e(title), e(text), e(now)))
 
 # ── menu ──
 nav = '''<header class="nav"><a class="brand" href="#top">Loose Ends</a>
-<nav class="links" aria-label="Sections"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
-<a class="btn sm" href="#contact">%s</a></header>''' % e(HERO_BTN)
+<nav class="links" aria-label="Sections">%s</nav>
+<a class="btn sm" href="#contact">%s</a></header>''' % ("".join('<a href="%s">%s</a>' % (h, e(t)) for t, h, _ in W.MENU[:-1]), e(HERO_BTN))
 
 # ── hero: text on the left, a sample of handled work on the right ──
 FEED = [("08:12", "Enquiry answered", "Reply drafted, approved and sent", "Inbox", 1),
@@ -66,90 +63,69 @@ hero = '''<section class="hero" id="top"><div class="wrap hg">
   <ul class="proof ld" style="--d:4">%s</ul>
   </div>
   <figure class="feed ld" style="--d:3" aria-hidden="true"><div class="fh"><span>Handled today</span><span>Sample</span></div><ol>%s</ol>
-    <figcaption>Fig. 00 &middot; One morning, followed up. Sample data.</figcaption></figure>
-</div></section>''' % (e(HERO_EYEBROW), e(HEAD_TEXT), e(INTRO), e(HERO_BTN), e(HERO_LINK),
-                      "".join('<li>%s</li>' % e(x) for x in HERO_PROOF), feed)
+    <figcaption>%s</figcaption></figure>
+</div></section>''' % (e(W.EYEBROW), e(W.HEAD), e(W.INTRO), e(HERO_BTN), e(HERO_LINK),
+                      "".join('<li>%s</li>' % e(x) for x in W.PROOF), feed, e(W.FEED_NOTE))
 
 # ── selected work ──
 # Houssem's own films. They play only when someone presses play. The last two use sample data and say so.
 FILMS = [("whatido", "Typography in motion", "Title film for the studio.", "Made for Loose Ends."),
          ("leak", "Motion graphic", "Where money slips away in a week.", "Sample data."),
          ("shortlist", "Product film", "Interview notes turned into a shortlist.", "Sample data.")]
-def film(n, f, kind, title, note):
+def film(f, kind, title, note):
     return ('<figure class="pl fm rv"><div class="pv"><video playsinline preload="none" poster="/media/%s.jpg" width="1080" height="1350">'
             '<source src="/media/%s.webm" type="video/webm"><source src="/media/%s-s.mp4" type="video/mp4"></video>'
-            '<button class="fplay" type="button" aria-label="Play: %s">Play</button></div><figcaption><span class="fg-n">Fig. %02d</span>'
-            '<span class="fg-c"><small>%s</small><b>%s</b><span>%s</span></span></figcaption></figure>'
-            % (f, f, f, e(title), n, e(kind), e(title), e(note)))
+            '<button class="fplay" type="button" aria-label="Play: %s">Play</button></div><figcaption><small>%s</small><b>%s</b><span>%s</span></figcaption></figure>'
+            % (f, f, f, e(title), e(kind), e(title), e(note)))
 work = '''<section id="work"><div class="wrap">
-  <div class="sh rv"><p class="lab">Selected work</p><h2>Each project started with one loose end.</h2></div>
+  <div class="sh rv"><h2>%s</h2></div>
   <div class="plates">%s</div>
-  <div class="sh sh-sm rv"><p class="lab">My own products</p></div>
-  <div class="plates own">%s</div>
-  <div class="sh sh-sm rv"><p class="lab">Films</p></div>
-  <div class="plates three">%s</div>
-</div></section>''' % ("".join(card(k, i + 1, "p%d" % (i + 1)) for i, k in enumerate((0, 2, 3, 1, 4))),
-                      "".join(card(k, i + 6) for i, k in enumerate((5, 6, 7))),
-                      "".join(film(i + 9, *f) for i, f in enumerate(FILMS)))
+  <h3 class="sub-h rv">%s</h3>
+  <div class="plates">%s</div>
+  <h3 class="sub-h rv">%s</h3>
+  <div class="plates">%s</div>
+</div></section>''' % (e(W.WORK_HEAD), card(0, "p1") + card(2, "p2") + "".join(card(k) for k in (3, 1, 4)),
+                      e(W.OWN_HEAD), "".join(card(k) for k in (5, 6, 7)), e(W.FILMS_HEAD), "".join(film(*f) for f in FILMS))
 
-# ── services, each with its starting price ──
+# ── what I do: each service with its price and a real project ──
 P = {name: (price, frm) for name, price, frm, _ in PRICING}
 def price(name):
-    p, f = P[name]
-    return '<p class="cp"><small>%s</small><b>%s</b></p>' % ("from" if f == "from" else "a month" if f == "a month" else "", e(p))
-SERV = [
-    ("01", "Websites and apps.", "Websites, online shops, booking apps and dashboards, designed and built from scratch.",
-     EXAMPLES["build"] + ["Visibility in search and AI answers (SEO and GEO)"], "Websites and online shops"),
-    ("02", "Automation.", "Follow-ups, confirmations, reports and screening, built into the tools you already use. You approve anything before it's sent.",
-     EXAMPLES["automate"][:5] + ["Connections between your email, calendar, CRM and shop"], "Automation"),
-    ("03", "AI assistant setup.", "Most teams use a fraction of what their AI assistant can do. I set up Claude or another assistant around your work, connected to your own data.",
-     EXAMPLES["automate"][5:], "AI assistant setup"),
-    ("04", "Brand and content.", "A visual identity, and a simple way to write and post regularly in your own voice.",
-     [x for x in EXAMPLES["create"] if "SEO" not in x], "Brand and content"),
-]
-services = '''<section id="services" class="tint"><div class="wrap">
-  <div class="sh rv"><p class="lab">Services</p><h2>What I can do for you.</h2></div>
-  <ol class="cat">%s</ol>
-  <div class="conn rv"><div><h3>%s</h3><p>%s</p></div><ul>%s</ul></div>
-</div></section>''' % ("".join('<li class="ci rv"><span class="cn">%s</span><h3>%s</h3><div class="cd"><p>%s</p><ul>%s</ul></div>%s</li>'
-                              % (n, e(t), e(d), "".join("<li>%s</li>" % e(x) for x in xs), price(pn))
-                              for i, (n, t, d, xs, pn) in enumerate(SERV)),
-                      e(CONNECT_HEAD), e(CONNECT_INTRO + " " + CONNECT_NOTE),
-                      "".join("<li><b>%s</b><span>%s</span></li>" % (e(t), e(d)) for _, t, d in CONNECTS))
+    p, f = P.get(name, (name, ""))
+    return '%s%s%s' % ('<small>from </small>' if f == "from" else "", e(p), '<small> a month</small>' if f == "a month" else "")
+services = '''<section id="services"><div class="wrap">
+  <div class="sh rv"><h2>%s</h2><p class="intro">%s</p></div>
+  <ul class="cat">%s</ul>
+  <div class="conn rv"><h3>%s</h3><p>%s</p></div>
+</div></section>''' % (e(W.SERVICES_HEAD), e(W.SERVICES_INTRO),
+                      "".join('<li class="ci rv"><h3>%s</h3><div class="cd"><p>%s</p><a href="/work/%s/"><span>Example:</span> %s</a></div><p class="cp">%s</p></li>'
+                              % (e(t), e(d), WORKPAGES[k]["slug"], e(ex), price(pn)) for t, d, k, ex, pn in W.SERVICES),
+                      e(W.TOOLS_HEAD), e(W.TOOLS_TEXT))
 
-# ── why work with me ──
-why = '''<section id="why" class="dark"><div class="wrap">
-  <div class="sh rv"><p class="lab">How I work</p><h2>What you can count on.</h2></div>
-  <div class="rules">%s</div>
-</div></section>''' % "".join('<div class="rl rv" style="--i:%d"><h3>%s</h3><p>%s</p></div>' % (i % 3, e(a), e(b)) for i, (a, b) in enumerate(RULES))
-
-# ── process ──
-process = '''<section id="process"><div class="wrap">
-  <div class="sh rv"><p class="lab">Process</p><h2>How working together works.</h2><p class="intro">%s</p></div>
+# ── the steps, each with its price ──
+process = '''<section id="process" class="tint"><div class="wrap">
+  <div class="sh rv"><h2>%s</h2><p class="intro">%s</p></div>
   <ol class="steps rv">%s</ol>
-</div></section>''' % (e(PROCESS_INTRO), "".join('<li style="--i:%d"><span class="n">%02d</span><h3>%s</h3><p>%s</p><small>%s</small></li>'
-                                                % (i, i + 1, e(a), e(b), e(c)) for i, (a, b, c) in enumerate(HOW)))
+  <div class="pr-cta rv"><a class="btn" href="#contact">%s</a></div>
+</div></section>''' % (e(W.STEPS_HEAD), e(W.STEPS_INTRO),
+                      "".join('<li style="--i:%d"><h3>%d. %s</h3><p class="sp">%s</p><p>%s</p></li>' % (i, i + 1, e(t), price(pn), e(d))
+                              for i, (t, d, pn) in enumerate(W.STEPS)), e(W.STEPS_BTN))
 
-# ── prices ──
-pricing = '''<section id="pricing" class="tint"><div class="wrap">
-  <div class="sh rv"><p class="lab">Pricing</p><h2>Clear prices, agreed in writing.</h2><p class="intro">%s</p></div>
-  <ul class="pr rv">%s</ul>
-  <div class="pr-cta rv"><a class="btn" href="#contact">Start with the free review</a><span>%s</span></div>
-</div></section>''' % (e(PRICING_INTRO), "".join('<li><h3>%s</h3><p>%s</p><b>%s%s%s</b></li>'
-                                               % (e(n), e(d), '<small>from </small>' if f == "from" else "", e(p), '<small> a month</small>' if f == "a month" else "")
-                                               for n, p, f, d in PRICING), e(CTA_NOTE))
+# ── what working with me is like ──
+why = '''<section id="why"><div class="wrap">
+  <div class="sh rv"><h2>%s</h2></div>
+  <div class="rules">%s</div>
+</div></section>''' % (e(W.WHY_HEAD), "".join('<div class="rl rv" style="--i:%d"><h3>%s</h3><p>%s</p></div>' % (i, e(a), e(b)) for i, (a, b) in enumerate(W.WHY)))
 
 # ── questions ──
 faq = '''<section id="questions"><div class="wrap qa-w">
-  <div class="sh rv"><p class="lab">Questions</p><h2>Questions people ask first.</h2></div>
+  <div class="sh rv"><h2>Questions people ask first.</h2></div>
   <div class="qa rv">%s</div>
-</div></section>''' % "".join('<details><summary>%s<i aria-hidden="true"></i></summary><p>%s</p></details>' % (e(q), e(a)) for q, a in FAQ)
+</div></section>''' % "".join('<details><summary>%s<i aria-hidden="true"></i></summary><p>%s</p></details>' % (e(q), e(a)) for q, a in W.FAQ)
 
 # ── contact, with the form on the page ──
-TOPICS = ["Websites and online shops", "Automation", "AI assistant setup", "Connections", "Brand and content", "Not sure yet"]
+TOPICS = [s[0] for s in W.SERVICES] + ["Not sure yet"]
 contact = '''<section id="contact" class="dark"><div class="wrap ct">
-  <div class="ct-l rv"><p class="lab">Free review</p><h2>%s</h2><p class="lead">%s</p>
-    <ul class="ct-p">%s</ul>%s</div>
+  <div class="ct-l rv"><h2>%s</h2><p class="lead">%s</p>%s</div>
   <form class="ct-f rv" id="cf" novalidate>
     <div class="row"><label>Name<input name="name" autocomplete="name" required></label><label>Work email<input name="email" type="email" autocomplete="email" required></label></div>
     <label>Business<input name="firm" autocomplete="organization"></label>
@@ -157,16 +133,16 @@ contact = '''<section id="contact" class="dark"><div class="wrap ct">
     <label>What takes up most of your week?<textarea name="brief" rows="4"></textarea></label>
     <div class="ft-row"><button class="btn" type="submit">Send</button><p class="msg" id="cfm" role="status">%s</p></div>
   </form>
-</div></section>''' % (e(CLOSE_HEAD), e(CLOSE_TEXT), "".join('<li>%s</li>' % e(x) for x in HERO_PROOF),
+</div></section>''' % (e(CLOSE_HEAD), e(CLOSE_TEXT),
                       ('<p class="mail">Or write to <a href="mailto:%s">%s</a></p>' % (e(EMAIL), e(EMAIL))) if EMAIL else "",
                       "".join('<label><input type="checkbox" name="topic" value="%s"><span>%s</span></label>' % (e(t), e(t)) for t in TOPICS),
                       e(CLOSE_NOTE))
 
 foot = '''<footer class="foot"><div class="wrap"><div class="fg">
   <div><a class="brand" href="#top">Loose Ends</a><p>%s</p></div>
-  <nav aria-label="Pages"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="/blog/">Blog</a></nav>
+  <nav aria-label="Pages">%s<a href="/blog/">Blog</a></nav>
   <div><a class="btn sm light" href="#contact">%s</a></div>
-</div></div></footer>''' % (e(FOOT_DESC), e(HERO_BTN))
+</div></div></footer>''' % (e(FOOT_DESC), "".join('<a href="%s">%s</a>' % (h, e(t)) for t, h, _ in W.MENU[:-1]), e(HERO_BTN))
 
 CSS = FONTS + r'''
 :root{--wall:#E9E7DE;--paper:#E9E7DE;--paper2:#DFDCD1;--ink:#1B201C;--soft:#4E554E;--rule:rgba(27,32,28,.14);--door:#2B4C6F;--ochre:#1B201C;--sand:#CFC9B8;
@@ -184,7 +160,7 @@ section{padding:var(--sec) 0}
 .lab{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .sh{margin-bottom:clamp(36px,5vw,64px);max-width:760px}.sh h2{font-size:var(--h2);margin-top:14px}
 .sh .intro{margin-top:18px;font-size:var(--lede);color:var(--soft);max-width:56ch}
-.sh-sm{margin:clamp(56px,7vw,96px) 0 24px}
+.sub-h{font-size:clamp(1.5rem,2.4vw,2.2rem);margin:clamp(72px,8vw,112px) 0 clamp(24px,3vw,36px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--paper);
   text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:transform .3s var(--ease),background .3s,color .3s;cursor:pointer;font-family:inherit}
 .btn:hover{transform:translateY(-2px)}
@@ -213,7 +189,7 @@ section{padding:var(--sec) 0}
 .fi em{font-style:normal;font-size:12px;color:var(--soft)}
 .fi.wait em{color:var(--ink);font-weight:500;border:1px solid var(--ink);border-radius:3px;padding:3px 8px}
 .feed figcaption{padding-top:12px;font-size:11.5px;letter-spacing:.02em;color:var(--soft)}
-.hero h1{font-size:clamp(2.5rem,5vw,4.6rem);max-width:13ch;margin-top:18px;text-wrap:balance}
+.hero h1{font-size:clamp(2.3rem,4.3vw,3.9rem);max-width:17ch;margin-top:18px;text-wrap:balance}
 .sub{margin-top:24px;max-width:58ch;font-size:var(--lede);color:rgba(233,231,222,.8)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .proof{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:36px;padding-top:24px;border-top:1px solid rgba(233,231,222,.16);font-size:14px;color:rgba(233,231,222,.78)}
@@ -226,52 +202,45 @@ section{padding:var(--sec) 0}
 .pl{display:block;text-decoration:none;color:inherit}
 .pl figure{margin:0}
 .pv{background:var(--paper2);border:1px solid var(--rule);border-radius:2px;aspect-ratio:595/476;overflow:hidden}
-.pv svg{width:100%;height:100%;display:block}
+.pv svg{width:100%;height:100%;display:block}.mfv img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
 .pv.shot{aspect-ratio:auto}.pv.shot img{display:block;width:100%;height:auto}
 .pv.tall{padding:14% 10% 0;aspect-ratio:1}.pv.tall img{border-radius:14px 14px 0 0;box-shadow:0 0 0 1px var(--rule)}
 .fm{margin:0}.fm .pv{position:relative;aspect-ratio:4/5}.fm video{display:block;width:100%;height:100%;object-fit:cover;background:var(--ink)}
 .fplay{position:absolute;right:14px;bottom:14px;height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--paper);color:var(--ink);font:500 14px Archivo,sans-serif;box-shadow:0 0 0 1px var(--rule);cursor:pointer}
 .fplay:hover{background:#fff}.fplay:focus-visible{outline:2px solid var(--door);outline-offset:3px}.fplay[hidden]{display:none}
-.pl figcaption{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-top:14px;margin-top:14px;border-top:1px solid var(--ink)}
-.fg-n{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}
-.fg-c{display:grid;gap:4px}.fg-c small{font-size:12.5px;color:var(--soft)}
-.fg-c b{font-family:Fraunces,serif;font-weight:300;font-size:var(--h3);line-height:1.15;letter-spacing:-.01em;max-width:30ch}
-.fg-c span{font-size:13.5px;color:var(--soft)}
+.pl figcaption{display:grid;gap:8px;padding-top:16px}
+.pl figcaption small{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13px;color:var(--ink);font-weight:500}
+.pl figcaption small i{font-style:normal;font-weight:400;color:var(--soft)}
+.pl figcaption b{justify-self:start;font-family:Fraunces,serif;font-weight:300;font-size:var(--h3);line-height:1.18;letter-spacing:-.01em;max-width:26ch}
+.pl figcaption span{font-size:14.5px;color:var(--soft);max-width:46ch}
+.pl figcaption em{font-style:normal;font-size:13px;color:var(--soft);padding-top:8px;border-top:1px solid var(--rule)}
 .pl b{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
 .pl:hover b,.pl:focus-visible b{background-size:100% 1px}
-.plates{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);row-gap:clamp(48px,6vw,96px);align-items:start}
-.p1{grid-column:1 / 9}.own .pl{grid-column:span 6}.own .pl:last-child{grid-column:1 / 6}.p1 .fg-c b{font-size:clamp(1.5rem,2.4vw,2.2rem)}
-.p2{grid-column:9 / 13;align-self:end}
-.p3{grid-column:1 / 6}
-.p4{grid-column:7 / 13;margin-top:clamp(40px,8vw,120px)}
-.p5{grid-column:4 / 11}
-.three .pl{grid-column:span 4}.three .fg-c b{font-size:1.15rem}
+.plates{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);row-gap:clamp(48px,5vw,72px);align-items:start}
+.pl{grid-column:span 4}.pl:not(.p1):not(.p2):not(.fm) .pv{aspect-ratio:16/10;padding:0}
+.p1{grid-column:span 8}.p1 figcaption b{font-size:clamp(1.5rem,2.4vw,2.2rem)}
 .pv .d{opacity:0;transform:translateY(6px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--j,0) * 70ms + 150ms)}
 .in .pv .d{opacity:1;transform:none}
 
 /* services */
 .tint{background:var(--paper2)}
 .cat{border-top:1px solid var(--ink)}
-.ci{display:grid;grid-template-columns:56px minmax(0,4fr) minmax(0,6fr) minmax(0,2.2fr);gap:clamp(16px,2.4vw,32px);align-items:baseline;padding:clamp(28px,3vw,40px) 0;border-bottom:1px solid var(--rule)}
-.cn{font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--soft)}
+.ci{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,2.2fr);gap:clamp(16px,2.4vw,32px);align-items:baseline;padding:clamp(28px,3vw,40px) 0;border-bottom:1px solid var(--rule)}
 .ci h3{font-size:clamp(1.5rem,2.4vw,2.2rem)}
-.cd p{font-size:15px;color:var(--ink);max-width:52ch}
-.cd ul{margin-top:12px;font-size:13.5px;color:var(--soft);line-height:1.7}
-.cd li{display:inline}.cd li + li::before{content:"  \00B7  ";white-space:pre}
-.cp{text-align:right;display:grid;gap:2px}.cp small{font-size:12px;color:var(--soft)}
-.cp b{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.5rem,2.2vw,2rem);font-variant-numeric:tabular-nums}
-.conn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,96px);padding-top:28px;border-top:1px solid var(--ink)}
-.conn h3{font-size:var(--h3)}.conn p{margin-top:12px;font-size:14.5px;color:var(--soft)}
-.conn ul{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-.conn li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}.conn li:nth-child(-n+2){padding-top:0}
-.conn li b{display:block;font-weight:500}.conn li span{display:block;margin-top:2px;font-size:13.5px;color:var(--soft)}
+.cd p{font-size:16px;max-width:56ch}
+.cd a{display:inline-block;margin-top:12px;font-size:14.5px;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px}.cd a span{font-weight:400;color:var(--soft)}
+.cd a:hover{color:var(--door)}
+.cp,.sp{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.cp{text-align:right}.cp small,.sp small{font-family:Archivo,sans-serif;font-weight:400;font-size:13px;color:var(--soft)}
+.conn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8.2fr);gap:clamp(12px,2.4vw,32px);padding-top:clamp(36px,4vw,56px)}
+.conn h3{font-size:var(--h3)}.conn p{color:var(--soft);max-width:64ch}
 
 /* why */
 .dark{background:var(--navy);color:var(--paper);margin:10px;border-radius:22px}
 .dark .lab{color:rgba(233,231,222,.6)}
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,56px)}
-.rl{padding:28px 0;border-top:1px solid rgba(233,231,222,.16)}
-.rl h3{font-size:var(--h3)}.rl p{margin-top:10px;font-size:14.5px;color:rgba(233,231,222,.72)}
+.rl{padding:24px 0 0;border-top:1px solid var(--ink)}
+.rl h3{font-size:var(--h3)}.rl p{margin-top:10px;color:var(--soft)}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2vw,28px);counter-reset:s}
@@ -279,18 +248,11 @@ section{padding:var(--sec) 0}
 .steps li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 0;transition:transform .9s var(--ease);transition-delay:calc(var(--i) * 140ms)}
 .steps li::after{content:"";position:absolute;left:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .5s var(--ease);transition-delay:calc(var(--i) * 140ms + 200ms)}
 .steps.in li::before{transform:scaleX(1)}.steps.in li::after{transform:scale(1)}
-.steps .n{font-size:12px;letter-spacing:.14em;color:var(--soft)}
-.steps h3{font-size:var(--h3);margin-top:10px}
-.steps p{margin-top:10px;font-size:14.5px;color:var(--soft)}
-.steps small{display:block;margin-top:12px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.steps h3{font-family:Archivo,sans-serif;font-weight:500;font-size:15px;letter-spacing:0;line-height:1.3}
+.steps p{margin-top:12px;font-size:14.5px;color:var(--soft)}.steps .sp{margin-top:6px;font-size:clamp(1.4rem,1.9vw,1.75rem);color:var(--ink);white-space:nowrap}
 
 /* prices */
-.pr{border-top:1px solid var(--rule)}
-.pr li{display:grid;grid-template-columns:4fr 6fr 3fr;gap:clamp(16px,3vw,40px);align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
-.pr h3{font-size:clamp(1.1rem,1.4vw,1.3rem)}.pr p{font-size:14.5px;color:var(--soft)}
-.pr b{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.4rem,2vw,1.9rem);text-align:right}
-.pr b small{font-family:Archivo,sans-serif;font-size:13px;color:var(--soft)}
-.pr-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px}.pr-cta span{font-size:14px;color:var(--soft)}
+.pr-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px}
 
 /* questions */
 .qa-w{display:grid;grid-template-columns:4fr 7fr;gap:clamp(32px,5vw,80px)}
@@ -307,7 +269,6 @@ section{padding:var(--sec) 0}
 .ct{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:start}
 .ct h2{font-size:var(--h2);margin-top:14px}
 .lead{margin-top:20px;font-size:var(--lede);color:rgba(233,231,222,.8);max-width:46ch}
-.ct-p{margin-top:28px;font-size:14px;color:rgba(233,231,222,.8);border-top:1px solid rgba(233,231,222,.2)}.ct-p li{padding:10px 0;border-bottom:1px solid rgba(233,231,222,.2)}
 .mail{margin-top:28px;font-size:14px;color:rgba(233,231,222,.8)}
 .ct-f{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:clamp(22px,3vw,36px);display:grid;gap:16px}
 .ct-f label{display:grid;gap:6px;font-size:13px;font-weight:500}
@@ -335,19 +296,16 @@ fieldset{border:0}legend{font-size:13px;font-weight:500;margin-bottom:8px}
 .rv.in{opacity:1;transform:none}
 .steps.rv{opacity:1;transform:none}
 
-@media(max-width:1020px){.links{display:none}.ci{grid-template-columns:44px minmax(0,1fr) auto}.cd{grid-column:2 / -1;grid-row:2}}
+@media(max-width:1020px){.links{display:none}.ci{grid-template-columns:minmax(0,1fr) auto}.cd{grid-column:1 / -1;grid-row:2}}
 @media(max-width:820px){
-  .conn ul,.conn,.rules,.qa-w,.ct,.fg{grid-template-columns:1fr}
-  .plates .pl{grid-column:1 / -1!important;margin-top:0!important}.three{row-gap:48px}
+  .conn,.rules,.qa-w,.ct,.fg{grid-template-columns:1fr}
+  .rules{row-gap:32px}.plates .pl{grid-column:1 / -1!important}.pl:not(.fm) .pv.shot:not(.tall){aspect-ratio:auto!important}
   .proof{display:grid}.proof li,.proof li + li{padding:8px 0;border-left:0;border-bottom:1px solid rgba(233,231,222,.16)}
-  .conn li:nth-child(2){padding-top:12px}
   .steps{grid-template-columns:1fr;gap:22px}.steps li{padding:0 0 0 26px}.steps li::before{left:4px;right:auto;top:6px;bottom:-22px;width:1px;height:auto;transform:scaleY(0)}
   .steps.in li::before{transform:scaleY(1)}.steps li::after{top:2px;left:0}.steps li:last-child::before{display:none}
-  .pr li{grid-template-columns:1fr auto}.pr p{grid-column:1 / -1;grid-row:2}
   .row{grid-template-columns:1fr}.fg > div:last-child{justify-self:start}
   .hero{min-height:0}.hg{grid-template-columns:1fr}.fi:nth-child(n+4){display:none}.feed{padding:18px 18px 12px}.fi{grid-template-columns:42px minmax(0,1fr) auto}.nav{padding-left:18px}.nav .btn.sm{padding:0 14px}
 }
-@media(max-width:560px){.ci{grid-template-columns:1fr auto}.cn{display:none}.cd{grid-column:1 / -1}}
 @media(prefers-reduced-motion:reduce){.rv,.ld,.fi,.pv .d{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 '''
 
@@ -375,10 +333,10 @@ doc = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>%s</style></head><body>
 %s
-<main>%s%s%s%s%s%s%s%s</main>
+<main>%s%s%s%s%s%s%s</main>
 %s
 %s
-</body></html>''' % (CSS, nav, hero, work, services, why, process, pricing, faq, contact, foot, JS)
+</body></html>''' % (CSS, nav, hero, services, work, process, why, faq, contact, foot, JS)
 
 if __name__ == "__main__":
     import v5menus  # writes /v5/ with the chosen menu, and /v5/menus/ with all ten

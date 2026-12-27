@@ -3,12 +3,12 @@
 # Writes ../v5/menus/index.html (not indexed). Run after v5.py.
 import os
 import v5
+import v5words as W
 from menu_core import THUMB_JS
-from v5 import e, VZ, WORK, CSS, JS, hero, work, services, why, process, pricing, faq, contact, foot
+from v5 import e, VZ, WORK, CSS, JS, hero, work, services, why, process, faq, contact, foot
 from cases import HERO_BTN, CTA_NOTE
 
-LINKS = [("Work", "#work", 0), ("Services", "#services", 3), ("Process", "#process", 7),
-         ("Pricing", "#pricing", 6), ("Questions", "#questions", 1), ("Free review", "#contact", 2)]
+LINKS = W.MENU
 STYLES = ["Morphing menu", "Drops from the top", "Layers of colour", "Side drawer that pushes the page",
           "Grows from the bottom bar", "Classic drawer from the button", "Diagonal", "Pill that stretches",
           "Page drop", "Push down"]
@@ -18,13 +18,16 @@ nav = '''<header class="nav"><a class="brand" href="#top">Loose Ends</a>
 <nav class="links" aria-label="Sections">%s</nav>
 <div class="nr"><button class="mbtn" type="button" aria-controls="menu" aria-expanded="false">%s<span>Menu</span></button>
 <a class="btn sm cta" href="#contact"><span class="l">%s</span><span class="s">Free review</span></a></div></header>''' % (
-    "".join('<a href="%s">%s</a>' % (h, e(t)) for t, h, _ in LINKS[:5]), burger, e(HERO_BTN))
+    "".join('<a href="%s">%s</a>' % (h, e(t)) for t, h, _ in LINKS[:-1]), burger, e(HERO_BTN))
 
 bbar = '''<div class="bbar" id="bbar"><button class="mbtn" type="button" aria-controls="menu" aria-expanded="false">%s<span>Menu</span></button>
 <a class="btn sm" href="#contact">Free review</a></div>''' % burger
 
-figs = "".join('<figure class="mf%s" data-k="%d"><div class="mfv">%s</div><figcaption>Fig. %02d &middot; %s</figcaption></figure>'
-               % (" on" if i == 0 else "", i, VZ.get(k, ""), i + 1, e(WORK[k]["kind"])) for i, (_, _, k) in enumerate(LINKS))
+def pic(k):
+    """the real picture where there is one, otherwise the drawing"""
+    return '<img src="/media/%s" alt="" loading="lazy" decoding="async">' % v5.SHOTS[k][0] if k in v5.SHOTS else VZ.get(k, "")
+figs = "".join('<figure class="mf%s" data-k="%d"><div class="mfv">%s</div><figcaption>%s</figcaption></figure>'
+               % (" on" if i == 0 else "", i, pic(k), e(W.WORK[k][0] + ", " + W.WORK[k][1])) for i, (_, _, k) in enumerate(LINKS))
 links = "".join('<a href="%s" data-k="%d" style="--i:%d"><small>%02d</small><span>%s</span></a>' % (h, i, i, i + 1, e(t))
                 for i, (t, h, _) in enumerate(LINKS))
 def sheets(brand, links=LINKS):
@@ -275,7 +278,7 @@ doc = '''<!doctype html><html lang="en" data-m="1"><head><meta charset="utf-8"><
 <style>%s%s</style></head><body>
 <div class="app" id="app">
 %s
-<div class="site" id="site"><main>%s%s%s%s%s%s%s%s</main>
+<div class="site" id="site"><main>%s%s%s%s%s%s%s</main>
 %s</div>
 </div>
 %s
@@ -283,7 +286,7 @@ doc = '''<!doctype html><html lang="en" data-m="1"><head><meta charset="utf-8"><
 %s
 %s
 %s
-</body></html>''' % (CSS, MCSS, nav, hero, work, services, why, process, pricing, faq, contact, foot, bbar, menu, picker, JS, MJS + THUMB_JS)
+</body></html>''' % (CSS, MCSS, nav, hero, services, work, process, why, faq, contact, foot, bbar, menu, picker, JS, MJS + THUMB_JS)
 
 os.makedirs("../v5/menus", exist_ok=True)
 open("../v5/menus/index.html", "w").write(doc)
@@ -307,13 +310,13 @@ one = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 %s</style></head><body>
 <div class="app" id="app">
 %s
-<div class="site" id="site"><main>%s%s%s%s%s%s%s%s</main>
+<div class="site" id="site"><main>%s%s%s%s%s%s%s</main>
 %s</div>
 </div>
 %s
 %s
 %s
-</body></html>''' % (CSS, keep(MCSS, CHOSEN), nav, hero, work, services, why, process, pricing, faq, contact, foot, menu_one, JS,
+</body></html>''' % (CSS, keep(MCSS, CHOSEN), nav, hero, services, work, process, why, faq, contact, foot, menu_one, JS,
                      MENU_JS.replace("CLOSEMS", str(CLOSE_MS[CHOSEN - 1])) + (THUMB_JS if CHOSEN == 9 else ""))
 open("../v5/index.html", "w").write(one)
 print("v5 ok (menu %d)" % CHOSEN, len(one))
