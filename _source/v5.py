@@ -24,11 +24,24 @@ for part in MAIN.split('<article class="case" id="case-')[1:]:
     if m:
         VZ[int(part.split('"')[0])] = m.group(1)
 
+# real pictures of the work, where there is one: file, width, height, phone version, what it shows. No client names in them.
+SHOTS = {0: ("card-search.webp", 720, 340, None, "Home page of the search firm's website"),
+         2: ("card-yoga.webp", 920, 1010, None, "The booking app on a phone: this week's days and class filters"),
+         5: ("card-vero.webp", 1280, 800, ("card-vero-m.webp", 780, 780), "Vero's home page, with a ranked shortlist"),
+         6: ("card-zonedinout.webp", 1280, 800, ("card-zonedinout-m.webp", 780, 860), "ZonedInOut's home page, with a price chart and its score")}
+def view(k):
+    if k not in SHOTS:
+        return '<div class="pv">%s</div>' % VZ.get(k, "")
+    f, w, h, m, alt = SHOTS[k]
+    src = '<source media="(max-width:560px)" srcset="/media/%s" width="%d" height="%d">' % m if m else ""
+    return ('<div class="pv shot%s"><picture>%s<img src="/media/%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></picture></div>'
+            % (" tall" if h > w else "", src, f, w, h, e(alt)))
+
 def card(k, n, cls=""):
     w = WORK[k]
-    return ('<a class="pl rv %s" href="/work/%s/"><figure><div class="pv">%s</div><figcaption><span class="fg-n">Fig. %02d</span>'
+    return ('<a class="pl rv %s" href="/work/%s/"><figure>%s<figcaption><span class="fg-n">Fig. %02d</span>'
             '<span class="fg-c"><small>%s</small><b>%s</b><span>%s</span></span></figcaption></figure></a>'
-            % (cls, WORKPAGES[k]["slug"], VZ.get(k, ""), n, e(w["kind"]), e(w["who"]), e(w["now"])))
+            % (cls, WORKPAGES[k]["slug"], view(k), n, e(w["kind"]), e(w["who"]), e(w["now"])))
 
 # ── menu ──
 nav = '''<header class="nav"><a class="brand" href="#top">Loose Ends</a>
@@ -58,13 +71,26 @@ hero = '''<section class="hero" id="top"><div class="wrap hg">
                       "".join('<li>%s</li>' % e(x) for x in HERO_PROOF), feed)
 
 # ── selected work ──
+# Houssem's own films. They play only when someone presses play. The last two use sample data and say so.
+FILMS = [("whatido", "Typography in motion", "Title film for the studio.", "Made for Loose Ends."),
+         ("leak", "Motion graphic", "Where money slips away in a week.", "Sample data."),
+         ("shortlist", "Product film", "Interview notes turned into a shortlist.", "Sample data.")]
+def film(n, f, kind, title, note):
+    return ('<figure class="pl fm rv"><div class="pv"><video playsinline preload="none" poster="/media/%s.jpg" width="1080" height="1350">'
+            '<source src="/media/%s.webm" type="video/webm"><source src="/media/%s-s.mp4" type="video/mp4"></video>'
+            '<button class="fplay" type="button" aria-label="Play: %s">Play</button></div><figcaption><span class="fg-n">Fig. %02d</span>'
+            '<span class="fg-c"><small>%s</small><b>%s</b><span>%s</span></span></figcaption></figure>'
+            % (f, f, f, e(title), n, e(kind), e(title), e(note)))
 work = '''<section id="work"><div class="wrap">
   <div class="sh rv"><p class="lab">Selected work</p><h2>Each project started with one loose end.</h2></div>
   <div class="plates">%s</div>
   <div class="sh sh-sm rv"><p class="lab">My own products</p></div>
+  <div class="plates own">%s</div>
+  <div class="sh sh-sm rv"><p class="lab">Films</p></div>
   <div class="plates three">%s</div>
 </div></section>''' % ("".join(card(k, i + 1, "p%d" % (i + 1)) for i, k in enumerate((0, 2, 3, 1, 4))),
-                      "".join(card(k, i + 6) for i, k in enumerate((5, 6, 7))))
+                      "".join(card(k, i + 6) for i, k in enumerate((5, 6, 7))),
+                      "".join(film(i + 9, *f) for i, f in enumerate(FILMS)))
 
 # ── services, each with its starting price ──
 P = {name: (price, frm) for name, price, frm, _ in PRICING}
@@ -143,7 +169,7 @@ foot = '''<footer class="foot"><div class="wrap"><div class="fg">
 </div></div></footer>''' % (e(FOOT_DESC), e(HERO_BTN))
 
 CSS = FONTS + r'''
-:root{--paper:#E9E7DE;--paper2:#DFDCD1;--ink:#1B201C;--soft:#4E554E;--rule:rgba(27,32,28,.14);--door:#2B4C6F;--ochre:#1B201C;--sand:#CFC9B8;
+:root{--wall:#E9E7DE;--paper:#E9E7DE;--paper2:#DFDCD1;--ink:#1B201C;--soft:#4E554E;--rule:rgba(27,32,28,.14);--door:#2B4C6F;--ochre:#1B201C;--sand:#CFC9B8;
   --navy:radial-gradient(70% 90% at 80% 10%,#2B4C6F 0%,rgba(43,76,111,0) 70%),radial-gradient(60% 80% at 8% 100%,#22374f 0%,rgba(34,55,79,0) 70%),#1B201C;
   --wrap:1200px;--gut:clamp(16px,4vw,40px);--sec:clamp(80px,10vw,140px);--r:16px;--ease:cubic-bezier(.16,1,.3,1);
   --h1:clamp(2.5rem,5.6vw,5.1rem);--h2:clamp(2rem,3.8vw,3.3rem);--h3:clamp(1.2rem,1.6vw,1.5rem);--lede:clamp(1.02rem,1.2vw,1.14rem)}
@@ -169,7 +195,7 @@ section{padding:var(--sec) 0}
 /* menu: stays on screen, the button is always one tap away */
 .nav{position:fixed;z-index:50;top:12px;left:50%;transform:translateX(-50%);width:min(var(--wrap),100% - 24px);height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px;
   padding:0 8px 0 22px;border-radius:999px;background:rgba(233,231,222,.94);box-shadow:0 1px 0 rgba(27,32,28,.06),0 10px 30px rgba(0,0,0,.08)}
-.brand{font-family:Fraunces,serif;font-size:18px;text-decoration:none}
+.brand{white-space:nowrap;font-family:Fraunces,serif;font-size:18px;text-decoration:none}
 .links{display:flex;gap:26px}.links a{font-size:14px;color:var(--soft);text-decoration:none}.links a:hover{color:var(--ink)}
 
 /* hero */
@@ -201,6 +227,11 @@ section{padding:var(--sec) 0}
 .pl figure{margin:0}
 .pv{background:var(--paper2);border:1px solid var(--rule);border-radius:2px;aspect-ratio:595/476;overflow:hidden}
 .pv svg{width:100%;height:100%;display:block}
+.pv.shot{aspect-ratio:auto}.pv.shot img{display:block;width:100%;height:auto}
+.pv.tall{padding:14% 10% 0;aspect-ratio:1}.pv.tall img{border-radius:14px 14px 0 0;box-shadow:0 0 0 1px var(--rule)}
+.fm{margin:0}.fm .pv{position:relative;aspect-ratio:4/5}.fm video{display:block;width:100%;height:100%;object-fit:cover;background:var(--ink)}
+.fplay{position:absolute;right:14px;bottom:14px;height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--paper);color:var(--ink);font:500 14px Archivo,sans-serif;box-shadow:0 0 0 1px var(--rule);cursor:pointer}
+.fplay:hover{background:#fff}.fplay:focus-visible{outline:2px solid var(--door);outline-offset:3px}.fplay[hidden]{display:none}
 .pl figcaption{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-top:14px;margin-top:14px;border-top:1px solid var(--ink)}
 .fg-n{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}
 .fg-c{display:grid;gap:4px}.fg-c small{font-size:12.5px;color:var(--soft)}
@@ -209,7 +240,7 @@ section{padding:var(--sec) 0}
 .pl b{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
 .pl:hover b,.pl:focus-visible b{background-size:100% 1px}
 .plates{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);row-gap:clamp(48px,6vw,96px);align-items:start}
-.p1{grid-column:1 / 9}.p1 .fg-c b{font-size:clamp(1.5rem,2.4vw,2.2rem)}
+.p1{grid-column:1 / 9}.own .pl{grid-column:span 6}.own .pl:last-child{grid-column:1 / 6}.p1 .fg-c b{font-size:clamp(1.5rem,2.4vw,2.2rem)}
 .p2{grid-column:9 / 13;align-self:end}
 .p3{grid-column:1 / 6}
 .p4{grid-column:7 / 13;margin-top:clamp(40px,8vw,120px)}
@@ -321,6 +352,10 @@ fieldset{border:0}legend{font-size:13px;font-weight:500;margin-bottom:8px}
 '''
 
 JS = r'''<script>(function(){
+[].forEach.call(document.querySelectorAll('.fm'),function(t){var v=t.querySelector('video'),b=t.querySelector('.fplay');
+  b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.fm video'),function(o){if(o!==v)o.pause()});
+    v.controls=true;b.hidden=true;v.play().catch(function(){});v.focus()});
+  v.addEventListener('ended',function(){v.controls=false;b.hidden=false;v.load()});});
 var els=[].slice.call(document.querySelectorAll('.rv'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
   els.forEach(function(el){io.observe(el)});}else{els.forEach(function(el){el.classList.add('in')});}
