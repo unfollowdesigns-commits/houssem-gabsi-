@@ -199,13 +199,13 @@ PRICING_INTRO = 'Starting prices in US dollars. After the audit you get one fixe
 
 PRICING = [
  ("Free review", "Free", "", "A one-page look at where your time goes. No call needed."),
- ("Systems audit", "$1,500", "", "Your first fixes, ranked by how much they'll save. The fee counts toward the build."),
- ("Automation", "$3,000", "from", "Follow-ups, bookings, reports or screening, built into the tools you already use."),
- ("AI assistant setup", "$4,500", "from", "Claude connected to your data, with skills for your repeated tasks and a session to show your team."),
- ("Websites and online shops", "$5,000", "from", "Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers."),
- ("Applications and integrations", "$9,000", "from", "Booking apps, dashboards, client portals and custom API or MCP connections."),
- ("Brand and content", "$3,500", "from", "Identity, illustration, video and a simple system for writing and posting."),
- ("Ongoing support", "$600", "a month", "Small changes, a watchful eye and new automations as you grow. Cancel anytime."),
+ ("Systems audit", "$300", "", "Your first fixes, ranked by how much they'll save. The fee counts toward the build."),
+ ("Automation", "$900", "from", "Follow-ups, bookings, reports or screening, built into the tools you already use."),
+ ("AI assistant setup", "$1,200", "from", "Claude connected to your data, with skills for your repeated tasks and a session to show your team."),
+ ("Websites and online shops", "$1,500", "from", "Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers."),
+ ("Applications and integrations", "$3,000", "from", "Booking apps, dashboards, client portals and custom API or MCP connections."),
+ ("Brand and content", "$900", "from", "Identity, illustration, video and a simple system for writing and posting."),
+ ("Ongoing support", "$200", "a month", "Small changes, a watchful eye and new automations as you grow. Cancel anytime."),
 ]
 
 # ── questions. The hidden structured data is generated from this same list. ──

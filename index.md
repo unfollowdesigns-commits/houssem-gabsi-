@@ -264,13 +264,13 @@ The first step is free, and the audit is yours to keep, whether we build anythin
 Starting prices in US dollars. After the audit you get one fixed price, confirmed in writing. No hourly billing.
 
 - **Free review:** Free. A one-page look at where your time goes. No call needed.
-- **Systems audit:** $1,500. Your first fixes, ranked by how much they'll save. The fee counts toward the build.
-- **Automation:** from $3,000. Follow-ups, bookings, reports or screening, built into the tools you already use.
-- **AI assistant setup:** from $4,500. Claude connected to your data, with skills for your repeated tasks and a session to show your team.
-- **Websites and online shops:** from $5,000. Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers.
-- **Applications and integrations:** from $9,000. Booking apps, dashboards, client portals and custom API or MCP connections.
-- **Brand and content:** from $3,500. Identity, illustration, video and a simple system for writing and posting.
-- **Ongoing support:** $600 a month. Small changes, a watchful eye and new automations as you grow. Cancel anytime.
+- **Systems audit:** $300. Your first fixes, ranked by how much they'll save. The fee counts toward the build.
+- **Automation:** from $900. Follow-ups, bookings, reports or screening, built into the tools you already use.
+- **AI assistant setup:** from $1,200. Claude connected to your data, with skills for your repeated tasks and a session to show your team.
+- **Websites and online shops:** from $1,500. Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers.
+- **Applications and integrations:** from $3,000. Booking apps, dashboards, client portals and custom API or MCP connections.
+- **Brand and content:** from $900. Identity, illustration, video and a simple system for writing and posting.
+- **Ongoing support:** $200 a month. Small changes, a watchful eye and new automations as you grow. Cancel anytime.
 
 ## Questions people ask first.
 

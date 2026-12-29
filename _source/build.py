@@ -120,7 +120,7 @@ LD = json.dumps({"@context":"https://schema.org","@graph":[
   "areaServed":["United States","Europe"],
   "availableLanguage":LANGS,
   "knowsAbout":["website design and build","booking systems","dashboards","process automation","invoice and quote follow-up","candidate scoring for recruiting firms","integrations with email, Slack and recruiting systems","newsletter automation","Shopify and Etsy shops","Substack newsletters","setting up Claude and other AI assistants for teams","search engine optimisation","generative engine optimisation","content systems","social media content","video editing","motion graphics","answer engine optimisation","branding"],
-  "priceRange":"$1,500 to $9,000 and up",
+  "priceRange":"$300 to $3,000 and up",
   "hasOfferCatalog":{"@type":"OfferCatalog","name":"Services and starting prices","itemListElement":[
     {"@type":"Offer","name":n,"description":d,"priceCurrency":"USD",
      "priceSpecification":{"@type":"PriceSpecification","priceCurrency":"USD",
@@ -1280,7 +1280,7 @@ html.js:not(.hready) .htxt > *,html.js:not(.hready) .hfeed{opacity:0;transform:t
 .price > p:last-child{margin-top:16px;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
 .price.free{background:var(--ink);color:var(--wall)}
 .price.free h3,.price.free > p:last-child{color:rgba(233,231,222,.7)}
-.price.free .pr b{color:var(--ochre)}
+.price.free .pr b{color:var(--wall)}
 @media(max-width:1000px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.prices{grid-template-columns:1fr}}
 /* ── hero tools: one moving line ── */

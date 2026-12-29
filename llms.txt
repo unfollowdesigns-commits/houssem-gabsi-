@@ -109,13 +109,13 @@ Tools I built and published on the Apify Store. Agencies and AI assistants run t
 Starting prices in US dollars. After the audit you get one fixed price, confirmed in writing. No hourly billing.
 
 - Free review: Free. A one-page look at where your time goes. No call needed.
-- Systems audit: $1,500. Your first fixes, ranked by how much they'll save. The fee counts toward the build.
-- Automation: from $3,000. Follow-ups, bookings, reports or screening, built into the tools you already use.
-- AI assistant setup: from $4,500. Claude connected to your data, with skills for your repeated tasks and a session to show your team.
-- Websites and online shops: from $5,000. Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers.
-- Applications and integrations: from $9,000. Booking apps, dashboards, client portals and custom API or MCP connections.
-- Brand and content: from $3,500. Identity, illustration, video and a simple system for writing and posting.
-- Ongoing support: $600 a month. Small changes, a watchful eye and new automations as you grow. Cancel anytime.
+- Systems audit: $300. Your first fixes, ranked by how much they'll save. The fee counts toward the build.
+- Automation: from $900. Follow-ups, bookings, reports or screening, built into the tools you already use.
+- AI assistant setup: from $1,200. Claude connected to your data, with skills for your repeated tasks and a session to show your team.
+- Websites and online shops: from $1,500. Designed, written and built from scratch, Shopify and Etsy included, and set up to be found in search and AI answers.
+- Applications and integrations: from $3,000. Booking apps, dashboards, client portals and custom API or MCP connections.
+- Brand and content: from $900. Identity, illustration, video and a simple system for writing and posting.
+- Ongoing support: $200 a month. Small changes, a watchful eye and new automations as you grow. Cancel anytime.
 
 ## How an engagement starts
 
@@ -165,8 +165,8 @@ Request a free review from the contact section of the site: https://houssem-gabs
 - [Meeting notes to CRM actions: summaries, decisions, owners](https://houssem-gabsi.vercel.app/blog/meeting-notes-to-crm-actions/): Meeting notes to CRM actions: each call is summarized, decisions and next steps go into the CRM, owners get reminded, and people keep the decisions.
 - [AI document filing automation: read, named and filed](https://houssem-gabsi.vercel.app/blog/ai-document-filing-automation/): AI document filing reads email attachments and uploads, names each file by the firm's rules and files it in the right folder or record, with an audit trail.
 - [Substack newsletter automation: a draft that writes itself](https://houssem-gabsi.vercel.app/blog/substack-newsletter-automation/): Substack newsletter automation gathers the week's articles and updates into a draft in the firm's voice, ready for a person to review and send.
-- [AI automation cost: what a firm pays and what drives it](https://houssem-gabsi.vercel.app/blog/ai-automation-cost/): AI automation at Loose Ends starts from $3,000 at a fixed price agreed in writing. Scope, tools, approval steps, data quality and upkeep set the final figure.
-- [Systems audit before automation: why it comes first](https://houssem-gabsi.vercel.app/blog/systems-audit-before-automation/): A systems audit finds where a firm's week goes and ranks fixes by what they return, before any build. At Loose Ends it costs $1,500, credited to the build.
+- [AI automation cost: what a firm pays and what drives it](https://houssem-gabsi.vercel.app/blog/ai-automation-cost/): AI automation at Loose Ends starts from $900 at a fixed price agreed in writing. Scope, tools, approval steps, data quality and upkeep set the final figure.
+- [Systems audit before automation: why it comes first](https://houssem-gabsi.vercel.app/blog/systems-audit-before-automation/): A systems audit finds where a firm's week goes and ranks fixes by what they return, before any build. At Loose Ends it costs $300, credited to the build.
 - [Claude vs ChatGPT for business teams: how to choose](https://houssem-gabsi.vercel.app/blog/claude-vs-chatgpt-for-business-teams/): Claude or ChatGPT for a team? Both can do the work. What decides the result is the link to the firm's data, shared instructions, permissions and training.
 - [Website that books clients: turning visitors into bookings](https://houssem-gabsi.vercel.app/blog/website-that-books-clients/): A website that books clients answers questions plainly, offers a booking path tied to the calendar and inbox, follows up, and is found in search and AI.
 - [AI for recruiting firms: using it responsibly in a search](https://houssem-gabsi.vercel.app/blog/ai-for-recruiting-firms/): AI helps a recruiting firm with sourcing notes, CV formatting, assessment with reasoning, outreach drafts and client reports, while the recruiter decides.

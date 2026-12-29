@@ -51,7 +51,7 @@ Keep all of these on the page. Houssem has had to repeat them.
 - Audience: any business, from an independent professional to an established firm. The page must not read as if it serves one industry. Recruiting is one example among several. Not "founders", not "struggling".
 - No background or CV content on the page. It shows what the studio builds.
 - Do not advertise speed of delivery.
-- Prices: the starting prices in `PRICING` (cases.py) were set by Houssem on 17 Nov 2026 at the average market price. Change them only when he asks.
+- Prices: the starting prices in `PRICING` (cases.py) were lowered with Houssem's OK on 29 Dec 2026 (audit $300, automation $900, AI assistant setup $1,200, websites $1,500, applications $3,000, brand $900, support $200 a month). Before that they were set on 17 Nov 2026 at the average market price. The same prices are written in `posts/posts6.json` and in `priceRange` in `build.py`, so change them together. Change them only when he asks.
 - The questions section and the hidden structured data are generated from the same list in `cases.py`, so they always match.
 - The page title and search description are set at the end of `cases.py`. The site address is set near the structured data in `build.py`.
 - The wording in `cases.py` and `parts.py` was rewritten in the new voice on 5 Dec 2026 with Houssem's approval.
