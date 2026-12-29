@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # All the wording of version 5 (Houssem, 27 Dec 2026: "what we do is so confusing"). Each thing is said once.
+# Every build comes after the paid audit, websites included (Houssem, 29 Dec 2026).
 # Prices are read from PRICING in cases.py, so they stay the same everywhere.
 EYEBROW = "Loose Ends, for businesses and independent professionals"
 HEAD = "I build websites and set up AI to handle your repetitive work."
@@ -60,8 +61,8 @@ STEPS_INTRO = "Every build has one fixed price, agreed in writing before I start
 # title, text, price: a line name in PRICING, or plain words
 STEPS = [
  ("Free review", "Tell me about your business. I send back one page with the first three things I'd fix. No call needed.", "Free review"),
- ("Audit", "I look at where your time goes and rank the fixes by how much they'll save. The fee counts toward the build.", "Systems audit"),
- ("Build", "We start with the fix that saves the most time. The starting price for each service is listed above.", "Automation"),
+ ("Audit", "Every project needs one, websites included. I look at how you work today and rank what to fix first. The fee counts toward the build.", "Systems audit"),
+ ("Build", "We start with the first thing on that list. The starting price for each service is listed above.", "Automation"),
  ("Handover", "The code, the domain and the accounts are yours. I train your team too.", "No extra cost"),
  ("Support", "Only if you want it. Small changes and new automations as you grow. Cancel anytime.", "Ongoing support"),
 ]
@@ -75,7 +76,9 @@ WHY = [
 ]
 FAQ = [
  ("What's the difference between the free review and the audit?",
-  "The review is one page with the first three things I'd fix, based on what you tell me. The audit goes deeper: it looks at where your time goes and ranks the fixes by how much they'll save. It's paid, and the fee counts toward the build."),
+  "The review is one page with the first three things I'd fix, based on what you tell me. The audit is paid and goes deeper: I look at how you work today and rank what to fix first, so we both know what to build and why."),
+ ("Do I need the audit if I only want a website?",
+  "Yes. I do it before every build, so the site is planned around how your business works. The fee counts toward the price of the build."),
  ("Do I have to change the tools I use?",
   "No. I build around your existing email, calendar, spreadsheets and software. Replacing tools that already work is the most expensive way to automate."),
  ("What if the AI gets something wrong?",
