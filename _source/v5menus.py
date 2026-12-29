@@ -317,6 +317,6 @@ one = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 %s
 %s
 </body></html>''' % (CSS, keep(MCSS, CHOSEN), nav, hero, services, work, process, why, faq, contact, foot, menu_one, JS,
-                     MENU_JS.replace("CLOSEMS", str(CLOSE_MS[CHOSEN - 1])) + (THUMB_JS if CHOSEN == 9 else ""))
+                     MENU_JS.replace("CLOSEMS", str(CLOSE_MS[CHOSEN - 1])) + (THUMB_JS if CHOSEN == 9 else v5.NAV_JS))
 open("../v5/index.html", "w").write(one)
 print("v5 ok (menu %d)" % CHOSEN, len(one))

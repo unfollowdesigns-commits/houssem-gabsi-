@@ -29,6 +29,7 @@ SERVICES = [
   "A logo and visual identity, illustration, video and motion graphics, plus a simple way to keep posting in your own voice.",
   1, "A guesthouse's hand-drawn identity", "Brand and content"),
 ]
+ASK = "Ask about this"
 TOOLS_HEAD = "It works with the tools you already have."
 TOOLS_TEXT = ("Email, calendar, Slack, spreadsheets, your CRM or industry software, Shopify, Etsy, Substack, LinkedIn and Instagram. "
               "If two of your tools can't talk to each other yet, I build the connection.")
@@ -74,6 +75,7 @@ WHY = [
  ("You stay in control.", "The system prepares the work. You or your team approve it before a client sees anything."),
  ("You get honest advice.", "If something isn't worth building, I'll tell you in our first conversation."),
 ]
+SEND = "Send my request"
 FAQ = [
  ("What's the difference between the free review and the audit?",
   "The review is one page with the first three things I'd fix, based on what you tell me. The audit is paid and goes deeper: I look at how you work today and rank what to fix first, so we both know what to build and why."),
